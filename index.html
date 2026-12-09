@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Daniel Lozano · KendalXR</title>
+<meta name="description" content="Daniel Lozano · KendalXR. XR dev, aprendiendo IA en AWS. Links y proyectos.">
+<meta name="theme-color" content="#05080c">
+<meta property="og:title" content="Daniel Lozano · KendalXR">
+<meta property="og:description" content="XR dev · aprendiendo IA en AWS · Santa Cruz, Bolivia">
+<meta property="og:image" content="img/walkback.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un dev joven, directo; nada de logros, solo dónde encontrarlo y qué construyó.
+   IDEA: la tarjeta de un planeta en la consola de una misión: rutas para encontrarlo y bitácora de proyectos.
+   PICTURE: un planeta oscuro que gira, dibujado con curvas de nivel cian (como el relieve de sus decks).
+   COLOUR and TYPE: noche #05080c, panel #0c131a, cian #22d3ee; Inter (la de sus decks).
+   LAYOUT: celular primero: planeta corto, avatar, links grandes, proyectos con vista previa 16:9. */
+:root{color-scheme:dark;--bg:#05080c;--panel:#0c131a;--panel2:#101a23;--line:#1b2833;--ink:#eef6fa;--soft:#a9bcc7;--dim:#7c909d;--cyan:#22d3ee;--glow:0 0 22px rgba(34,211,238,.4)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{background:radial-gradient(130% 60% at 50% 0%,#0b1b26 0%,var(--bg) 60%);color:var(--ink);font:16px/1.5 Inter,system-ui,"Segoe UI",sans-serif;overflow-x:clip;min-height:100vh;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:520px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) calc(32px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-right))}
+.sky{position:relative;height:clamp(150px,30vh,230px);margin:0 -16px}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sky::after{content:"";position:absolute;inset:auto 0 0;height:50%;background:linear-gradient(180deg,rgba(5,8,12,0),var(--bg));pointer-events:none}
+.who{position:relative;margin-top:-52px;text-align:center;z-index:2}
+.ava{width:96px;height:96px;margin:0 auto 12px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,var(--cyan),#16394a,var(--cyan));box-shadow:var(--glow)}
+.ava>*{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:#0a1118;object-fit:cover;font:900 40px/1 Inter;color:var(--cyan)}
+h1{font:700 32px/1.05 Inter;letter-spacing:-.03em}
+.handle{margin-top:4px;font-weight:600;color:var(--cyan)}
+.tag{margin-top:8px;color:var(--soft);font-size:15px}
+h2{margin:28px 4px 10px;font:600 13px/1.3 Inter;color:var(--dim)}
+.links{display:grid;gap:10px;margin-top:22px}
+.lk{display:flex;align-items:center;gap:14px;min-height:58px;padding:10px 16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;transition:border-color .2s,box-shadow .2s,transform .1s}
+.lk:hover,.lk:focus-visible{border-color:var(--cyan);box-shadow:var(--glow);outline:none}
+.lk:active{transform:scale(.98)}
+.lk svg{flex:none;width:24px;height:24px;fill:var(--ink)}
+.lk div{flex:1}
+.lk b{display:block;font-weight:600;line-height:1.25}
+.lk span{display:block;color:var(--dim);font-size:13px;overflow-wrap:anywhere}
+.lk i{font-style:normal;color:var(--dim)}
+.lk.off{opacity:.5;pointer-events:none}
+.projects{display:grid;gap:14px}
+.pj{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.pj img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--panel2)}
+.pj .bd{padding:14px 16px 16px}
+.pj b{display:block;font:700 19px/1.2 Inter;letter-spacing:-.01em}
+.pj p{margin-top:6px;color:var(--soft);font-size:15px;line-height:1.45}
+.pj .meta{margin-top:8px;color:var(--dim);font-size:13px}
+.pj .bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pj .bt a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);font-size:14px;font-weight:600}
+.pj .bt a:first-child{border-color:var(--cyan);color:var(--cyan)}
+.pj .bt a:hover,.pj .bt a:focus-visible{border-color:var(--cyan);outline:none}
+footer{margin-top:30px;text-align:center;color:var(--dim);font-size:13px}
+@media(min-width:700px){.wrap{max-width:560px}h1{font-size:38px}}
+@media(prefers-reduced-motion:reduce){.lk,.lk:active{transition:none;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="sky"><canvas id="planet" aria-hidden="true"></canvas></div>
+
+  <header class="who">
+    <div class="ava"><img src="img/avatar.jpg" alt="Daniel Lozano" onerror="this.outerHTML='<div aria-hidden=&quot;true&quot;>K</div>'"></div>
+    <h1>Daniel Lozano</h1>
+    <p class="handle">@kendalxr.dev</p>
+    <p class="tag">XR dev · aprendiendo IA en AWS · Santa Cruz, Bolivia</p>
+  </header>
+
+  <nav class="links" id="links" aria-label="Enlaces"></nav>
+
+  <h2>Proyectos</h2>
+  <section class="projects" id="projects"></section>
+
+  <footer>Daniel Lozano · KendalXR</footer>
+</div>
+
+<script>
+{
+  const ICON = {
+    in: '<path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm2.5 6.5V18h3V9.5zM8 5.6a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM11 9.5V18h3v-4.3c0-1.2.4-2.2 1.7-2.2s1.6 1 1.6 2.3V18h3v-4.9c0-2.7-1.4-3.8-3.4-3.8-1.5 0-2.4.8-2.9 1.5V9.5z"/>',
+    ig: '<path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/>',
+    gh: '<path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/>',
+    doc: '<path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5zM7 11v2h10v-2zm0 4v2h10v-2zm0-8v2h5V7z"/>'
+  };
+  const LINKS = [
+    { i: 'in', t: 'LinkedIn', s: 'Daniel Lozano', u: 'https://www.linkedin.com/in/danielvr-dev' },
+    { i: 'ig', t: 'Instagram', s: '@kendalxr.dev', u: 'https://www.instagram.com/kendalxr.dev' },
+    { i: 'gh', t: 'GitHub', s: 'kendal-dev', u: 'https://github.com/kendal-dev' },
+    { i: 'doc', t: 'Artículos', s: 'Pronto, en AWS Builder Center', u: '', off: true }
+  ];
+  const PROJECTS = [
+    { img: 'img/loto.jpg', alt: 'Panel de realidad mixta con los 4 pasos de bloqueo y etiquetado completados', t: 'LOTO XR',
+      p: 'Práctica de bloqueo y etiquetado de máquinas en realidad mixta: la máquina aparece en el aula real y el docente ve cada intento.',
+      m: 'Meta Quest 3 · Unity · Abstracthon 2026',
+      b: [['Ver el repo', 'https://github.com/kendal-dev/LOTO']] },
+    { img: 'img/walkback.jpg', alt: 'Página de Walkback con Marte girando y la frase The safest way to go far', t: 'Walkback',
+      p: 'Planificador de caminatas en Marte en realidad mixta: a cada paso dice si el astronauta todavía puede volver al hábitat.',
+      m: 'Meta Quest 3 · Unity · datos de la NASA · Space Apps 2026',
+      b: [['Ver la web', 'https://kendal-dev.github.io/Walkback/'], ['Video', 'https://youtu.be/3ttjGnluXzw'], ['Repo', 'https://github.com/kendal-dev/Walkback']] },
+    { img: 'img/desecacion.jpg', alt: 'Portada del pitch Ventana de desecación con el relieve del Norte Integrado', t: 'Ventana de desecación',
+      p: 'A qué hora de mañana aplicar el desecante de presiembra, o esperar, comprobado con datos reales de la estación de Viru Viru.',
+      m: 'Python · modelo local · National Tech Hackathon 2026',
+      b: [['Ver el pitch', 'https://kendal-dev.github.io/ventana-desecacion-pitch/'], ['Repo', 'https://github.com/kendal-dev/ventana-desecacion']] },
+    { img: 'img/silo.jpg', alt: 'Maqueta 3D del silo con sensores, la placa y un Meta Quest 3 que lo mira por dentro', t: 'Silo inteligente',
+      p: 'Un silo de grano que decide cuándo ventilar, deja ver adentro sin entrar y frena si hay peligro.',
+      m: 'ESP32 · Meta Quest 3 · IA local · IEEE UPB Hackathon 4.0',
+      b: [['Ver el pitch', 'https://kendal-dev.github.io/silo-seguro-ieee-upb/'], ['Repo', 'https://github.com/kendal-dev/silo-seguro-ieee-upb']] }
+  ];
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  document.getElementById('links').innerHTML = LINKS.map(l =>
+    `<a class="lk${l.off ? ' off' : ''}" ${l.u ? `href="${esc(l.u)}" target="_blank" rel="noopener"` : 'aria-disabled="true"'}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">${ICON[l.i]}</svg>
+      <div><b>${esc(l.t)}</b><span>${esc(l.s)}</span></div><i aria-hidden="true">${l.off ? '' : '↗'}</i></a>`).join('');
+  document.getElementById('projects').innerHTML = PROJECTS.map(p =>
+    `<article class="pj"><img src="${esc(p.img)}" alt="${esc(p.alt)}" loading="lazy" width="800" height="450">
+      <div class="bd"><b>${esc(p.t)}</b><p>${esc(p.p)}</p><div class="meta">${esc(p.m)}</div>
+      <div class="bt">${p.b.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div></div></article>`).join('');
+
+  // El planeta: una esfera girando, dibujada con curvas de nivel de un relieve inventado.
+  const cv = document.getElementById('planet'), ctx = cv.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, t0 = 0;
+  const size = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  const relief = (lat, lon) =>
+    Math.sin(lat * 3.1 + Math.cos(lon * 2.0) * 1.3) * 0.5 +
+    Math.sin(lon * 4.3 + lat * 1.7) * 0.3 + Math.cos(lat * 7.0 - lon * 3.0) * 0.2;
+  const stars = Array.from({ length: 60 }, () => [Math.random(), Math.random(), Math.random() * 1.2 + 0.2]);
+  function draw(t) {
+    if (!W) return;
+    ctx.clearRect(0, 0, W, H);
+    for (const [x, y, r] of stars) { ctx.fillStyle = `rgba(200,235,255,${0.25 + r * 0.3})`; ctx.fillRect(x * W, y * H * 0.7, r, r); }
+    const R = Math.min(W * 0.4, H * 0.95), cx = W / 2, cy = H + R * 0.25;
+    const g = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.5, R * 0.1, cx, cy, R);
+    g.addColorStop(0, '#12384a'); g.addColorStop(0.7, '#08161f'); g.addColorStop(1, '#05090d');
+    ctx.save(); ctx.shadowColor = 'rgba(34,211,238,.35)'; ctx.shadowBlur = 36;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill(); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+    const spin = t * 0.00006, levels = [-0.45, -0.15, 0.15, 0.45, 0.7], N = 80;
+    ctx.lineWidth = 1.4;
+    for (let li = 0; li < levels.length; li++) {
+      ctx.strokeStyle = `rgba(34,211,238,${0.38 + li * 0.12})`;
+      ctx.beginPath();
+      for (let i = 0; i < N; i++) for (let j = 0; j < N * 2; j++) {
+        const lat = -Math.PI / 2 + (i / N) * Math.PI, lon = (j / (N * 2)) * Math.PI * 2;
+        if ((relief(lat, lon) - levels[li] < 0) === (relief(lat, lon + Math.PI / N) - levels[li] < 0)) continue;
+        const L = lon + spin, x = Math.cos(lat) * Math.sin(L), z = Math.cos(lat) * Math.cos(L);
+        if (z < 0) continue;
+        const px = cx + x * R, py = cy - Math.sin(lat) * R;
+        ctx.moveTo(px, py); ctx.lineTo(px + 2.4, py + 0.5);
+      }
+      ctx.stroke();
+    }
+    const edge = ctx.createRadialGradient(cx, cy, R * 0.75, cx, cy, R);
+    edge.addColorStop(0, 'rgba(5,8,12,0)'); edge.addColorStop(1, 'rgba(5,8,12,.75)');
+    ctx.fillStyle = edge; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(34,211,238,.6)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(cx, cy, R, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
+  }
+  const ro = new ResizeObserver(() => { size(); draw(t0); });
+  ro.observe(cv);
+  let running = false;
+  const loop = t => { t0 = t; draw(t); if (!still && !document.hidden) requestAnimationFrame(loop); else running = false; };
+  const start = () => { if (still || running || document.hidden) return; running = true; requestAnimationFrame(loop); };
+  document.addEventListener('visibilitychange', start);
+  size(); still ? draw(0) : start();
+}
+</script>
+</body>
+</html>
