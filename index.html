@@ -50,14 +50,17 @@ h2{margin:28px 4px 10px;font:600 13px/1.3 Inter;color:var(--dim)}
 .pj .bd{padding:14px 16px 16px}
 .pj b{display:block;font:700 19px/1.2 Inter;letter-spacing:-.01em}
 .pj p{margin-top:6px;color:var(--soft);font-size:15px;line-height:1.45}
-.pj .meta{margin-top:8px;color:var(--dim);font-size:13px}
-.pj .bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.pj .bt a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);font-size:14px;font-weight:600}
-.pj .bt a:first-child{border-color:var(--cyan);color:var(--cyan)}
-.pj .bt a:hover,.pj .bt a:focus-visible{border-color:var(--cyan);outline:none}
+.pj{display:block;transition:border-color .2s,box-shadow .2s,transform .1s}
+.pj:hover,.pj:focus-visible{border-color:var(--cyan);box-shadow:var(--glow);outline:none}
+.pj:active{transform:scale(.99)}
+.pj .top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.pj .top i{font-style:normal;color:var(--dim);flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{--c:#9fb3c0;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 38%,transparent)}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
 footer{margin-top:30px;text-align:center;color:var(--dim);font-size:13px}
 @media(min-width:700px){.wrap{max-width:560px}h1{font-size:38px}}
-@media(prefers-reduced-motion:reduce){.lk,.lk:active{transition:none;transform:none}}
+@media(prefers-reduced-motion:reduce){.lk,.lk:active,.pj,.pj:active{transition:none;transform:none}}
 </style>
 </head>
 <body>
@@ -74,7 +77,7 @@ footer{margin-top:30px;text-align:center;color:var(--dim);font-size:13px}
   <nav class="links" id="links" aria-label="Enlaces"></nav>
 
   <h2>Proyectos</h2>
-  <section class="projects" id="projects"></section>
+  <div class="projects" id="projects"></div>
 
   <footer>Daniel Lozano · KendalXR</footer>
 </div>
@@ -85,31 +88,32 @@ footer{margin-top:30px;text-align:center;color:var(--dim);font-size:13px}
     in: '<path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm2.5 6.5V18h3V9.5zM8 5.6a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM11 9.5V18h3v-4.3c0-1.2.4-2.2 1.7-2.2s1.6 1 1.6 2.3V18h3v-4.9c0-2.7-1.4-3.8-3.4-3.8-1.5 0-2.4.8-2.9 1.5V9.5z"/>',
     ig: '<path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/>',
     gh: '<path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/>',
+    sp: '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 14.4a.75.75 0 0 1-1 .25c-2.8-1.7-6.3-2.1-10.4-1.2a.75.75 0 1 1-.3-1.46c4.5-1 8.4-.56 11.5 1.36.35.21.46.67.2 1.05zm1.3-2.9a.94.94 0 0 1-1.3.3c-3.2-2-8.1-2.55-11.9-1.4a.94.94 0 0 1-.55-1.8c4.3-1.3 9.7-.68 13.4 1.6.44.28.58.86.3 1.3zm.1-3c-3.9-2.3-10.3-2.5-14-1.4a1.13 1.13 0 1 1-.66-2.16c4.3-1.3 11.4-1.05 15.8 1.6a1.13 1.13 0 0 1-1.15 1.95z"/>',
     doc: '<path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5zM7 11v2h10v-2zm0 4v2h10v-2zm0-8v2h5V7z"/>'
   };
   const LINKS = [
     { i: 'in', t: 'LinkedIn', s: 'Daniel Lozano', u: 'https://www.linkedin.com/in/danielvr-dev' },
     { i: 'ig', t: 'Instagram', s: '@kendalxr.dev', u: 'https://www.instagram.com/kendalxr.dev' },
     { i: 'gh', t: 'GitHub', s: 'kendal-dev', u: 'https://github.com/kendal-dev' },
+    { i: 'sp', t: 'Spotify', s: 'Lo que suena mientras programo', u: 'https://open.spotify.com/user/7tph2l8zxdoco48wsdlcl3l7j' },
     { i: 'doc', t: 'Artículos', s: 'Pronto, en AWS Builder Center', u: '', off: true }
   ];
+  // Un color por tecnología: la misma tecnología tiene el mismo color en todas las tarjetas.
+  const TECH = { 'Meta Quest 3': '#22d3ee', 'Unity': '#e2e8f0', 'Realidad mixta': '#a78bfa', 'Datos de la NASA': '#fb923c',
+    'Python': '#facc15', 'Modelo local': '#4ade80', 'ESP32': '#f87171', 'IA local': '#c084fc', 'Web': '#60a5fa', 'Datos meteorológicos': '#2dd4bf' };
   const PROJECTS = [
     { img: 'img/loto.jpg', alt: 'Panel de realidad mixta con los 4 pasos de bloqueo y etiquetado completados', t: 'LOTO XR',
       p: 'Práctica de bloqueo y etiquetado de máquinas en realidad mixta: la máquina aparece en el aula real y el docente ve cada intento.',
-      m: 'Meta Quest 3 · Unity · Abstracthon 2026',
-      b: [['Ver el repo', 'https://github.com/kendal-dev/LOTO']] },
+      tech: ['Meta Quest 3', 'Unity', 'Realidad mixta', 'Web'], u: 'https://github.com/kendal-dev/LOTO' },
     { img: 'img/walkback.jpg', alt: 'Página de Walkback con Marte girando y la frase The safest way to go far', t: 'Walkback',
-      p: 'Planificador de caminatas en Marte en realidad mixta: a cada paso dice si el astronauta todavía puede volver al hábitat.',
-      m: 'Meta Quest 3 · Unity · datos de la NASA · Space Apps 2026',
-      b: [['Ver la web', 'https://kendal-dev.github.io/Walkback/'], ['Video', 'https://youtu.be/3ttjGnluXzw'], ['Repo', 'https://github.com/kendal-dev/Walkback']] },
-    { img: 'img/desecacion.jpg', alt: 'Portada del pitch Ventana de desecación con el relieve del Norte Integrado', t: 'Ventana de desecación',
+      p: 'Planificador de caminatas en Marte: a cada paso dice si el astronauta todavía puede volver al hábitat.',
+      tech: ['Meta Quest 3', 'Unity', 'Realidad mixta', 'Datos de la NASA'], u: 'https://kendal-dev.github.io/Walkback/' },
+    { img: 'img/desecacion.jpg', alt: 'Relieve del Norte Integrado con la estación de Viru Viru marcada', t: 'Ventana de desecación',
       p: 'A qué hora de mañana aplicar el desecante de presiembra, o esperar, comprobado con datos reales de la estación de Viru Viru.',
-      m: 'Python · modelo local · National Tech Hackathon 2026',
-      b: [['Ver el pitch', 'https://kendal-dev.github.io/ventana-desecacion-pitch/'], ['Repo', 'https://github.com/kendal-dev/ventana-desecacion']] },
+      tech: ['Python', 'Modelo local', 'Datos meteorológicos'], u: 'https://github.com/kendal-dev/ventana-desecacion' },
     { img: 'img/silo.jpg', alt: 'Maqueta 3D del silo con sensores, la placa y un Meta Quest 3 que lo mira por dentro', t: 'Silo inteligente',
       p: 'Un silo de grano que decide cuándo ventilar, deja ver adentro sin entrar y frena si hay peligro.',
-      m: 'ESP32 · Meta Quest 3 · IA local · IEEE UPB Hackathon 4.0',
-      b: [['Ver el pitch', 'https://kendal-dev.github.io/silo-seguro-ieee-upb/'], ['Repo', 'https://github.com/kendal-dev/silo-seguro-ieee-upb']] }
+      tech: ['ESP32', 'Meta Quest 3', 'IA local', 'Web'], u: 'https://github.com/kendal-dev/silo-seguro-ieee-upb' }
   ];
   const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   document.getElementById('links').innerHTML = LINKS.map(l =>
@@ -117,9 +121,9 @@ footer{margin-top:30px;text-align:center;color:var(--dim);font-size:13px}
       <svg viewBox="0 0 24 24" aria-hidden="true">${ICON[l.i]}</svg>
       <div><b>${esc(l.t)}</b><span>${esc(l.s)}</span></div><i aria-hidden="true">${l.off ? '' : '↗'}</i></a>`).join('');
   document.getElementById('projects').innerHTML = PROJECTS.map(p =>
-    `<article class="pj"><img src="${esc(p.img)}" alt="${esc(p.alt)}" loading="lazy" width="800" height="450">
-      <div class="bd"><b>${esc(p.t)}</b><p>${esc(p.p)}</p><div class="meta">${esc(p.m)}</div>
-      <div class="bt">${p.b.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div></div></article>`).join('');
+    `<a class="pj" href="${esc(p.u)}" target="_blank" rel="noopener"><img src="${esc(p.img)}" alt="${esc(p.alt)}" loading="lazy" width="800" height="450">
+      <div class="bd"><div class="top"><b>${esc(p.t)}</b><i aria-hidden="true">↗</i></div><p>${esc(p.p)}</p>
+      <div class="chips">${p.tech.map(t => `<span class="chip" style="--c:${TECH[t] || '#9fb3c0'}">${esc(t)}</span>`).join('')}</div></div></a>`).join('');
 
   // El planeta: una esfera girando, dibujada con curvas de nivel de un relieve inventado.
   const cv = document.getElementById('planet'), ctx = cv.getContext('2d');
