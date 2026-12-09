@@ -9,6 +9,7 @@
 <meta property="og:title" content="Daniel Lozano · KendalXR">
 <meta property="og:description" content="XR dev · aprendiendo IA en AWS · Santa Cruz, Bolivia">
 <meta property="og:image" content="img/walkback.jpg">
+<script>if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.className = 'anim';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Space+Grotesk:wght@500;600;700&display=swap">
@@ -61,12 +62,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ava{position:relative;width:108px;height:108px;margin:22px auto 14px;border-radius:50%;padding:4px;isolation:isolate}
 .ava::before{content:"";position:absolute;left:0;top:0;width:100%;height:100%;border-radius:50%;z-index:-1;
   background:conic-gradient(var(--aqua),var(--petrol),var(--cyan),#0a474b,var(--aqua));animation:spin 8s linear infinite}
-.ava>.fb{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#071315;border:3px solid var(--bg)}
-.ava .fb svg{width:62%;height:auto}
+.ava>.fb{overflow:hidden;width:100%;height:100%;border-radius:50%;background:#0a1a1d;border:3px solid var(--bg)}
+.ava .fb svg{display:block;width:100%;height:100%}
 .ava>img{position:absolute;left:4px;top:4px;width:calc(100% - 8px);height:calc(100% - 8px);border-radius:50%;object-fit:cover;border:3px solid var(--bg)}
 h1{font:700 42px/1.05 var(--display);letter-spacing:-.03em;color:#fff}
 @supports (-webkit-background-clip:text) or (background-clip:text){
-  h1{background:linear-gradient(95deg,#fff 20%,var(--aqua) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}}
+  h1{background:linear-gradient(95deg,#fff 10%,var(--aqua) 38%,#fff 62%,var(--aqua) 90%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shimmer 7s ease-in-out infinite alternate}}
 .handle{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:999px;font:600 14px/1.4 var(--display);color:var(--aqua);background:rgba(51,204,215,.1);border:1px solid rgba(51,204,215,.32)}
 
 /* links */
@@ -89,11 +90,15 @@ h1{font:700 42px/1.05 var(--display);letter-spacing:-.03em;color:#fff}
 h2{display:flex;align-items:baseline;gap:12px;margin:44px 2px 12px;font:700 25px/1.2 var(--display);letter-spacing:-.02em}
 h2 .px{font:12px/1 var(--pixel);letter-spacing:.06em;color:var(--aqua)}
 .areas{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
-.area{min-height:32px;padding:6px 11px;border-radius:9px;font-size:13px;font-weight:600;color:var(--soft);background:rgba(255,255,255,.04);border:1px solid var(--line);transition:background .2s,border-color .2s,color .2s}
-.area:hover{border-color:rgba(111,226,235,.5)}
-.area[aria-pressed="true"]{color:#061012;background:var(--aqua);border-color:var(--aqua)}
+.area{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:6px 11px;border-radius:9px;font-size:13px;font-weight:600;color:var(--soft);background:rgba(255,255,255,.04);border:1px solid var(--line);transition:background .2s,border-color .2s,color .2s}
+.area::before{content:"";width:6px;height:6px;background:var(--c,var(--aqua))}
+.area:hover{border-color:var(--c,var(--aqua))}
+.area[aria-pressed="true"]{color:#061012;background:var(--c,var(--aqua));border-color:var(--c,var(--aqua))}
+.area[aria-pressed="true"]::before{background:#061012}
 .projects{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pj{display:flex;flex-direction:column;overflow:hidden;border-radius:18px;background:var(--card);border:1px solid var(--line2);transition:transform .15s,box-shadow .25s,border-color .2s,opacity .25s}
+.pj{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:18px;background:var(--card);border:1px solid var(--line2);transition:transform .15s,box-shadow .25s,border-color .2s,opacity .25s}
+.pj::before{content:"";position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none;border-radius:inherit;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(111,226,235,.16),transparent 60%);opacity:0;transition:opacity .3s}
+.pj.tilt::before{opacity:1}
 .pj:hover{transform:translateY(-2px);border-color:rgba(111,226,235,.6);box-shadow:0 18px 40px -24px var(--cyan)}
 .pj.dim{opacity:.28;transform:scale(.98)}
 .pj .im{position:relative;display:block}
@@ -104,15 +109,25 @@ h2 .px{font:12px/1 var(--pixel);letter-spacing:.06em;color:var(--aqua)}
 .pj h3{font:700 18px/1.2 var(--display);letter-spacing:-.01em}
 .pj p{margin-top:5px;font-size:13px;line-height:1.45;color:var(--soft)}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:7px;font-size:12px;font-weight:600;color:var(--aqua);background:rgba(51,204,215,.08);border:1px solid var(--line2)}
-.chip::before{content:"";width:5px;height:5px;background:var(--aqua)}
-.acts{display:flex;gap:6px;margin-top:auto;padding-top:12px}
-.act{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:50px;padding:6px 2px;border-radius:11px;font:600 12px/1 var(--display);color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);transition:background .2s,border-color .2s,transform .1s}
-.act svg{display:block;width:17px;height:17px;fill:none;stroke:var(--aqua);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:7px;font-size:12px;font-weight:600;color:var(--c);background:var(--cb);border:1px solid var(--cl)}
+.chip::before{content:"";width:5px;height:5px;background:var(--c)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto;padding-top:12px}
+.act{position:relative;overflow:hidden;grid-column:span 2;display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:6px 8px;border-radius:11px;font:600 13px/1 var(--display);color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);transition:background .2s,border-color .2s,transform .1s}
+.act.half{grid-column:auto}
+.act svg{flex:none;display:block;width:16px;height:16px;fill:none;stroke:var(--aqua);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .act:hover{border-color:var(--aqua);background:rgba(51,204,215,.12)}
 .act:active{transform:scale(.96)}
 .act.main{color:#061012;background:var(--btn);border-color:transparent}
 .act.main svg{stroke:#061012}
+.act.main::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));transform:skewX(-20deg);transition:left .6s ease}
+.act.main:hover::after{left:125%}
+
+/* animaciones: entrar al verse (solo si el sistema no pide reducir movimiento) */
+.anim .rv{opacity:0;transform:translateY(18px)}
+.anim:not(.js-ok) .rv{animation:rvSeguro 0s 3s forwards}
+.anim .rv.in{opacity:1;transform:none;transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--dl,0s)}
+@keyframes rvSeguro{to{opacity:1;transform:none}}
+@keyframes shimmer{to{background-position:100% 0}}
 
 footer{margin-top:44px;text-align:center}
 .motto{font:italic 15px/1.5 Georgia,"Times New Roman",serif;color:var(--soft)}
@@ -133,22 +148,22 @@ footer{margin-top:44px;text-align:center}
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="nebula" aria-hidden="true"></div>
 <main class="wrap">
-  <div class="hud" aria-hidden="true"><span>KENDALXR</span><span><i class="dot"></i>ONLINE</span></div>
+  <div class="hud" aria-hidden="true"><span id="hudname">KENDALXR</span><span><i class="dot"></i>ONLINE</span></div>
   <header class="hero">
-    <div class="stage">
+    <div class="stage rv">
       <div class="glow" id="glow" aria-hidden="true"></div>
       <canvas id="planet" role="img" aria-label="Un planeta en pixel art que gira y se terraforma: empieza rojo como Marte y se llena de agua, verde y nubes"></canvas>
     </div>
-    <p class="tf" aria-hidden="true"><span id="tf">MARTE · 0%</span><span class="bar"><i id="tfbar"></i></span></p>
-    <div class="ava"><div class="fb" id="fb" aria-hidden="true"></div><img src="img/avatar.jpg" alt="Daniel Lozano" onerror="this.remove()"></div>
-    <h1>Daniel Lozano</h1>
-    <p class="handle">@kendalxr.dev</p>
+    <p class="tf rv" style="--dl:.15s" aria-hidden="true"><span id="tf">MARTE · 0%</span><span class="bar"><i id="tfbar"></i></span></p>
+    <div class="ava rv" style="--dl:.25s"><div class="fb" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="sil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fe2eb"/><stop offset="1" stop-color="#096167"/></linearGradient></defs><circle cx="50" cy="39" r="17" fill="url(#sil)"/><path d="M13 100c2-21 17-33 37-33s35 12 37 33z" fill="url(#sil)"/></svg></div><img src="img/avatar.jpg" alt="Daniel Lozano" onerror="this.remove()"></div>
+    <h1 class="rv" style="--dl:.35s">Daniel Lozano</h1>
+    <p class="handle rv" style="--dl:.45s">@kendalxr.dev</p>
   </header>
 
   <nav class="links" id="links" aria-label="Enlaces"></nav>
 
-  <h2><span class="px">04</span>Proyectos</h2>
-  <div class="areas" id="areas" role="group" aria-label="Filtrar proyectos por área"></div>
+  <h2 class="rv"><span class="px">04</span>Proyectos</h2>
+  <div class="areas rv" id="areas" role="group" aria-label="Filtrar proyectos por área"></div>
   <div class="projects" id="projects"></div>
 
   <footer>
@@ -162,27 +177,7 @@ footer{margin-top:44px;text-align:center}
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  // ---------- El visor en pixel art (va en el avatar mientras no haya foto) ----------
-  function sprite(rows, pal) {
-    const w = Math.max(...rows.map(r => r.length)); let out = '';
-    rows.forEach((r, y) => {
-      for (let x = 0; x < r.length;) {
-        const ch = r[x]; if (!pal[ch]) { x++; continue; }
-        let e = x; while (e < r.length && r[e] === ch) e++;
-        out += `<rect x="${x}" y="${y}" width="${e - x}" height="1" fill="${pal[ch]}"/>`; x = e;
-      }
-    });
-    return `<svg viewBox="0 0 ${w} ${rows.length}" shape-rendering="crispEdges" aria-hidden="true">${out}</svg>`;
-  }
-  document.getElementById('fb').innerHTML = sprite([
-    '..wwwwwwwwwwww..',
-    '.wcwwwwwwwwwwww.',
-    'swkkwwwkkwwwkkws',
-    'swkkwwwkkwwwkkws',
-    'swwwwwwwwwwwwwws',
-    '.wwwwwgggggwwww.',
-    '..gggg.....gggg.'
-  ], { w: '#eef6f7', g: '#9db5b8', k: '#10272b', s: '#3d5d61', c: '#6fe2eb' });
+  const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
 
   // ---------- Links (íconos dibujados centrados en su cuadro de 24) ----------
   const ICON = {
@@ -201,57 +196,86 @@ footer{margin-top:44px;text-align:center}
     { i: 'mail', t: 'Correo', s: 'lozano.daniel.dev@gmail.com', u: 'mailto:lozano.daniel.dev@gmail.com', self: true },
     { i: 'doc', t: 'Artículos', s: 'Pronto, en AWS Builder Center', u: '', off: true }
   ];
-  document.getElementById('links').innerHTML = LINKS.map(l => {
+  document.getElementById('links').innerHTML = LINKS.map((l, n) => {
     const href = l.u ? `href="${esc(l.u)}"${l.self ? '' : ' target="_blank" rel="noopener"'}` : 'aria-disabled="true"';
-    return `<a class="lk${l.off ? ' off' : ''}" ${href}><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[l.i]}</svg></span>
+    return `<a class="lk rv${l.off ? ' off' : ''}" style="--dl:${(.5 + n * .07).toFixed(2)}s" ${href}><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[l.i]}</svg></span>
       <div><b>${esc(l.t)}</b><span>${esc(l.s)}</span></div><i aria-hidden="true">${l.off ? '' : '↗'}</i></a>`;
   }).join('');
 
-  // ---------- Proyectos: 2×2, cada uno con sus botones (el primero es el principal) ----------
-  const AREAS = { quest: 'Meta Quest 3', mr: 'MR', web: 'Web', nasa: 'Datos de la NASA', pyia: 'Python y IA', elec: 'Electrónica', local: 'IA local' };
+  // ---------- Proyectos: 2×2. Repo en todos, a lo ancho; Walkback suma Demo y Web arriba ----------
+  // Un color por área: los tonos de los pilares y gráficos del tablero, aclarados para el fondo oscuro.
+  const AREAS = { quest: ['Meta Quest 3', '#33ccd7'], mr: ['MR', '#b49bff'], web: ['Web', '#6cb6ff'], nasa: ['Datos de la NASA', '#f0a24a'],
+    pyia: ['Python y IA', '#e8c25a'], elec: ['Electrónica', '#ff8a7a'], local: ['IA local', '#ff8fc0'] };
   const ACT = {
     Demo: '<circle cx="12" cy="12" r="9"/><path d="M10 8.6l5.2 3.4-5.2 3.4z"/>',
     Web: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.7 5.6 3.7 9s-1.3 6.4-3.7 9c-2.4-2.6-3.7-5.6-3.7-9S9.6 5.6 12 3z"/>',
-    Pitch: '<path d="M3 4h18M5 4v10h14V4M12 14v4M8.5 20.5 12 18l3.5 2.5"/>',
     Repo: '<path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5"/>'
   };
   const PROJECTS = [
-    { img: 'img/loto.jpg', alt: 'Panel de realidad mixta con los 4 pasos de bloqueo y etiquetado completados', t: 'LOTO XR',
-      p: 'Bloqueo y etiquetado de máquinas en realidad mixta: el docente ve cada intento.',
-      areas: ['quest', 'mr', 'web'],
-      acts: [['Repo', 'https://github.com/kendal-dev/LOTO']] },
-    { img: 'img/walkback.jpg', alt: 'Página de Walkback con Marte girando y la frase The safest way to go far', t: 'Walkback',
-      p: 'Caminatas en Marte: a cada paso dice si el astronauta todavía puede volver al hábitat.',
-      areas: ['quest', 'mr', 'nasa'],
-      acts: [['Demo', 'https://youtu.be/3ttjGnluXzw'], ['Web', 'https://kendal-dev.github.io/Walkback/'], ['Repo', 'https://github.com/kendal-dev/Walkback']] },
-    { img: 'img/desecacion.jpg', alt: 'Relieve del Norte Integrado con la estación de Viru Viru marcada', t: 'Ventana de desecación',
-      p: 'La hora justa para aplicar el desecante de presiembra, con datos reales de Viru Viru.',
-      areas: ['pyia', 'local'],
-      acts: [['Pitch', 'https://kendal-dev.github.io/ventana-desecacion-pitch/'], ['Repo', 'https://github.com/kendal-dev/ventana-desecacion']] },
-    { img: 'img/silo.jpg', alt: 'Maqueta 3D del silo con sensores, la placa y un Meta Quest 3 que lo mira por dentro', t: 'Silo inteligente',
-      p: 'Decide cuándo ventilar, deja ver adentro sin entrar y frena si hay peligro.',
-      areas: ['elec', 'quest', 'local', 'web'],
-      acts: [['Pitch', 'https://kendal-dev.github.io/silo-seguro-ieee-upb/'], ['Repo', 'https://github.com/kendal-dev/silo-seguro-ieee-upb']] }
+    { img: 'img/loto.jpg', t: 'LOTO XR', p: 'Bloqueo y etiquetado de máquinas en realidad mixta: el docente ve cada intento.',
+      areas: ['quest', 'mr', 'web'], repo: 'https://github.com/kendal-dev/LOTO' },
+    { img: 'img/walkback.jpg', t: 'Walkback', p: 'Caminatas en Marte: a cada paso dice si el astronauta todavía puede volver al hábitat.',
+      areas: ['quest', 'mr', 'nasa'], repo: 'https://github.com/kendal-dev/Walkback',
+      extra: [['Demo', 'https://youtu.be/3ttjGnluXzw'], ['Web', 'https://kendal-dev.github.io/Walkback/']] },
+    { img: 'img/desecacion.jpg', t: 'Ventana de desecación', p: 'La hora justa para aplicar el desecante de presiembra, con datos reales de Viru Viru.',
+      areas: ['pyia', 'local'], repo: 'https://github.com/kendal-dev/ventana-desecacion' },
+    { img: 'img/silo.jpg', t: 'Silo inteligente', p: 'Decide cuándo ventilar, deja ver adentro sin entrar y frena si hay peligro.',
+      areas: ['elec', 'quest', 'local', 'web'], repo: 'https://github.com/kendal-dev/silo-seguro-ieee-upb' }
   ];
+  const boton = (k, u, cls, t) => `<a class="act ${cls}" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(k)} de ${esc(t)}"><svg viewBox="0 0 24 24" aria-hidden="true">${ACT[k]}</svg>${esc(k)}</a>`;
   const pj = document.getElementById('projects');
   pj.innerHTML = PROJECTS.map((p, n) =>
-    `<article class="pj" data-areas="${p.areas.join(' ')}">
-      <a class="im" href="${esc(p.acts[0][1])}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="n">0${n + 1}</span><img src="${esc(p.img)}" alt="" loading="lazy" width="800" height="600"></a>
+    `<article class="pj rv" style="--dl:${(n % 2 * .1).toFixed(2)}s" data-areas="${p.areas.join(' ')}">
+      <a class="im" href="${esc((p.extra || [[0, p.repo]])[0][1])}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="n">0${n + 1}</span><img src="${esc(p.img)}" alt="" loading="lazy" width="800" height="600"></a>
       <div class="bd"><h3>${esc(p.t)}</h3><p>${esc(p.p)}</p>
-        <div class="chips">${p.areas.map(a => `<span class="chip">${esc(AREAS[a])}</span>`).join('')}</div>
-        <div class="acts">${p.acts.map(([k, u], i) => `<a class="act${i ? '' : ' main'}" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(k)} de ${esc(p.t)}"><svg viewBox="0 0 24 24" aria-hidden="true">${ACT[k]}</svg>${esc(k)}</a>`).join('')}</div>
+        <div class="chips">${p.areas.map(a => { const c = AREAS[a][1]; return `<span class="chip" style="--c:${c};--cb:${rgba(c, .1)};--cl:${rgba(c, .32)}">${esc(AREAS[a][0])}</span>`; }).join('')}</div>
+        <div class="acts">${(p.extra || []).map(([k, u]) => boton(k, u, 'half', p.t)).join('')}${boton('Repo', p.repo, 'main', p.t)}</div>
       </div></article>`).join('');
 
   // Filtro por área: solo las que usa algún proyecto, en el orden de AREAS. Tocar otra vez la misma la apaga.
   const usadas = Object.keys(AREAS).filter(a => PROJECTS.some(p => p.areas.includes(a)));
   const areasEl = document.getElementById('areas');
-  areasEl.innerHTML = ['all', ...usadas].map(a => `<button class="area" type="button" data-a="${a}" aria-pressed="${a === 'all'}">${a === 'all' ? 'Todo' : esc(AREAS[a])}</button>`).join('');
+  areasEl.innerHTML = ['all', ...usadas].map(a => `<button class="area" type="button" data-a="${a}" aria-pressed="${a === 'all'}"${a === 'all' ? '' : ` style="--c:${AREAS[a][1]}"`}>${a === 'all' ? 'Todo' : esc(AREAS[a][0])}</button>`).join('');
   areasEl.addEventListener('click', e => {
     const b = e.target.closest('.area'); if (!b) return;
     const sel = b.dataset.a === 'all' || b.getAttribute('aria-pressed') === 'true' ? 'all' : b.dataset.a;
     areasEl.querySelectorAll('.area').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.a === sel)));
     pj.querySelectorAll('.pj').forEach(c => c.classList.toggle('dim', sel !== 'all' && !c.dataset.areas.split(' ').includes(sel)));
   });
+
+  // ---------- Animaciones: aparecer al verse, títulos que se decodifican y tarjetas que se inclinan con el mouse ----------
+  const anim = document.documentElement.classList.contains('anim');
+  function decode(el, dur) {
+    const fin = el.textContent, set = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+', t0 = performance.now();
+    el.setAttribute('aria-label', fin);
+    (function paso(t) {
+      const k = Math.min(1, (t - t0) / dur), n = Math.floor(k * fin.length);
+      el.textContent = fin.slice(0, n) + [...fin.slice(n)].map(c => c === ' ' ? ' ' : set[Math.random() * set.length | 0]).join('');
+      if (k < 1) requestAnimationFrame(paso); else { el.textContent = fin; el.removeAttribute('aria-label'); }
+    })(t0);
+  }
+  if (anim) {
+    document.documentElement.classList.add('js-ok');
+    decode(document.getElementById('hudname'), 900);
+    const rvs = [...document.querySelectorAll('.rv')];
+    const listo = el => setTimeout(() => el.classList.remove('rv', 'in'), 1200 + (parseFloat(el.style.getPropertyValue('--dl')) || 0) * 1000);
+    const mostrar = el => { el.classList.add('in'); listo(el); const h = el.querySelector && el.querySelector('h3'); if (h) setTimeout(() => decode(h, 650), 150); };
+    // Aparece todo lo que ya entró en pantalla o quedó arriba: así un salto o un deslizamiento rápido no deja nada escondido.
+    let pend = rvs.slice(), cola = false;
+    const revisar = () => { cola = false; const lim = innerHeight * .94; pend = pend.filter(el => { if (el.getBoundingClientRect().top < lim) { mostrar(el); return false; } return true; }); };
+    const pedir = () => { if (!cola && pend.length) { cola = true; requestAnimationFrame(revisar); } };
+    addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir); revisar();
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      pj.addEventListener('pointermove', e => {
+        const c = e.target.closest('.pj'); if (!c || c.classList.contains('rv')) return;
+        const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        c.classList.add('tilt');
+        c.style.transform = `perspective(900px) rotateX(${((.5 - y) * 7).toFixed(2)}deg) rotateY(${((x - .5) * 9).toFixed(2)}deg) translateY(-3px)`;
+        c.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      });
+      pj.addEventListener('pointerout', e => { const c = e.target.closest('.pj'); if (c && !c.contains(e.relatedTarget)) { c.classList.remove('tilt'); c.style.transform = ''; } });
+    }
+  }
 
   // ---------- El planeta que se terraforma (pixel art: 100×80 px, escalado sin suavizar) ----------
   const cv = document.getElementById('planet'), ctx = cv.getContext('2d');
