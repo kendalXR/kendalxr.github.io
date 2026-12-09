@@ -5,68 +5,73 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Daniel Lozano · KendalXR</title>
 <meta name="description" content="Daniel Lozano · KendalXR. XR dev, aprendiendo IA en AWS. Links y proyectos.">
-<meta name="theme-color" content="#05080c">
+<meta name="theme-color" content="#0f3236">
 <meta property="og:title" content="Daniel Lozano · KendalXR">
 <meta property="og:description" content="XR dev · aprendiendo IA en AWS · Santa Cruz, Bolivia">
 <meta property="og:image" content="img/walkback.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: un dev joven, directo; nada de logros, solo dónde encontrarlo y qué construyó.
-   IDEA: la tarjeta de un planeta en la consola de una misión: rutas para encontrarlo y bitácora de proyectos.
-   PICTURE: un planeta oscuro que gira, dibujado con curvas de nivel cian (como el relieve de sus decks).
-   COLOUR and TYPE: noche #05080c, panel #0c131a, cian #22d3ee; Inter (la de sus decks).
-   LAYOUT: celular primero: planeta corto, avatar, links grandes, proyectos con vista previa 16:9. */
-:root{color-scheme:dark;--bg:#05080c;--panel:#0c131a;--panel2:#101a23;--line:#1b2833;--ink:#eef6fa;--soft:#a9bcc7;--dim:#7c909d;--cyan:#22d3ee;--glow:0 0 22px rgba(34,211,238,.4)}
+/* VOICE: un dev joven, directo; solo dónde encontrarlo y qué construyó.
+   IDEA: una página más de su tablero KENDAL OS: la banda petróleo de la barra lateral, fichas blancas sobre papel.
+   PICTURE: un planeta que gira sobre la banda petróleo, dibujado con curvas de nivel cian (el HUD del tablero).
+   COLOUR and TYPE: los tokens del tablero (theme.js): papel #f6f4f0, petróleo #0f3236 y #096167; de noche #0d1516 y #73c4ca.
+     Títulos en Georgia (la display del tablero), texto en la sans del sistema.
+   LAYOUT: celular primero: banda con el planeta, avatar, links con ícono en cuadrado petróleo, proyectos 16:9. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f6f4f0,#0d1516);--card:light-dark(#ffffff,#152020);--card2:light-dark(#eeefea,#1e292a);
+  --line:light-dark(#d7e0de,#293536);--ink:light-dark(#172628,#e3ecea);--soft:light-dark(#425052,#beccca);
+  --dim:light-dark(#57686b,#98a6a5);--pri:light-dark(#096167,#73c4ca);--priS:light-dark(#dcf3f4,#13383b);
+  --band:#0f3236;--band2:#1a4346;--hud:#33ccd7;--hudSoft:#6fe2eb;--white:#ffffff;
+  --serif:Georgia,"Times New Roman",serif;--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
-body{background:radial-gradient(130% 60% at 50% 0%,#0b1b26 0%,var(--bg) 60%);color:var(--ink);font:16px/1.5 Inter,system-ui,"Segoe UI",sans-serif;overflow-x:clip;min-height:100vh;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;min-height:100vh;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:520px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) calc(32px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-right))}
-.sky{position:relative;height:clamp(150px,30vh,230px);margin:0 -16px}
-.sky canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.sky::after{content:"";position:absolute;inset:auto 0 0;height:50%;background:linear-gradient(180deg,rgba(5,8,12,0),var(--bg));pointer-events:none}
-.who{position:relative;margin-top:-52px;text-align:center;z-index:2}
-.ava{width:96px;height:96px;margin:0 auto 12px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,var(--cyan),#16394a,var(--cyan));box-shadow:var(--glow)}
-.ava>*{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:#0a1118;object-fit:cover;font:900 40px/1 Inter;color:var(--cyan)}
-h1{font:700 32px/1.05 Inter;letter-spacing:-.03em}
-.handle{margin-top:4px;font-weight:600;color:var(--cyan)}
+.band{position:relative;height:clamp(170px,30vh,240px);background:radial-gradient(120% 120% at 50% 0%,var(--band2),var(--band) 70%);overflow:hidden}
+.band canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wrap{max-width:520px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) calc(28px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-right))}
+.who{position:relative;margin-top:-50px;text-align:center}
+.ava{width:100px;height:100px;margin:0 auto 12px;border-radius:50%;padding:4px;background:var(--bg)}
+.ava>*{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:var(--band);border:2px solid var(--hud);object-fit:cover;font:700 40px/1 var(--serif);color:var(--hudSoft)}
+h1{font:600 34px/1.08 var(--serif);letter-spacing:-.035em}
+.handle{margin-top:4px;font-weight:600;color:var(--pri)}
 .tag{margin-top:8px;color:var(--soft);font-size:15px}
-h2{margin:28px 4px 10px;font:600 13px/1.3 Inter;color:var(--dim)}
+h2{margin:30px 2px 12px;font:600 22px/1.2 var(--serif);letter-spacing:-.02em}
 .links{display:grid;gap:10px;margin-top:22px}
-.lk{display:flex;align-items:center;gap:14px;min-height:58px;padding:10px 16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;transition:border-color .2s,box-shadow .2s,transform .1s}
-.lk:hover,.lk:focus-visible{border-color:var(--cyan);box-shadow:var(--glow);outline:none}
+.lk{display:flex;align-items:center;gap:14px;min-height:62px;padding:10px 14px 10px 10px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(15,50,54,.06);transition:border-color .2s,transform .1s}
+.lk:hover,.lk:focus-visible{border-color:var(--pri);outline:none}
 .lk:active{transform:scale(.98)}
-.lk svg{flex:none;width:24px;height:24px;fill:var(--ink)}
+.lk .ic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--pri)}
+.lk .ic svg{width:22px;height:22px;fill:light-dark(#ffffff,#0d1516)}
 .lk div{flex:1}
 .lk b{display:block;font-weight:600;line-height:1.25}
-.lk span{display:block;color:var(--dim);font-size:13px;overflow-wrap:anywhere}
+.lk div span{display:block;color:var(--dim);font-size:13px;overflow-wrap:anywhere}
 .lk i{font-style:normal;color:var(--dim)}
-.lk.off{opacity:.5;pointer-events:none}
+.lk.off{opacity:.55;pointer-events:none}
+.lk.off .ic{background:var(--card2)}
+.lk.off .ic svg{fill:var(--dim)}
 .projects{display:grid;gap:14px}
-.pj{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.pj img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--panel2)}
-.pj .bd{padding:14px 16px 16px}
-.pj b{display:block;font:700 19px/1.2 Inter;letter-spacing:-.01em}
-.pj p{margin-top:6px;color:var(--soft);font-size:15px;line-height:1.45}
-.pj{display:block;transition:border-color .2s,box-shadow .2s,transform .1s}
-.pj:hover,.pj:focus-visible{border-color:var(--cyan);box-shadow:var(--glow);outline:none}
+.pj{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(15,50,54,.06);transition:border-color .2s,transform .1s}
+.pj:hover,.pj:focus-visible{border-color:var(--pri);outline:none}
 .pj:active{transform:scale(.99)}
+.pj img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--card2)}
+.pj .bd{padding:14px 16px 16px}
 .pj .top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.pj b{display:block;font:600 21px/1.2 var(--serif);letter-spacing:-.015em}
 .pj .top i{font-style:normal;color:var(--dim);flex:none}
+.pj p{margin-top:6px;color:var(--soft);font-size:15px;line-height:1.5}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.chip{--c:#9fb3c0;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 38%,transparent)}
-.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
-footer{margin-top:30px;text-align:center;color:var(--dim);font-size:13px}
-@media(min-width:700px){.wrap{max-width:560px}h1{font-size:38px}}
-@media(prefers-reduced-motion:reduce){.lk,.lk:active,.pj,.pj:active{transition:none;transform:none}}
+.chip{--c:#506063;--k:light-dark(var(--c),color-mix(in srgb,var(--c) 45%,#ffffff));display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:600;color:var(--k);background:color-mix(in srgb,var(--k) 13%,transparent);border:1px solid color-mix(in srgb,var(--k) 35%,transparent)}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--k)}
+footer{margin-top:32px;text-align:center}
+.motto{font:italic 15px/1.5 var(--serif);color:var(--soft)}
+.sig{margin-top:6px;color:var(--dim);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+@media(min-width:700px){.wrap{max-width:560px}h1{font-size:40px}}
+@media(prefers-reduced-motion:reduce){.lk,.pj,.lk:active,.pj:active{transition:none;transform:none}}
 </style>
 </head>
 <body>
+<div class="band"><canvas id="planet" aria-hidden="true"></canvas></div>
 <div class="wrap">
-  <div class="sky"><canvas id="planet" aria-hidden="true"></canvas></div>
-
   <header class="who">
     <div class="ava"><img src="img/avatar.jpg" alt="Daniel Lozano" onerror="this.outerHTML='<div aria-hidden=&quot;true&quot;>K</div>'"></div>
     <h1>Daniel Lozano</h1>
@@ -79,7 +84,10 @@ footer{margin-top:30px;text-align:center;color:var(--dim);font-size:13px}
   <h2>Proyectos</h2>
   <div class="projects" id="projects"></div>
 
-  <footer>Daniel Lozano · KendalXR</footer>
+  <footer>
+    <p class="motto">disciplina · enfoque · aprendizaje · libertad</p>
+    <p class="sig">Daniel Lozano · KendalXR</p>
+  </footer>
 </div>
 
 <script>
@@ -89,6 +97,7 @@ footer{margin-top:30px;text-align:center;color:var(--dim);font-size:13px}
     ig: '<path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/>',
     gh: '<path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/>',
     sp: '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 14.4a.75.75 0 0 1-1 .25c-2.8-1.7-6.3-2.1-10.4-1.2a.75.75 0 1 1-.3-1.46c4.5-1 8.4-.56 11.5 1.36.35.21.46.67.2 1.05zm1.3-2.9a.94.94 0 0 1-1.3.3c-3.2-2-8.1-2.55-11.9-1.4a.94.94 0 0 1-.55-1.8c4.3-1.3 9.7-.68 13.4 1.6.44.28.58.86.3 1.3zm.1-3c-3.9-2.3-10.3-2.5-14-1.4a1.13 1.13 0 1 1-.66-2.16c4.3-1.3 11.4-1.05 15.8 1.6a1.13 1.13 0 0 1-1.15 1.95z"/>',
+    mail: '<path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.4 7H4v.6l8 5.4 8-5.4V7h-.4z"/>',
     doc: '<path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5zM7 11v2h10v-2zm0 4v2h10v-2zm0-8v2h5V7z"/>'
   };
   const LINKS = [
@@ -96,11 +105,13 @@ footer{margin-top:30px;text-align:center;color:var(--dim);font-size:13px}
     { i: 'ig', t: 'Instagram', s: '@kendalxr.dev', u: 'https://www.instagram.com/kendalxr.dev' },
     { i: 'gh', t: 'GitHub', s: 'kendal-dev', u: 'https://github.com/kendal-dev' },
     { i: 'sp', t: 'Spotify', s: 'Lo que suena mientras programo', u: 'https://open.spotify.com/user/7tph2l8zxdoco48wsdlcl3l7j' },
+    { i: 'mail', t: 'Correo', s: 'lozano.daniel.dev@gmail.com', u: 'mailto:lozano.daniel.dev@gmail.com', self: true },
     { i: 'doc', t: 'Artículos', s: 'Pronto, en AWS Builder Center', u: '', off: true }
   ];
-  // Un color por tecnología: la misma tecnología tiene el mismo color en todas las tarjetas.
-  const TECH = { 'Meta Quest 3': '#22d3ee', 'Unity': '#e2e8f0', 'Realidad mixta': '#a78bfa', 'Datos de la NASA': '#fb923c',
-    'Python': '#facc15', 'Modelo local': '#4ade80', 'ESP32': '#f87171', 'IA local': '#c084fc', 'Web': '#60a5fa', 'Datos meteorológicos': '#2dd4bf' };
+  // Un color por tecnología, con los tonos de los pilares del tablero; el mismo en todas las tarjetas.
+  const TECH = { 'Meta Quest 3': '#01929a', 'Unity': '#405a8b', 'Realidad mixta': '#7055b0', 'Datos de la NASA': '#c37829',
+    'Python': '#745519', 'Modelo local': '#27694a', 'Datos meteorológicos': '#016a5d', 'ESP32': '#a34a4a',
+    'IA local': '#80455d', 'Web': '#386a8c' };
   const PROJECTS = [
     { img: 'img/loto.jpg', alt: 'Panel de realidad mixta con los 4 pasos de bloqueo y etiquetado completados', t: 'LOTO XR',
       p: 'Práctica de bloqueo y etiquetado de máquinas en realidad mixta: la máquina aparece en el aula real y el docente ve cada intento.',
@@ -116,16 +127,17 @@ footer{margin-top:30px;text-align:center;color:var(--dim);font-size:13px}
       tech: ['ESP32', 'Meta Quest 3', 'IA local', 'Web'], u: 'https://github.com/kendal-dev/silo-seguro-ieee-upb' }
   ];
   const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  document.getElementById('links').innerHTML = LINKS.map(l =>
-    `<a class="lk${l.off ? ' off' : ''}" ${l.u ? `href="${esc(l.u)}" target="_blank" rel="noopener"` : 'aria-disabled="true"'}>
-      <svg viewBox="0 0 24 24" aria-hidden="true">${ICON[l.i]}</svg>
-      <div><b>${esc(l.t)}</b><span>${esc(l.s)}</span></div><i aria-hidden="true">${l.off ? '' : '↗'}</i></a>`).join('');
+  document.getElementById('links').innerHTML = LINKS.map(l => {
+    const href = l.u ? `href="${esc(l.u)}"${l.self ? '' : ' target="_blank" rel="noopener"'}` : 'aria-disabled="true"';
+    return `<a class="lk${l.off ? ' off' : ''}" ${href}><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[l.i]}</svg></span>
+      <div><b>${esc(l.t)}</b><span>${esc(l.s)}</span></div><i aria-hidden="true">${l.off ? '' : '↗'}</i></a>`;
+  }).join('');
   document.getElementById('projects').innerHTML = PROJECTS.map(p =>
     `<a class="pj" href="${esc(p.u)}" target="_blank" rel="noopener"><img src="${esc(p.img)}" alt="${esc(p.alt)}" loading="lazy" width="800" height="450">
       <div class="bd"><div class="top"><b>${esc(p.t)}</b><i aria-hidden="true">↗</i></div><p>${esc(p.p)}</p>
-      <div class="chips">${p.tech.map(t => `<span class="chip" style="--c:${TECH[t] || '#9fb3c0'}">${esc(t)}</span>`).join('')}</div></div></a>`).join('');
+      <div class="chips">${p.tech.map(t => `<span class="chip" style="--c:${TECH[t] || '#506063'}">${esc(t)}</span>`).join('')}</div></div></a>`).join('');
 
-  // El planeta: una esfera girando, dibujada con curvas de nivel de un relieve inventado.
+  // El planeta: una esfera girando sobre la banda petróleo, dibujada con curvas de nivel (los cian del HUD del tablero).
   const cv = document.getElementById('planet'), ctx = cv.getContext('2d');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let W = 0, H = 0, t0 = 0;
@@ -138,21 +150,21 @@ footer{margin-top:30px;text-align:center;color:var(--dim);font-size:13px}
   const relief = (lat, lon) =>
     Math.sin(lat * 3.1 + Math.cos(lon * 2.0) * 1.3) * 0.5 +
     Math.sin(lon * 4.3 + lat * 1.7) * 0.3 + Math.cos(lat * 7.0 - lon * 3.0) * 0.2;
-  const stars = Array.from({ length: 60 }, () => [Math.random(), Math.random(), Math.random() * 1.2 + 0.2]);
+  const stars = Array.from({ length: 50 }, () => [Math.random(), Math.random(), Math.random() * 1.2 + 0.2]);
   function draw(t) {
     if (!W) return;
     ctx.clearRect(0, 0, W, H);
-    for (const [x, y, r] of stars) { ctx.fillStyle = `rgba(200,235,255,${0.25 + r * 0.3})`; ctx.fillRect(x * W, y * H * 0.7, r, r); }
-    const R = Math.min(W * 0.4, H * 0.95), cx = W / 2, cy = H + R * 0.25;
+    for (const [x, y, r] of stars) { ctx.fillStyle = `rgba(204,242,245,${0.25 + r * 0.3})`; ctx.fillRect(x * W, y * H * 0.75, r, r); }
+    const R = Math.min(W * 0.42, H * 1.0), cx = W / 2, cy = H + R * 0.35;
     const g = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.5, R * 0.1, cx, cy, R);
-    g.addColorStop(0, '#12384a'); g.addColorStop(0.7, '#08161f'); g.addColorStop(1, '#05090d');
-    ctx.save(); ctx.shadowColor = 'rgba(34,211,238,.35)'; ctx.shadowBlur = 36;
+    g.addColorStop(0, '#11545a'); g.addColorStop(0.7, '#0a292b'); g.addColorStop(1, '#060b0c');
+    ctx.save(); ctx.shadowColor = 'rgba(51,204,215,.35)'; ctx.shadowBlur = 36;
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill(); ctx.restore();
     ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
     const spin = t * 0.00006, levels = [-0.45, -0.15, 0.15, 0.45, 0.7], N = 80;
     ctx.lineWidth = 1.4;
     for (let li = 0; li < levels.length; li++) {
-      ctx.strokeStyle = `rgba(34,211,238,${0.38 + li * 0.12})`;
+      ctx.strokeStyle = `rgba(111,226,235,${0.35 + li * 0.12})`;
       ctx.beginPath();
       for (let i = 0; i < N; i++) for (let j = 0; j < N * 2; j++) {
         const lat = -Math.PI / 2 + (i / N) * Math.PI, lon = (j / (N * 2)) * Math.PI * 2;
@@ -165,10 +177,10 @@ footer{margin-top:30px;text-align:center;color:var(--dim);font-size:13px}
       ctx.stroke();
     }
     const edge = ctx.createRadialGradient(cx, cy, R * 0.75, cx, cy, R);
-    edge.addColorStop(0, 'rgba(5,8,12,0)'); edge.addColorStop(1, 'rgba(5,8,12,.75)');
+    edge.addColorStop(0, 'rgba(6,11,12,0)'); edge.addColorStop(1, 'rgba(6,11,12,.7)');
     ctx.fillStyle = edge; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
     ctx.restore();
-    ctx.strokeStyle = 'rgba(34,211,238,.6)'; ctx.lineWidth = 1.5;
+    ctx.strokeStyle = 'rgba(51,204,215,.65)'; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.arc(cx, cy, R, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
   }
   const ro = new ResizeObserver(() => { size(); draw(t0); });
