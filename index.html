@@ -9,7 +9,7 @@
 <meta property="og:title" content="Daniel Lozano · KendalXR">
 <meta property="og:description" content="XR dev · aprendiendo IA en AWS · Santa Cruz, Bolivia">
 <meta property="og:image" content="img/walkback.jpg">
-<script>if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.className = 'anim';</script>
+<script>if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]quieto/.test(location.search)) document.documentElement.className = 'anim';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Space+Grotesk:wght@500;600;700&display=swap">
@@ -57,6 +57,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #planet{position:relative;display:block;width:300px;height:240px;image-rendering:crisp-edges;image-rendering:pixelated}
 .tf{display:inline-flex;align-items:center;gap:10px;margin-top:2px;font:12px/1 var(--pixel);letter-spacing:.05em;color:var(--soft)}
 .bar{position:relative;display:inline-block;width:96px;height:8px;background:rgba(111,226,235,.12)}
+.pp{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;color:var(--aqua);background:rgba(255,255,255,.04);border:1px solid var(--line2);transition:background .2s,border-color .2s}
+.pp:hover{border-color:var(--aqua);background:rgba(51,204,215,.12)}
+.pp:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+.pp svg{display:block;width:12px;height:12px;fill:currentColor}
 .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--aqua)}
 .bar::after{content:"";position:absolute;left:0;top:0;width:100%;height:100%;background:repeating-linear-gradient(90deg,transparent 0 6px,var(--bg) 6px 8px)}
 .ava{position:relative;width:108px;height:108px;margin:22px auto 14px;border-radius:50%;padding:4px;isolation:isolate}
@@ -154,7 +158,7 @@ footer{margin-top:44px;text-align:center}
       <div class="glow" id="glow" aria-hidden="true"></div>
       <canvas id="planet" role="img" aria-label="Un planeta en pixel art que gira y se terraforma: empieza rojo como Marte y se llena de agua, verde y nubes"></canvas>
     </div>
-    <p class="tf rv" style="--dl:.15s" aria-hidden="true"><span id="tf">MARTE · 0%</span><span class="bar"><i id="tfbar"></i></span></p>
+    <p class="tf rv" style="--dl:.15s"><span id="tf" aria-hidden="true">MARTE · 0%</span><span class="bar" aria-hidden="true"><i id="tfbar"></i></span><button class="pp" id="play" type="button"></button></p>
     <div class="ava rv" style="--dl:.25s"><div class="fb" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="sil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fe2eb"/><stop offset="1" stop-color="#096167"/></linearGradient></defs><circle cx="50" cy="39" r="17" fill="url(#sil)"/><path d="M13 100c2-21 17-33 37-33s35 12 37 33z" fill="url(#sil)"/></svg></div><img src="img/avatar.jpg" alt="Daniel Lozano" onerror="this.remove()"></div>
     <h1 class="rv" style="--dl:.35s">Daniel Lozano</h1>
     <p class="handle rv" style="--dl:.45s">@kendalxr.dev</p>
@@ -174,7 +178,7 @@ footer{margin-top:44px;text-align:center}
 
 <script>
 (() => {
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]quieto/.test(location.search);
   const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
@@ -401,11 +405,11 @@ footer{margin-top:44px;text-align:center}
   function drawSky(t) {
     sx.clearRect(0, 0, SW, SH);
     for (const s of stars) {
-      const a = still ? s.b : Math.max(.1, Math.min(1, s.b + .45 * Math.sin(t * .001 * s.v + s.p)));
+      const a = paused ? s.b : Math.max(.1, Math.min(1, s.b + .45 * Math.sin(t * .001 * s.v + s.p)));
       sx.globalAlpha = Math.max(.15, Math.round(a * 3) / 3); sx.fillStyle = s.c;
       if (s.big && a > .7) { sx.fillRect(s.x - 2, s.y, 5, 1); sx.fillRect(s.x, s.y - 2, 1, 5); } else sx.fillRect(s.x, s.y, s.big ? 2 : 1, s.big ? 2 : 1);
     }
-    if (!still) {
+    if (!paused) {
       if (!shoot && t > nextShoot) shoot = { x: Math.random() * SW * .7 + SW * .2, y: Math.random() * SH * .35, t0: t };
       if (shoot) {
         const k = (t - shoot.t0) / 900;
@@ -416,19 +420,28 @@ footer{margin-top:44px;text-align:center}
     sx.globalAlpha = 1;
   }
 
-  // ---------- Un solo bucle, a 30 cuadros: se frena si la pestaña no se ve; el planeta, si no está en pantalla ----------
-  let running = false, last = 0, planetOn = true;
+  // ---------- Un solo bucle, a 30 cuadros, con reloj propio: pausar y seguir no salta de fase ----------
+  // Con «reducir movimiento» en el sistema arranca quieto (WCAG), y el botón deja moverlo igual: lo elige quien mira.
+  // Sin esa preferencia arranca en marcha, y el botón lo pausa (WCAG 2.2.2: lo que se mueve solo se tiene que poder parar).
+  let paused = still, running = false, last = 0, prev = 0, clock = 0, planetOn = true;
+  const play = document.getElementById('play');
+  const PLAY = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg>', PAUSE = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5h2.6v9H2.5zM6.9 1.5h2.6v9H6.9z"/></svg>';
+  const pintarBoton = () => { play.innerHTML = paused ? PLAY : PAUSE; play.setAttribute('aria-label', paused ? 'Mover el planeta' : 'Pausar el planeta'); play.setAttribute('aria-pressed', String(!paused)); };
   function loop(t) {
     if (!running) return;
-    if (t - last >= 33) { last = t; drawSky(t); if (planetOn) drawPlanet(t); }
+    if (!prev) prev = t;
+    clock += Math.min(100, t - prev); prev = t;
+    if (t - last >= 33) { last = t; drawSky(clock); if (planetOn) drawPlanet(clock); }
     requestAnimationFrame(loop);
   }
-  const start = () => { if (still || running || document.hidden) return; running = true; requestAnimationFrame(loop); };
-  document.addEventListener('visibilitychange', () => { if (document.hidden) running = false; else start(); });
+  const start = () => { if (paused || running || document.hidden) return; running = true; prev = 0; requestAnimationFrame(loop); };
+  const stop = () => { running = false; };
+  play.addEventListener('click', () => { paused = !paused; pintarBoton(); if (paused) { stop(); shoot = null; drawSky(clock); } else start(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else start(); });
   if ('IntersectionObserver' in window) new IntersectionObserver(e => { planetOn = e[0].isIntersecting; }).observe(cv);
-  addEventListener('resize', () => { sizeSky(); drawSky(performance.now()); });
-  sizeSky();
-  if (still) { drawSky(0); const c = render(1, .6, .8); tf.textContent = 'HABITABLE · 100%'; bar.style.width = '100%'; glow.style.setProperty('--atmo', `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},.34)`); }
+  addEventListener('resize', () => { sizeSky(); drawSky(clock); });
+  sizeSky(); pintarBoton();
+  if (still) { clock = 17000; drawSky(0); drawPlanet(clock); }
   else { drawSky(0); drawPlanet(0); start(); }
 })();
 </script>
