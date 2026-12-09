@@ -17,11 +17,12 @@
      Títulos en Georgia (la display del tablero), texto en la sans del sistema.
    LAYOUT: celular primero: banda con el planeta, avatar, links con ícono en cuadrado petróleo, proyectos 16:9. */
 :root{color-scheme:light dark;
-  --bg:light-dark(#f6f4f0,#0d1516);--card:light-dark(#ffffff,#152020);--card2:light-dark(#eeefea,#1e292a);
-  --line:light-dark(#d7e0de,#293536);--ink:light-dark(#172628,#e3ecea);--soft:light-dark(#425052,#beccca);
-  --dim:light-dark(#57686b,#98a6a5);--pri:light-dark(#096167,#73c4ca);--priS:light-dark(#dcf3f4,#13383b);
+  --bg:#f6f4f0;--card:#ffffff;--card2:#eeefea;--line:#d7e0de;--ink:#172628;--soft:#425052;
+  --dim:#57686b;--pri:#096167;--priS:#dcf3f4;--onpri:#ffffff;
   --band:#0f3236;--band2:#1a4346;--hud:#33ccd7;--hudSoft:#6fe2eb;--white:#ffffff;
-  --serif:Georgia,"Times New Roman",serif;--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+  --serif:Georgia,"Times New Roman",serif;--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1516;--card:#152020;--card2:#1e292a;--line:#293536;--ink:#e3ecea;
+  --soft:#beccca;--dim:#98a6a5;--pri:#73c4ca;--priS:#13383b;--onpri:#0d1516}}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;min-height:100vh;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
@@ -41,7 +42,7 @@ h2{margin:30px 2px 12px;font:600 22px/1.2 var(--serif);letter-spacing:-.02em}
 .lk:hover,.lk:focus-visible{border-color:var(--pri);outline:none}
 .lk:active{transform:scale(.98)}
 .lk .ic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--pri)}
-.lk .ic svg{width:22px;height:22px;fill:light-dark(#ffffff,#0d1516)}
+.lk .ic svg{width:22px;height:22px;fill:var(--onpri)}
 .lk div{flex:1}
 .lk b{display:block;font-weight:600;line-height:1.25}
 .lk div span{display:block;color:var(--dim);font-size:13px;overflow-wrap:anywhere}
@@ -60,7 +61,9 @@ h2{margin:30px 2px 12px;font:600 22px/1.2 var(--serif);letter-spacing:-.02em}
 .pj .top i{font-style:normal;color:var(--dim);flex:none}
 .pj p{margin-top:6px;color:var(--soft);font-size:15px;line-height:1.5}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.chip{--c:#506063;--k:light-dark(var(--c),color-mix(in srgb,var(--c) 45%,#ffffff));display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:600;color:var(--k);background:color-mix(in srgb,var(--k) 13%,transparent);border:1px solid color-mix(in srgb,var(--k) 35%,transparent)}
+.chip{--c:#506063;--k:var(--c);display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:600;color:var(--k);background:var(--card2);border:1px solid var(--line)}
+@supports (color:color-mix(in srgb,red 50%,blue)){.chip{background:color-mix(in srgb,var(--k) 13%,transparent);border-color:color-mix(in srgb,var(--k) 35%,transparent)}
+@media(prefers-color-scheme:dark){.chip{--k:color-mix(in srgb,var(--c) 45%,#ffffff)}}}
 .chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--k)}
 footer{margin-top:32px;text-align:center}
 .motto{font:italic 15px/1.5 var(--serif);color:var(--soft)}
