@@ -4,11 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Daniel Lozano · KendalXR</title>
-<meta name="description" content="Daniel Lozano · KendalXR. XR dev, aprendiendo IA en AWS. Links y proyectos.">
+<meta name="description" content="Daniel Lozano (KendalXR): aprendiendo IA en AWS y construyendo XR para Meta Quest 3. Proyectos con demo y código.">
+<meta name="author" content="Daniel Lozano">
 <meta name="theme-color" content="#05090b">
+<link rel="canonical" href="https://kendal-dev.github.io/">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KendalXR">
+<meta property="og:url" content="https://kendal-dev.github.io/">
 <meta property="og:title" content="Daniel Lozano · KendalXR">
-<meta property="og:description" content="XR dev · aprendiendo IA en AWS · Santa Cruz, Bolivia">
-<meta property="og:image" content="img/walkback.jpg">
+<meta property="og:description" content="Aprendiendo IA en AWS · XR en Meta Quest 3 · Santa Cruz, Bolivia">
+<meta property="og:image" content="https://kendal-dev.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Daniel Lozano, @kendalxr.dev, junto a un planeta en pixel art">
+<meta property="og:locale" content="es_BO">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Daniel Lozano","alternateName":"KendalXR","url":"https://kendal-dev.github.io/","image":"https://kendal-dev.github.io/img/og.png","jobTitle":"XR developer","address":{"@type":"PostalAddress","addressLocality":"Santa Cruz de la Sierra","addressCountry":"BO"},"sameAs":["https://www.linkedin.com/in/danielvr-dev","https://github.com/kendal-dev","https://www.instagram.com/kendalxr.dev"],"knowsAbout":["Realidad mixta","Meta Quest 3","Unity","Amazon Web Services","Inteligencia artificial","Python"]}</script>
 <script>if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]quieto/.test(location.search)) document.documentElement.className = 'anim';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,7 +63,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* portada */
 .hud{display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 2px 0;font:12px/1 var(--pixel);letter-spacing:.06em;color:var(--aqua)}
-.hud span:last-child{display:inline-flex;align-items:center;gap:7px;color:var(--soft)}
+.hud .on{display:inline-flex;align-items:center;gap:7px;color:var(--soft)}
 .dot{display:inline-block;width:8px;height:8px;background:var(--aqua);box-shadow:0 0 10px var(--cyan);animation:blink 1.6s steps(2) infinite}
 .hero{text-align:center}
 .stage{position:relative;width:300px;height:240px;margin:6px auto 0}
@@ -72,6 +87,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 h1{font:700 42px/1.05 var(--display);letter-spacing:-.03em;color:#fff}
 @supports (-webkit-background-clip:text) or (background-clip:text){
   h1{background:linear-gradient(95deg,#fff 10%,var(--aqua) 38%,#fff 62%,var(--aqua) 90%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shimmer 7s ease-in-out infinite alternate}}
+.role{margin-top:12px;font-size:15px;line-height:1.45;color:var(--soft)}
+.hud-r{display:inline-flex;align-items:center;gap:12px}
+.lang{display:inline-flex;overflow:hidden;border:1px solid var(--line2);border-radius:8px}
+.lang button{min-width:34px;min-height:28px;padding:0 8px;font:12px/1 var(--pixel);letter-spacing:.05em;color:var(--soft)}
+.lang button[aria-pressed="true"]{color:#061012;background:var(--aqua)}
+.lang button:focus-visible{outline:2px solid var(--aqua);outline-offset:-2px}
+.nos{margin-top:24px;text-align:center;color:var(--soft)}.nos a{color:var(--aqua);text-decoration:underline}
 .handle{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:999px;font:600 14px/1.4 var(--display);color:var(--aqua);background:rgba(51,204,215,.1);border:1px solid rgba(51,204,215,.32)}
 
 /* links */
@@ -152,26 +174,28 @@ footer{margin-top:44px;text-align:center}
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="nebula" aria-hidden="true"></div>
 <main class="wrap">
-  <div class="hud" aria-hidden="true"><span id="hudname">KENDALXR</span><span><i class="dot"></i>ONLINE</span></div>
+  <div class="hud"><span id="hudname" aria-hidden="true">KENDALXR</span><div class="hud-r"><div class="lang" id="lang" role="group" aria-label="Idioma"><button type="button" data-l="es" lang="es">ES</button><button type="button" data-l="en" lang="en">EN</button></div><span class="on" aria-hidden="true"><i class="dot"></i>ONLINE</span></div></div>
   <header class="hero">
     <div class="stage rv">
       <div class="glow" id="glow" aria-hidden="true"></div>
-      <canvas id="planet" role="img" aria-label="Un planeta en pixel art que gira y se terraforma: empieza rojo como Marte y se llena de agua, verde y nubes"></canvas>
+      <canvas id="planet" role="img" aria-label=""></canvas>
     </div>
     <p class="tf rv" style="--dl:.15s"><span id="tf" aria-hidden="true">MARTE · 0%</span><span class="bar" aria-hidden="true"><i id="tfbar"></i></span><button class="pp" id="play" type="button"></button></p>
     <div class="ava rv" style="--dl:.25s"><div class="fb" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="sil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fe2eb"/><stop offset="1" stop-color="#096167"/></linearGradient></defs><circle cx="50" cy="39" r="17" fill="url(#sil)"/><path d="M13 100c2-21 17-33 37-33s35 12 37 33z" fill="url(#sil)"/></svg></div><img src="img/avatar.jpg" alt="Daniel Lozano" onerror="this.remove()"></div>
     <h1 class="rv" style="--dl:.35s">Daniel Lozano</h1>
     <p class="handle rv" style="--dl:.45s">@kendalxr.dev</p>
+    <p class="role rv" id="role" style="--dl:.5s">Aprendiendo IA en AWS · XR en Meta Quest 3</p>
   </header>
 
   <nav class="links" id="links" aria-label="Enlaces"></nav>
+  <noscript><p class="nos"><a href="https://www.linkedin.com/in/danielvr-dev">LinkedIn</a> · <a href="https://github.com/kendal-dev">GitHub</a> · <a href="https://www.instagram.com/kendalxr.dev">Instagram</a> · <a href="mailto:lozano.daniel.dev@gmail.com">lozano.daniel.dev@gmail.com</a></p></noscript>
 
-  <h2 class="rv"><span class="px">04</span>Proyectos</h2>
+  <h2 class="rv"><span class="px">04</span><span id="hproj">Proyectos</span></h2>
   <div class="areas rv" id="areas" role="group" aria-label="Filtrar proyectos por área"></div>
   <div class="projects" id="projects"></div>
 
   <footer>
-    <p class="motto">disciplina · enfoque · aprendizaje · libertad</p>
+    <p class="motto" id="motto">disciplina · enfoque · aprendizaje · libertad</p>
     <p class="sig">DANIEL LOZANO · KENDALXR</p>
   </footer>
 </main>
@@ -192,61 +216,115 @@ footer{margin-top:44px;text-align:center}
     mail: '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="m3.9 7.2 8.1 5.9 8.1-5.9"/></g>',
     doc: '<path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5zM7 11v2h10v-2zm0 4v2h10v-2zm0-8v2h5V7z"/>'
   };
+  // ---------- Dos idiomas: español por defecto; inglés si el navegador está en otro idioma o se elige EN ----------
+  // (PRO-3: varios builders aceptados de la región tienen portafolio con selector EN | ES.)
+  const TX = {
+    es: { lang: 'Idioma', role: 'Aprendiendo IA en AWS · XR en Meta Quest 3', links: 'Enlaces', proj: 'Proyectos', filtro: 'Filtrar proyectos por área', todo: 'Todo',
+      motto: 'disciplina · enfoque · aprendizaje · libertad', mars: 'MARTE · 0%', terra: 'TERRAFORMANDO', hab: 'HABITABLE · 100%', reset: 'REINICIANDO…',
+      play: 'Mover el planeta', pause: 'Pausar el planeta', de: (k, t) => `${k} de ${t}`,
+      planet: 'Un planeta en pixel art que gira y se terraforma: empieza rojo como Marte y se llena de agua, verde y nubes' },
+    en: { lang: 'Language', role: 'Learning AI on AWS · XR on Meta Quest 3', links: 'Links', proj: 'Projects', filtro: 'Filter projects by area', todo: 'All',
+      motto: 'discipline · focus · learning · freedom', mars: 'MARS · 0%', terra: 'TERRAFORMING', hab: 'HABITABLE · 100%', reset: 'RESETTING…',
+      play: 'Play the planet', pause: 'Pause the planet', de: (k, t) => `${t}: ${k}`,
+      planet: 'A pixel-art planet that spins and terraforms itself: it starts red like Mars and fills with water, green and clouds' }
+  };
+  let lang = (() => { try { const g = localStorage.getItem('kxr-lang'); if (g === 'es' || g === 'en') return g; } catch (e) {} return /^es/i.test(navigator.language || 'es') ? 'es' : 'en'; })();
+  const tx = v => typeof v === 'string' ? v : v[lang];
+
+  // Primero lo profesional (PRO-4 y PRO-5: GitHub es la prueba, AWS Builder Center la evidencia, LinkedIn la difusión); lo personal, al final.
   const LINKS = [
     { i: 'in', t: 'LinkedIn', s: 'Daniel Lozano', u: 'https://www.linkedin.com/in/danielvr-dev' },
-    { i: 'ig', t: 'Instagram', s: '@kendalxr.dev', u: 'https://www.instagram.com/kendalxr.dev' },
     { i: 'gh', t: 'GitHub', s: 'kendal-dev', u: 'https://github.com/kendal-dev' },
-    { i: 'sp', t: 'Spotify', s: 'Lo que suena mientras programo', u: 'https://open.spotify.com/user/7tph2l8zxdoco48wsdlcl3l7j' },
-    { i: 'mail', t: 'Correo', s: 'lozano.daniel.dev@gmail.com', u: 'mailto:lozano.daniel.dev@gmail.com', self: true },
-    { i: 'doc', t: 'Artículos', s: 'Pronto, en AWS Builder Center', u: '', off: true }
+    { i: 'doc', t: { es: 'Artículos', en: 'Articles' }, s: { es: 'Pronto, en AWS Builder Center', en: 'Soon, on AWS Builder Center' }, u: '', off: true },
+    { i: 'mail', t: { es: 'Correo', en: 'Email' }, s: 'lozano.daniel.dev@gmail.com', u: 'mailto:lozano.daniel.dev@gmail.com', self: true },
+    { i: 'ig', t: 'Instagram', s: '@kendalxr.dev', u: 'https://www.instagram.com/kendalxr.dev' },
+    { i: 'sp', t: 'Spotify', s: { es: 'Lo que suena mientras programo', en: 'What I listen to while coding' }, u: 'https://open.spotify.com/user/7tph2l8zxdoco48wsdlcl3l7j' }
   ];
-  document.getElementById('links').innerHTML = LINKS.map((l, n) => {
-    const href = l.u ? `href="${esc(l.u)}"${l.self ? '' : ' target="_blank" rel="noopener"'}` : 'aria-disabled="true"';
-    return `<a class="lk rv${l.off ? ' off' : ''}" style="--dl:${(.5 + n * .07).toFixed(2)}s" ${href}><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[l.i]}</svg></span>
-      <div><b>${esc(l.t)}</b><span>${esc(l.s)}</span></div><i aria-hidden="true">${l.off ? '' : '↗'}</i></a>`;
-  }).join('');
+  const linksEl = document.getElementById('links');
+  const renderLinks = first => {
+    linksEl.innerHTML = LINKS.map((l, n) => {
+      const href = l.u ? `href="${esc(l.u)}"${l.self ? '' : ' target="_blank" rel="noopener"'}` : 'aria-disabled="true"';
+      return `<a class="lk${first ? ' rv' : ''}${l.off ? ' off' : ''}" style="--dl:${(.5 + n * .07).toFixed(2)}s" ${href}><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[l.i]}</svg></span>
+        <div><b>${esc(tx(l.t))}</b><span>${esc(tx(l.s))}</span></div><i aria-hidden="true">${l.off ? '' : '↗'}</i></a>`;
+    }).join('');
+  };
 
   // ---------- Proyectos: 2×2. Repo en todos, a lo ancho; Walkback suma Demo y Web arriba ----------
   // Un color por área: los tonos de los pilares y gráficos del tablero, aclarados para el fondo oscuro.
-  const AREAS = { quest: ['Meta Quest 3', '#33ccd7'], mr: ['MR', '#b49bff'], hands: ['Hand tracking', '#5fd38d'], model: ['Modelado 3D', '#b8e05a'],
-    web: ['Web', '#6cb6ff'], nasa: ['Datos de la NASA', '#f0a24a'], meteo: ['Meteorología', '#ffd36b'], py: ['Python', '#8fa8ff'],
-    elec: ['Electrónica', '#ff8a7a'], local: ['IA local', '#ff8fc0'] };
+  const AREAS = { quest: ['Meta Quest 3', 'Meta Quest 3', '#33ccd7'], mr: ['MR', 'MR', '#b49bff'], hands: ['Hand tracking', 'Hand tracking', '#5fd38d'],
+    model: ['Modelado 3D', '3D modeling', '#b8e05a'], web: ['Web', 'Web', '#6cb6ff'], nasa: ['Datos de la NASA', 'NASA data', '#f0a24a'],
+    meteo: ['Meteorología', 'Weather data', '#ffd36b'], py: ['Python', 'Python', '#8fa8ff'], elec: ['Electrónica', 'Electronics', '#ff8a7a'],
+    local: ['IA local', 'Local AI', '#ff8fc0'] };
+  const area = a => AREAS[a][lang === 'es' ? 0 : 1];
   const ACT = {
     Demo: '<circle cx="12" cy="12" r="9"/><path d="M10 8.6l5.2 3.4-5.2 3.4z"/>',
     Web: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.7 5.6 3.7 9s-1.3 6.4-3.7 9c-2.4-2.6-3.7-5.6-3.7-9S9.6 5.6 12 3z"/>',
     Repo: '<path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5"/>'
   };
   const PROJECTS = [
-    { img: 'img/loto.jpg', t: 'LOTO XR', p: 'Bloqueo y etiquetado de máquinas en realidad mixta: el docente ve cada intento.',
+    { img: 'img/loto.jpg', t: 'LOTO XR',
+      p: { es: 'Bloqueo y etiquetado de máquinas en realidad mixta: el docente ve cada intento.', en: 'Lockout/tagout practice for machines in mixed reality: the teacher sees every attempt.' },
       areas: ['quest', 'mr', 'hands', 'model', 'web'], repo: 'https://github.com/kendal-dev/LOTO' },
-    { img: 'img/walkback.jpg', t: 'Walkback', p: 'Caminatas en Marte: a cada paso dice si el astronauta todavía puede volver al hábitat.',
+    { img: 'img/walkback.jpg', t: 'Walkback',
+      p: { es: 'Caminatas en Marte: a cada paso dice si el astronauta todavía puede volver al hábitat.', en: 'Walks on Mars: at every step it tells whether the astronaut can still make it back to the habitat.' },
       areas: ['quest', 'mr', 'nasa'], repo: 'https://github.com/kendal-dev/Walkback',
       extra: [['Demo', 'https://youtu.be/3ttjGnluXzw'], ['Web', 'https://kendal-dev.github.io/Walkback/']] },
-    { img: 'img/desecacion.jpg', t: 'Ventana de desecación', p: 'La hora justa para aplicar el desecante de presiembra, con datos reales de Viru Viru.',
+    { img: 'img/desecacion.jpg', t: { es: 'Ventana de desecación', en: 'Desiccation Window' },
+      p: { es: 'La hora justa para aplicar el desecante de presiembra, con datos reales de Viru Viru.', en: 'The right hour to apply pre-planting desiccant, using real data from the Viru Viru station.' },
       areas: ['py', 'meteo', 'nasa', 'local', 'web'], repo: 'https://github.com/kendal-dev/ventana-desecacion' },
-    { img: 'img/silo.jpg', t: 'Silo inteligente', p: 'Decide cuándo ventilar, deja ver adentro sin entrar y frena si hay peligro.',
+    { img: 'img/silo.jpg', t: { es: 'Silo inteligente', en: 'Smart Silo' },
+      p: { es: 'Decide cuándo ventilar, deja ver adentro sin entrar y frena si hay peligro.', en: 'Decides when to ventilate, lets you see inside without going in, and stops if there is danger.' },
       areas: ['elec', 'quest', 'mr', 'local', 'web'], repo: 'https://github.com/kendal-dev/silo-seguro-ieee-upb' }
   ];
-  const boton = (k, u, cls, t) => `<a class="act ${cls}" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(k)} de ${esc(t)}"><svg viewBox="0 0 24 24" aria-hidden="true">${ACT[k]}</svg>${esc(k)}</a>`;
+  const boton = (k, u, cls, t) => `<a class="act ${cls}" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(TX[lang].de(k, t))}"><svg viewBox="0 0 24 24" aria-hidden="true">${ACT[k]}</svg>${esc(k)}</a>`;
   const pj = document.getElementById('projects');
-  pj.innerHTML = PROJECTS.map((p, n) =>
-    `<article class="pj rv" style="--dl:${(n % 2 * .1).toFixed(2)}s" data-areas="${p.areas.join(' ')}">
-      <a class="im" href="${esc((p.extra || [[0, p.repo]])[0][1])}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="n">0${n + 1}</span><img src="${esc(p.img)}" alt="" loading="lazy" width="800" height="600"></a>
-      <div class="bd"><h3>${esc(p.t)}</h3><p>${esc(p.p)}</p>
-        <div class="chips">${p.areas.map(a => { const c = AREAS[a][1]; return `<span class="chip" style="--c:${c};--cb:${rgba(c, .1)};--cl:${rgba(c, .32)}">${esc(AREAS[a][0])}</span>`; }).join('')}</div>
-        <div class="acts">${(p.extra || []).map(([k, u]) => boton(k, u, 'half', p.t)).join('')}${boton('Repo', p.repo, 'main', p.t)}</div>
-      </div></article>`).join('');
+  const renderProjects = first => {
+    pj.innerHTML = PROJECTS.map((p, n) => {
+      const t = tx(p.t);
+      return `<article class="pj${first ? ' rv' : ''}" style="--dl:${(n % 2 * .1).toFixed(2)}s" data-areas="${p.areas.join(' ')}">
+      <a class="im" href="${esc((p.extra || [[0, p.repo]])[0][1])}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="n">0${n + 1}</span><img src="${esc(p.img)}" alt="" loading="lazy" decoding="async" width="800" height="600"></a>
+      <div class="bd"><h3>${esc(t)}</h3><p>${esc(tx(p.p))}</p>
+        <div class="chips">${p.areas.map(a => { const c = AREAS[a][2]; return `<span class="chip" style="--c:${c};--cb:${rgba(c, .1)};--cl:${rgba(c, .32)}">${esc(area(a))}</span>`; }).join('')}</div>
+        <div class="acts">${(p.extra || []).map(([k, u]) => boton(k, u, 'half', t)).join('')}${boton('Repo', p.repo, 'main', t)}</div>
+      </div></article>`;
+    }).join('');
+  };
 
   // Filtro por área: solo las que usa algún proyecto, en el orden de AREAS. Tocar otra vez la misma la apaga.
   const usadas = Object.keys(AREAS).filter(a => PROJECTS.some(p => p.areas.includes(a)));
   const areasEl = document.getElementById('areas');
-  areasEl.innerHTML = ['all', ...usadas].map(a => `<button class="area" type="button" data-a="${a}" aria-pressed="${a === 'all'}"${a === 'all' ? '' : ` style="--c:${AREAS[a][1]}"`}>${a === 'all' ? 'Todo' : esc(AREAS[a][0])}</button>`).join('');
+  const renderAreas = () => {
+    areasEl.innerHTML = ['all', ...usadas].map(a => `<button class="area" type="button" data-a="${a}" aria-pressed="${a === 'all'}"${a === 'all' ? '' : ` style="--c:${AREAS[a][2]}"`}>${a === 'all' ? esc(TX[lang].todo) : esc(area(a))}</button>`).join('');
+  };
   areasEl.addEventListener('click', e => {
     const b = e.target.closest('.area'); if (!b) return;
     const sel = b.dataset.a === 'all' || b.getAttribute('aria-pressed') === 'true' ? 'all' : b.dataset.a;
     areasEl.querySelectorAll('.area').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.a === sel)));
     pj.querySelectorAll('.pj').forEach(c => c.classList.toggle('dim', sel !== 'all' && !c.dataset.areas.split(' ').includes(sel)));
   });
+
+  // Cambiar de idioma reescribe los textos sin recargar; el planeta y el botón se avisan por onLang.
+  let onLang = () => {};
+  const langEl = document.getElementById('lang');
+  function setLang(l, first) {
+    lang = l; document.documentElement.lang = l;
+    const t = TX[l];
+    document.getElementById('role').textContent = t.role;
+    document.getElementById('hproj').textContent = t.proj;
+    document.getElementById('motto').textContent = t.motto;
+    linksEl.setAttribute('aria-label', t.links);
+    areasEl.setAttribute('aria-label', t.filtro);
+    langEl.setAttribute('aria-label', t.lang);
+    document.getElementById('planet').setAttribute('aria-label', t.planet);
+    langEl.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
+    renderLinks(first); renderProjects(first); renderAreas(); onLang();
+  }
+  langEl.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.dataset.l === lang) return;
+    try { localStorage.setItem('kxr-lang', b.dataset.l); } catch (err) {}
+    setLang(b.dataset.l, false);
+  });
+  setLang(lang, true);
 
   // ---------- Animaciones: aparecer al verse, títulos que se decodifican y tarjetas que se inclinan con el mouse ----------
   const anim = document.documentElement.classList.contains('anim');
@@ -379,10 +457,10 @@ footer{margin-top:44px;text-align:center}
   const CYC = 26000, tf = document.getElementById('tf'), bar = document.getElementById('tfbar'), glow = document.getElementById('glow');
   function phase(u) {
     u %= CYC;
-    if (u < 3000) return [0, 'MARTE · 0%'];
-    if (u < 17000) { const p = (u - 3000) / 14000, T = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; return [T, 'TERRAFORMANDO ' + Math.round(T * 100) + '%']; }
-    if (u < 23000) return [1, 'HABITABLE · 100%'];
-    return [1 - (u - 23000) / 3000, 'REINICIANDO…'];
+    if (u < 3000) return [0, TX[lang].mars];
+    if (u < 17000) { const p = (u - 3000) / 14000, T = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; return [T, TX[lang].terra + ' ' + Math.round(T * 100) + '%']; }
+    if (u < 23000) return [1, TX[lang].hab];
+    return [1 - (u - 23000) / 3000, TX[lang].reset];
   }
   let lastLabel = '';
   function drawPlanet(t) {
@@ -427,7 +505,7 @@ footer{margin-top:44px;text-align:center}
   let paused = still, running = false, last = 0, prev = 0, clock = 0, planetOn = true;
   const play = document.getElementById('play');
   const PLAY = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg>', PAUSE = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5h2.6v9H2.5zM6.9 1.5h2.6v9H6.9z"/></svg>';
-  const pintarBoton = () => { play.innerHTML = paused ? PLAY : PAUSE; play.setAttribute('aria-label', paused ? 'Mover el planeta' : 'Pausar el planeta'); play.setAttribute('aria-pressed', String(!paused)); };
+  const pintarBoton = () => { play.innerHTML = paused ? PLAY : PAUSE; play.setAttribute('aria-label', paused ? TX[lang].play : TX[lang].pause); play.setAttribute('aria-pressed', String(!paused)); };
   function loop(t) {
     if (!running) return;
     if (!prev) prev = t;
@@ -441,6 +519,7 @@ footer{margin-top:44px;text-align:center}
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else start(); });
   if ('IntersectionObserver' in window) new IntersectionObserver(e => { planetOn = e[0].isIntersecting; }).observe(cv);
   addEventListener('resize', () => { sizeSky(); drawSky(clock); });
+  onLang = () => { pintarBoton(); lastLabel = ''; drawPlanet(clock); };
   sizeSky(); pintarBoton();
   if (still) { clock = 17000; drawSky(0); drawPlanet(clock); }
   else { drawSky(0); drawPlanet(0); start(); }
