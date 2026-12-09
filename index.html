@@ -5,101 +5,191 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Daniel Lozano · KendalXR</title>
 <meta name="description" content="Daniel Lozano · KendalXR. XR dev, aprendiendo IA en AWS. Links y proyectos.">
-<meta name="theme-color" content="#0f3236">
+<meta name="theme-color" content="#05090b">
 <meta property="og:title" content="Daniel Lozano · KendalXR">
 <meta property="og:description" content="XR dev · aprendiendo IA en AWS · Santa Cruz, Bolivia">
 <meta property="og:image" content="img/walkback.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
-/* VOICE: un dev joven, directo; solo dónde encontrarlo y qué construyó.
-   IDEA: una página más de su tablero KENDAL OS: la banda petróleo de la barra lateral, fichas blancas sobre papel.
-   PICTURE: un planeta que gira sobre la banda petróleo, dibujado con curvas de nivel cian (el HUD del tablero).
-   COLOUR and TYPE: los tokens del tablero (theme.js): papel #f6f4f0, petróleo #0f3236 y #096167; de noche #0d1516 y #73c4ca.
-     Títulos en Georgia (la display del tablero), texto en la sans del sistema.
-   LAYOUT: celular primero: banda con el planeta, avatar, links con ícono en cuadrado petróleo, proyectos 16:9. */
-:root{color-scheme:light dark;
-  --bg:#f6f4f0;--card:#ffffff;--card2:#eeefea;--line:#d7e0de;--ink:#172628;--soft:#425052;
-  --dim:#57686b;--pri:#096167;--priS:#dcf3f4;--onpri:#ffffff;
-  --band:#0f3236;--band2:#1a4346;--hud:#33ccd7;--hudSoft:#6fe2eb;--white:#ffffff;
-  --serif:Georgia,"Times New Roman",serif;--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1516;--card:#152020;--card2:#1e292a;--line:#293536;--ink:#e3ecea;
-  --soft:#beccca;--dim:#98a6a5;--pri:#73c4ca;--priS:#13383b;--onpri:#0d1516}}
-*{box-sizing:border-box;min-width:0;margin:0;padding:0}
-html{background:var(--bg);-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;min-height:100vh;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+/* VOICE: un dev joven, directo; dónde encontrarlo y qué construyó. Sin logros.
+   IDEA: un cielo de estrellas en pixel art y un planeta que se terraforma solo (Marte → habitable):
+   su sueño, el juego de terraformar planetas con datos de la NASA.
+   COLOUR: el lienzo y los cian del HUD de su tablero KENDAL OS (#060b0c, #33ccd7, #6fe2eb, petróleo #096167).
+     Un solo acento: el cian. El color fuerte lo pone el planeta. (Daniel, 09/12: «muy colorido».)
+   TYPE: Space Grotesk para títulos, Silkscreen (pixel) para rótulos, la del sistema para leer.
+   COMPAT: sin color-mix, sin :has, sin nesting: el navegador de Instagram tiene que verla igual. */
+:root{
+  --bg:#05090b;--card:#0c1a1d;--line:rgba(111,226,235,.14);--line2:rgba(51,204,215,.22);
+  --ink:#e6f6f7;--soft:#b3cdd0;--dim:#8aa6a9;
+  --cyan:#33ccd7;--aqua:#6fe2eb;--petrol:#096167;
+  --btn:linear-gradient(135deg,#6fe2eb,#1ebac4);
+  --display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --pixel:"Silkscreen",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:var(--bg);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 a{color:inherit;text-decoration:none}
-.band{position:relative;height:clamp(170px,30vh,240px);background:radial-gradient(120% 120% at 50% 0%,var(--band2),var(--band) 70%);overflow:hidden}
-.band canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.wrap{max-width:520px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) calc(28px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-right))}
-.who{position:relative;margin-top:-50px;text-align:center}
-.ava{width:100px;height:100px;margin:0 auto 12px;border-radius:50%;padding:4px;background:var(--bg)}
-.ava>*{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:var(--band);border:2px solid var(--hud);object-fit:cover;font:700 40px/1 var(--serif);color:var(--hudSoft)}
-h1{font:600 34px/1.08 var(--serif);letter-spacing:-.035em}
-.handle{margin-top:4px;font-weight:600;color:var(--pri)}
-.tag{margin-top:8px;color:var(--soft);font-size:15px}
-h2{margin:30px 2px 12px;font:600 22px/1.2 var(--serif);letter-spacing:-.02em}
-.links{display:grid;gap:10px;margin-top:22px}
-.lk{display:flex;align-items:center;gap:14px;min-height:62px;padding:10px 14px 10px 10px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(15,50,54,.06);transition:border-color .2s,transform .1s}
-.lk:hover,.lk:focus-visible{border-color:var(--pri);outline:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* el cielo */
+#sky{position:fixed;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.nebula{position:fixed;left:-10%;top:-10%;width:120%;height:120%;z-index:0;pointer-events:none;
+  background:radial-gradient(42% 30% at 12% 8%,rgba(9,97,103,.42),transparent 70%),
+    radial-gradient(42% 32% at 92% 24%,rgba(51,204,215,.18),transparent 70%),
+    radial-gradient(50% 38% at 70% 88%,rgba(9,97,103,.36),transparent 70%),
+    radial-gradient(34% 26% at 20% 62%,rgba(111,226,235,.07),transparent 70%);
+  animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(2%,-3%,0) scale(1.06)}}
+.wrap{position:relative;z-index:1;max-width:600px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) calc(36px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-right))}
+
+/* portada */
+.hud{display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 2px 0;font:12px/1 var(--pixel);letter-spacing:.06em;color:var(--aqua)}
+.hud span:last-child{display:inline-flex;align-items:center;gap:7px;color:var(--soft)}
+.dot{display:inline-block;width:8px;height:8px;background:var(--aqua);box-shadow:0 0 10px var(--cyan);animation:blink 1.6s steps(2) infinite}
+.hero{text-align:center}
+.stage{position:relative;width:300px;height:240px;margin:6px auto 0}
+.glow{position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-118px 0 0 -115px;border-radius:50%;
+  background:radial-gradient(closest-side,var(--atmo,rgba(232,131,74,.4)),transparent);opacity:.9}
+#planet{position:relative;display:block;width:300px;height:240px;image-rendering:crisp-edges;image-rendering:pixelated}
+.tf{display:inline-flex;align-items:center;gap:10px;margin-top:2px;font:12px/1 var(--pixel);letter-spacing:.05em;color:var(--soft)}
+.bar{position:relative;display:inline-block;width:96px;height:8px;background:rgba(111,226,235,.12)}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--aqua)}
+.bar::after{content:"";position:absolute;left:0;top:0;width:100%;height:100%;background:repeating-linear-gradient(90deg,transparent 0 6px,var(--bg) 6px 8px)}
+.ava{position:relative;width:108px;height:108px;margin:22px auto 14px;border-radius:50%;padding:4px;isolation:isolate}
+.ava::before{content:"";position:absolute;left:0;top:0;width:100%;height:100%;border-radius:50%;z-index:-1;
+  background:conic-gradient(var(--aqua),var(--petrol),var(--cyan),#0a474b,var(--aqua));animation:spin 8s linear infinite}
+.ava>.fb{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#071315;border:3px solid var(--bg)}
+.ava .fb svg{width:62%;height:auto}
+.ava>img{position:absolute;left:4px;top:4px;width:calc(100% - 8px);height:calc(100% - 8px);border-radius:50%;object-fit:cover;border:3px solid var(--bg)}
+h1{font:700 42px/1.05 var(--display);letter-spacing:-.03em;color:#fff}
+@supports (-webkit-background-clip:text) or (background-clip:text){
+  h1{background:linear-gradient(95deg,#fff 20%,var(--aqua) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}}
+.handle{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:999px;font:600 14px/1.4 var(--display);color:var(--aqua);background:rgba(51,204,215,.1);border:1px solid rgba(51,204,215,.32)}
+
+/* links */
+.links{display:grid;gap:10px;margin-top:28px}
+.lk{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 16px 10px 10px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(16,34,38,.86),rgba(9,20,22,.86));border:1px solid var(--line);transition:transform .15s,border-color .2s,box-shadow .2s}
+.lk:hover{border-color:var(--aqua);box-shadow:0 12px 30px -16px var(--cyan);transform:translateY(-2px)}
+.lk:focus-visible,.act:focus-visible,.area:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
 .lk:active{transform:scale(.98)}
-.lk .ic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--pri)}
-.lk .ic svg{width:22px;height:22px;fill:var(--onpri)}
+.lk .ic{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:13px;background:var(--btn);color:#061012}
+.lk .ic svg{display:block;width:22px;height:22px;fill:currentColor}
 .lk div{flex:1}
-.lk b{display:block;font-weight:600;line-height:1.25}
+.lk b{display:block;font:600 16px/1.25 var(--display)}
 .lk div span{display:block;color:var(--dim);font-size:13px;overflow-wrap:anywhere}
-.lk i{font-style:normal;color:var(--dim)}
+.lk i{font-style:normal;font-weight:700;color:var(--aqua)}
 .lk.off{opacity:.55;pointer-events:none}
-.lk.off .ic{background:var(--card2)}
-.lk.off .ic svg{fill:var(--dim)}
-.projects{display:grid;gap:14px}
-.pj{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(15,50,54,.06);transition:border-color .2s,transform .1s}
-.pj:hover,.pj:focus-visible{border-color:var(--pri);outline:none}
-.pj:active{transform:scale(.99)}
-.pj img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--card2)}
-.pj .bd{padding:14px 16px 16px}
-.pj .top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.pj b{display:block;font:600 21px/1.2 var(--serif);letter-spacing:-.015em}
-.pj .top i{font-style:normal;color:var(--dim);flex:none}
-.pj p{margin-top:6px;color:var(--soft);font-size:15px;line-height:1.5}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.chip{--c:#506063;--k:var(--c);display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:600;color:var(--k);background:var(--card2);border:1px solid var(--line)}
-@supports (color:color-mix(in srgb,red 50%,blue)){.chip{background:color-mix(in srgb,var(--k) 13%,transparent);border-color:color-mix(in srgb,var(--k) 35%,transparent)}
-@media(prefers-color-scheme:dark){.chip{--k:color-mix(in srgb,var(--c) 45%,#ffffff)}}}
-.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--k)}
-footer{margin-top:32px;text-align:center}
-.motto{font:italic 15px/1.5 var(--serif);color:var(--soft)}
-.sig{margin-top:6px;color:var(--dim);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-@media(min-width:700px){.wrap{max-width:560px}h1{font-size:40px}}
-@media(prefers-reduced-motion:reduce){.lk,.pj,.lk:active,.pj:active{transition:none;transform:none}}
+.lk.off .ic{background:#1a2a2d;color:var(--dim)}
+
+/* proyectos */
+h2{display:flex;align-items:baseline;gap:12px;margin:44px 2px 12px;font:700 25px/1.2 var(--display);letter-spacing:-.02em}
+h2 .px{font:12px/1 var(--pixel);letter-spacing:.06em;color:var(--aqua)}
+.areas{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.area{min-height:32px;padding:6px 11px;border-radius:9px;font-size:13px;font-weight:600;color:var(--soft);background:rgba(255,255,255,.04);border:1px solid var(--line);transition:background .2s,border-color .2s,color .2s}
+.area:hover{border-color:rgba(111,226,235,.5)}
+.area[aria-pressed="true"]{color:#061012;background:var(--aqua);border-color:var(--aqua)}
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pj{display:flex;flex-direction:column;overflow:hidden;border-radius:18px;background:var(--card);border:1px solid var(--line2);transition:transform .15s,box-shadow .25s,border-color .2s,opacity .25s}
+.pj:hover{transform:translateY(-2px);border-color:rgba(111,226,235,.6);box-shadow:0 18px 40px -24px var(--cyan)}
+.pj.dim{opacity:.28;transform:scale(.98)}
+.pj .im{position:relative;display:block}
+.pj img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#0e1d20}
+.pj .im::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(rgba(12,26,29,0),var(--card))}
+.pj .n{position:absolute;left:10px;top:10px;z-index:1;padding:5px 7px;border-radius:7px;font:12px/1 var(--pixel);letter-spacing:.05em;color:#fff;background:rgba(5,9,11,.72);border:1px solid var(--line2)}
+.pj .bd{position:relative;display:flex;flex-direction:column;flex:1;margin-top:-10px;padding:0 12px 12px}
+.pj h3{font:700 18px/1.2 var(--display);letter-spacing:-.01em}
+.pj p{margin-top:5px;font-size:13px;line-height:1.45;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:7px;font-size:12px;font-weight:600;color:var(--aqua);background:rgba(51,204,215,.08);border:1px solid var(--line2)}
+.chip::before{content:"";width:5px;height:5px;background:var(--aqua)}
+.acts{display:flex;gap:6px;margin-top:auto;padding-top:12px}
+.act{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:50px;padding:6px 2px;border-radius:11px;font:600 12px/1 var(--display);color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);transition:background .2s,border-color .2s,transform .1s}
+.act svg{display:block;width:17px;height:17px;fill:none;stroke:var(--aqua);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.act:hover{border-color:var(--aqua);background:rgba(51,204,215,.12)}
+.act:active{transform:scale(.96)}
+.act.main{color:#061012;background:var(--btn);border-color:transparent}
+.act.main svg{stroke:#061012}
+
+footer{margin-top:44px;text-align:center}
+.motto{font:italic 15px/1.5 Georgia,"Times New Roman",serif;color:var(--soft)}
+.sig{margin-top:8px;font:12px/1.4 var(--pixel);letter-spacing:.08em;color:var(--dim)}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:0}}
+@media(max-width:349px){.projects{grid-template-columns:1fr}}
+@media(min-width:720px){
+  .wrap{max-width:680px}h1{font-size:52px}
+  .stage,#planet{width:400px;height:320px}
+  .glow{width:300px;height:300px;margin:-156px 0 0 -150px}
+  .projects{gap:14px}.pj .bd{padding:0 16px 16px}.pj h3{font-size:21px}.pj p{font-size:14px}.act{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="band"><canvas id="planet" aria-hidden="true"></canvas></div>
-<div class="wrap">
-  <header class="who">
-    <div class="ava"><img src="img/avatar.jpg" alt="Daniel Lozano" onerror="this.outerHTML='<div aria-hidden=&quot;true&quot;>K</div>'"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+<main class="wrap">
+  <div class="hud" aria-hidden="true"><span>KENDALXR</span><span><i class="dot"></i>ONLINE</span></div>
+  <header class="hero">
+    <div class="stage">
+      <div class="glow" id="glow" aria-hidden="true"></div>
+      <canvas id="planet" role="img" aria-label="Un planeta en pixel art que gira y se terraforma: empieza rojo como Marte y se llena de agua, verde y nubes"></canvas>
+    </div>
+    <p class="tf" aria-hidden="true"><span id="tf">MARTE · 0%</span><span class="bar"><i id="tfbar"></i></span></p>
+    <div class="ava"><div class="fb" id="fb" aria-hidden="true"></div><img src="img/avatar.jpg" alt="Daniel Lozano" onerror="this.remove()"></div>
     <h1>Daniel Lozano</h1>
     <p class="handle">@kendalxr.dev</p>
-    <p class="tag">XR dev · aprendiendo IA en AWS · Santa Cruz, Bolivia</p>
   </header>
 
   <nav class="links" id="links" aria-label="Enlaces"></nav>
 
-  <h2>Proyectos</h2>
+  <h2><span class="px">04</span>Proyectos</h2>
+  <div class="areas" id="areas" role="group" aria-label="Filtrar proyectos por área"></div>
   <div class="projects" id="projects"></div>
 
   <footer>
     <p class="motto">disciplina · enfoque · aprendizaje · libertad</p>
-    <p class="sig">Daniel Lozano · KendalXR</p>
+    <p class="sig">DANIEL LOZANO · KENDALXR</p>
   </footer>
-</div>
+</main>
 
 <script>
-{
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // ---------- El visor en pixel art (va en el avatar mientras no haya foto) ----------
+  function sprite(rows, pal) {
+    const w = Math.max(...rows.map(r => r.length)); let out = '';
+    rows.forEach((r, y) => {
+      for (let x = 0; x < r.length;) {
+        const ch = r[x]; if (!pal[ch]) { x++; continue; }
+        let e = x; while (e < r.length && r[e] === ch) e++;
+        out += `<rect x="${x}" y="${y}" width="${e - x}" height="1" fill="${pal[ch]}"/>`; x = e;
+      }
+    });
+    return `<svg viewBox="0 0 ${w} ${rows.length}" shape-rendering="crispEdges" aria-hidden="true">${out}</svg>`;
+  }
+  document.getElementById('fb').innerHTML = sprite([
+    '..wwwwwwwwwwww..',
+    '.wcwwwwwwwwwwww.',
+    'swkkwwwkkwwwkkws',
+    'swkkwwwkkwwwkkws',
+    'swwwwwwwwwwwwwws',
+    '.wwwwwgggggwwww.',
+    '..gggg.....gggg.'
+  ], { w: '#eef6f7', g: '#9db5b8', k: '#10272b', s: '#3d5d61', c: '#6fe2eb' });
+
+  // ---------- Links (íconos dibujados centrados en su cuadro de 24) ----------
   const ICON = {
-    in: '<path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm2.5 6.5V18h3V9.5zM8 5.6a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM11 9.5V18h3v-4.3c0-1.2.4-2.2 1.7-2.2s1.6 1 1.6 2.3V18h3v-4.9c0-2.7-1.4-3.8-3.4-3.8-1.5 0-2.4.8-2.9 1.5V9.5z"/>',
+    in: '<path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56z" transform="translate(.15 .1)"/>',
     ig: '<path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/>',
     gh: '<path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/>',
-    sp: '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 14.4a.75.75 0 0 1-1 .25c-2.8-1.7-6.3-2.1-10.4-1.2a.75.75 0 1 1-.3-1.46c4.5-1 8.4-.56 11.5 1.36.35.21.46.67.2 1.05zm1.3-2.9a.94.94 0 0 1-1.3.3c-3.2-2-8.1-2.55-11.9-1.4a.94.94 0 0 1-.55-1.8c4.3-1.3 9.7-.68 13.4 1.6.44.28.58.86.3 1.3zm.1-3c-3.9-2.3-10.3-2.5-14-1.4a1.13 1.13 0 1 1-.66-2.16c4.3-1.3 11.4-1.05 15.8 1.6a1.13 1.13 0 0 1-1.15 1.95z"/>',
+    sp: '<g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4.2 8.6c4.6-1.5 10.6-1.1 15.6 1.6"/><path d="M5.4 12.5c4-1.1 9-.7 12.8 1.4"/><path d="M6.6 16.3c3.4-.8 7.1-.5 10 1.1"/></g>',
     mail: '<path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.4 7H4v.6l8 5.4 8-5.4V7h-.4z"/>',
     doc: '<path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5zM7 11v2h10v-2zm0 4v2h10v-2zm0-8v2h5V7z"/>'
   };
@@ -111,89 +201,212 @@ footer{margin-top:32px;text-align:center}
     { i: 'mail', t: 'Correo', s: 'lozano.daniel.dev@gmail.com', u: 'mailto:lozano.daniel.dev@gmail.com', self: true },
     { i: 'doc', t: 'Artículos', s: 'Pronto, en AWS Builder Center', u: '', off: true }
   ];
-  // Un color por tecnología, con los tonos de los pilares del tablero; el mismo en todas las tarjetas.
-  const TECH = { 'Meta Quest 3': '#01929a', 'Unity': '#405a8b', 'Realidad mixta': '#7055b0', 'Datos de la NASA': '#c37829',
-    'Python': '#745519', 'Modelo local': '#27694a', 'Datos meteorológicos': '#016a5d', 'ESP32': '#a34a4a',
-    'IA local': '#80455d', 'Web': '#386a8c' };
-  const PROJECTS = [
-    { img: 'img/loto.jpg', alt: 'Panel de realidad mixta con los 4 pasos de bloqueo y etiquetado completados', t: 'LOTO XR',
-      p: 'Práctica de bloqueo y etiquetado de máquinas en realidad mixta: la máquina aparece en el aula real y el docente ve cada intento.',
-      tech: ['Meta Quest 3', 'Unity', 'Realidad mixta', 'Web'], u: 'https://github.com/kendal-dev/LOTO' },
-    { img: 'img/walkback.jpg', alt: 'Página de Walkback con Marte girando y la frase The safest way to go far', t: 'Walkback',
-      p: 'Planificador de caminatas en Marte: a cada paso dice si el astronauta todavía puede volver al hábitat.',
-      tech: ['Meta Quest 3', 'Unity', 'Realidad mixta', 'Datos de la NASA'], u: 'https://kendal-dev.github.io/Walkback/' },
-    { img: 'img/desecacion.jpg', alt: 'Relieve del Norte Integrado con la estación de Viru Viru marcada', t: 'Ventana de desecación',
-      p: 'A qué hora de mañana aplicar el desecante de presiembra, o esperar, comprobado con datos reales de la estación de Viru Viru.',
-      tech: ['Python', 'Modelo local', 'Datos meteorológicos'], u: 'https://github.com/kendal-dev/ventana-desecacion' },
-    { img: 'img/silo.jpg', alt: 'Maqueta 3D del silo con sensores, la placa y un Meta Quest 3 que lo mira por dentro', t: 'Silo inteligente',
-      p: 'Un silo de grano que decide cuándo ventilar, deja ver adentro sin entrar y frena si hay peligro.',
-      tech: ['ESP32', 'Meta Quest 3', 'IA local', 'Web'], u: 'https://github.com/kendal-dev/silo-seguro-ieee-upb' }
-  ];
-  const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   document.getElementById('links').innerHTML = LINKS.map(l => {
     const href = l.u ? `href="${esc(l.u)}"${l.self ? '' : ' target="_blank" rel="noopener"'}` : 'aria-disabled="true"';
     return `<a class="lk${l.off ? ' off' : ''}" ${href}><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[l.i]}</svg></span>
       <div><b>${esc(l.t)}</b><span>${esc(l.s)}</span></div><i aria-hidden="true">${l.off ? '' : '↗'}</i></a>`;
   }).join('');
-  document.getElementById('projects').innerHTML = PROJECTS.map(p =>
-    `<a class="pj" href="${esc(p.u)}" target="_blank" rel="noopener"><img src="${esc(p.img)}" alt="${esc(p.alt)}" loading="lazy" width="800" height="450">
-      <div class="bd"><div class="top"><b>${esc(p.t)}</b><i aria-hidden="true">↗</i></div><p>${esc(p.p)}</p>
-      <div class="chips">${p.tech.map(t => `<span class="chip" style="--c:${TECH[t] || '#506063'}">${esc(t)}</span>`).join('')}</div></div></a>`).join('');
 
-  // El planeta: una esfera girando sobre la banda petróleo, dibujada con curvas de nivel (los cian del HUD del tablero).
-  const cv = document.getElementById('planet'), ctx = cv.getContext('2d');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W = 0, H = 0, t0 = 0;
-  const size = () => {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    W = cv.clientWidth; H = cv.clientHeight;
-    cv.width = W * dpr; cv.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  // ---------- Proyectos: 2×2, cada uno con sus botones (el primero es el principal) ----------
+  const AREAS = { quest: 'Meta Quest 3', mr: 'MR', web: 'Web', nasa: 'Datos de la NASA', pyia: 'Python y IA', elec: 'Electrónica', local: 'IA local' };
+  const ACT = {
+    Demo: '<circle cx="12" cy="12" r="9"/><path d="M10 8.6l5.2 3.4-5.2 3.4z"/>',
+    Web: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.7 5.6 3.7 9s-1.3 6.4-3.7 9c-2.4-2.6-3.7-5.6-3.7-9S9.6 5.6 12 3z"/>',
+    Pitch: '<path d="M3 4h18M5 4v10h14V4M12 14v4M8.5 20.5 12 18l3.5 2.5"/>',
+    Repo: '<path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5"/>'
   };
-  const relief = (lat, lon) =>
-    Math.sin(lat * 3.1 + Math.cos(lon * 2.0) * 1.3) * 0.5 +
-    Math.sin(lon * 4.3 + lat * 1.7) * 0.3 + Math.cos(lat * 7.0 - lon * 3.0) * 0.2;
-  const stars = Array.from({ length: 50 }, () => [Math.random(), Math.random(), Math.random() * 1.2 + 0.2]);
-  function draw(t) {
-    if (!W) return;
-    ctx.clearRect(0, 0, W, H);
-    for (const [x, y, r] of stars) { ctx.fillStyle = `rgba(204,242,245,${0.25 + r * 0.3})`; ctx.fillRect(x * W, y * H * 0.75, r, r); }
-    const R = Math.min(W * 0.42, H * 1.0), cx = W / 2, cy = H + R * 0.35;
-    const g = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.5, R * 0.1, cx, cy, R);
-    g.addColorStop(0, '#11545a'); g.addColorStop(0.7, '#0a292b'); g.addColorStop(1, '#060b0c');
-    ctx.save(); ctx.shadowColor = 'rgba(51,204,215,.35)'; ctx.shadowBlur = 36;
-    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill(); ctx.restore();
-    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
-    const spin = t * 0.00006, levels = [-0.45, -0.15, 0.15, 0.45, 0.7], N = 80;
-    ctx.lineWidth = 1.4;
-    for (let li = 0; li < levels.length; li++) {
-      ctx.strokeStyle = `rgba(111,226,235,${0.35 + li * 0.12})`;
-      ctx.beginPath();
-      for (let i = 0; i < N; i++) for (let j = 0; j < N * 2; j++) {
-        const lat = -Math.PI / 2 + (i / N) * Math.PI, lon = (j / (N * 2)) * Math.PI * 2;
-        if ((relief(lat, lon) - levels[li] < 0) === (relief(lat, lon + Math.PI / N) - levels[li] < 0)) continue;
-        const L = lon + spin, x = Math.cos(lat) * Math.sin(L), z = Math.cos(lat) * Math.cos(L);
-        if (z < 0) continue;
-        const px = cx + x * R, py = cy - Math.sin(lat) * R;
-        ctx.moveTo(px, py); ctx.lineTo(px + 2.4, py + 0.5);
-      }
-      ctx.stroke();
-    }
-    const edge = ctx.createRadialGradient(cx, cy, R * 0.75, cx, cy, R);
-    edge.addColorStop(0, 'rgba(6,11,12,0)'); edge.addColorStop(1, 'rgba(6,11,12,.7)');
-    ctx.fillStyle = edge; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
-    ctx.restore();
-    ctx.strokeStyle = 'rgba(51,204,215,.65)'; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.arc(cx, cy, R, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
+  const PROJECTS = [
+    { img: 'img/loto.jpg', alt: 'Panel de realidad mixta con los 4 pasos de bloqueo y etiquetado completados', t: 'LOTO XR',
+      p: 'Bloqueo y etiquetado de máquinas en realidad mixta: el docente ve cada intento.',
+      areas: ['quest', 'mr', 'web'],
+      acts: [['Repo', 'https://github.com/kendal-dev/LOTO']] },
+    { img: 'img/walkback.jpg', alt: 'Página de Walkback con Marte girando y la frase The safest way to go far', t: 'Walkback',
+      p: 'Caminatas en Marte: a cada paso dice si el astronauta todavía puede volver al hábitat.',
+      areas: ['quest', 'mr', 'nasa'],
+      acts: [['Demo', 'https://youtu.be/3ttjGnluXzw'], ['Web', 'https://kendal-dev.github.io/Walkback/'], ['Repo', 'https://github.com/kendal-dev/Walkback']] },
+    { img: 'img/desecacion.jpg', alt: 'Relieve del Norte Integrado con la estación de Viru Viru marcada', t: 'Ventana de desecación',
+      p: 'La hora justa para aplicar el desecante de presiembra, con datos reales de Viru Viru.',
+      areas: ['pyia', 'local'],
+      acts: [['Pitch', 'https://kendal-dev.github.io/ventana-desecacion-pitch/'], ['Repo', 'https://github.com/kendal-dev/ventana-desecacion']] },
+    { img: 'img/silo.jpg', alt: 'Maqueta 3D del silo con sensores, la placa y un Meta Quest 3 que lo mira por dentro', t: 'Silo inteligente',
+      p: 'Decide cuándo ventilar, deja ver adentro sin entrar y frena si hay peligro.',
+      areas: ['elec', 'quest', 'local', 'web'],
+      acts: [['Pitch', 'https://kendal-dev.github.io/silo-seguro-ieee-upb/'], ['Repo', 'https://github.com/kendal-dev/silo-seguro-ieee-upb']] }
+  ];
+  const pj = document.getElementById('projects');
+  pj.innerHTML = PROJECTS.map((p, n) =>
+    `<article class="pj" data-areas="${p.areas.join(' ')}">
+      <a class="im" href="${esc(p.acts[0][1])}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="n">0${n + 1}</span><img src="${esc(p.img)}" alt="" loading="lazy" width="800" height="600"></a>
+      <div class="bd"><h3>${esc(p.t)}</h3><p>${esc(p.p)}</p>
+        <div class="chips">${p.areas.map(a => `<span class="chip">${esc(AREAS[a])}</span>`).join('')}</div>
+        <div class="acts">${p.acts.map(([k, u], i) => `<a class="act${i ? '' : ' main'}" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(k)} de ${esc(p.t)}"><svg viewBox="0 0 24 24" aria-hidden="true">${ACT[k]}</svg>${esc(k)}</a>`).join('')}</div>
+      </div></article>`).join('');
+
+  // Filtro por área: solo las que usa algún proyecto, en el orden de AREAS. Tocar otra vez la misma la apaga.
+  const usadas = Object.keys(AREAS).filter(a => PROJECTS.some(p => p.areas.includes(a)));
+  const areasEl = document.getElementById('areas');
+  areasEl.innerHTML = ['all', ...usadas].map(a => `<button class="area" type="button" data-a="${a}" aria-pressed="${a === 'all'}">${a === 'all' ? 'Todo' : esc(AREAS[a])}</button>`).join('');
+  areasEl.addEventListener('click', e => {
+    const b = e.target.closest('.area'); if (!b) return;
+    const sel = b.dataset.a === 'all' || b.getAttribute('aria-pressed') === 'true' ? 'all' : b.dataset.a;
+    areasEl.querySelectorAll('.area').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.a === sel)));
+    pj.querySelectorAll('.pj').forEach(c => c.classList.toggle('dim', sel !== 'all' && !c.dataset.areas.split(' ').includes(sel)));
+  });
+
+  // ---------- El planeta que se terraforma (pixel art: 100×80 px, escalado sin suavizar) ----------
+  const cv = document.getElementById('planet'), ctx = cv.getContext('2d');
+  const PW = 100, PH = 80, CX = 50, CY = 40, R = 27, MW = 192, MH = 96;
+  cv.width = PW; cv.height = PH;
+  const img = ctx.createImageData(PW, PH), D = img.data;
+  function hash(x, y, z) { let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(z, 1440662683); h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967296; }
+  function vn(x, y, z) {
+    const X = Math.floor(x), Y = Math.floor(y), Z = Math.floor(z), fx = x - X, fy = y - Y, fz = z - Z;
+    const u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy), w = fz * fz * (3 - 2 * fz), l = (a, b, t) => a + (b - a) * t;
+    return l(l(l(hash(X, Y, Z), hash(X + 1, Y, Z), u), l(hash(X, Y + 1, Z), hash(X + 1, Y + 1, Z), u), v),
+             l(l(hash(X, Y, Z + 1), hash(X + 1, Y, Z + 1), u), l(hash(X, Y + 1, Z + 1), hash(X + 1, Y + 1, Z + 1), u), v), w);
   }
-  const ro = new ResizeObserver(() => { size(); draw(t0); });
-  ro.observe(cv);
-  let running = false;
-  const loop = t => { t0 = t; draw(t); if (!still && !document.hidden) requestAnimationFrame(loop); else running = false; };
+  function fbm(x, y, z, o) { let a = 0, m = .5, f = 1; for (let i = 0; i < o; i++) { a += m * vn(x * f, y * f, z * f); f *= 2.03; m *= .5; } return a; }
+  function mapa(sc, off, oct) {
+    const A = new Float32Array(MW * MH); let lo = 1e9, hi = -1e9;
+    for (let j = 0; j < MH; j++) {
+      const la = (j + .5) / MH * Math.PI - Math.PI / 2, cl = Math.cos(la), sl = Math.sin(la);
+      for (let i = 0; i < MW; i++) {
+        const lg = i / MW * Math.PI * 2, v = fbm(cl * Math.cos(lg) * sc + off, sl * sc + off * .7, cl * Math.sin(lg) * sc - off, oct);
+        A[j * MW + i] = v; if (v < lo) lo = v; if (v > hi) hi = v;
+      }
+    }
+    for (let k = 0; k < A.length; k++) A[k] = (A[k] - lo) / (hi - lo);
+    return A;
+  }
+  const HM = mapa(1.9, 11.3, 5), VM = mapa(3.4, 37.1, 3), CM = mapa(2.4, 73.9, 4);
+  const hx = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  const MARS = ['#4a1a12', '#7a2e1c', '#a8452a', '#cf6a3a', '#e9a066'].map(hx);
+  const SAND = hx('#d8c47e'), GRASS = hx('#5cb85a'), FOREST = hx('#2f8a4a'), ROCK = hx('#7f7c6a'), SNOW = hx('#eef6f7');
+  const DEEP = hx('#0c4573'), SHAL = hx('#1f8fc2'), COAST = hx('#33ccd7'), ICE = hx('#e9f4f6'), CLOUDC = hx('#f4fafb'), CITY = hx('#ffd36b');
+  const ATM0 = hx('#e8834a'), ATM1 = hx('#6fe2eb'), MOON = hx('#b9c3c4'), ORB_B = hx('#17474c'), ORB_F = hx('#2c8a92');
+  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  const L = (() => { const v = [-.55, .45, .7], n = Math.hypot(v[0], v[1], v[2]); return v.map(x => x / n); })();
+  const sstep = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const SHADE = [.17, .44, .72, 1];
+  const put = (o, c) => { D[o] = c[0]; D[o + 1] = c[1]; D[o + 2] = c[2]; D[o + 3] = 255; };
+  const ct = Math.cos(.38), st = Math.sin(.38), TAU = Math.PI * 2;
+
+  function orbit(front) {
+    for (let a = 0; a < TAU; a += .11) {
+      if ((Math.sin(a) > 0) !== front) continue;
+      const x = Math.round(CX + Math.cos(a) * 44 - .5), y = Math.round(CY + Math.sin(a) * 9 - 3.5);
+      if (x < 0 || y < 0 || x >= PW || y >= PH) continue;
+      const o = (y * PW + x) * 4; if (!front && D[o + 3]) continue;
+      put(o, front ? ORB_F : ORB_B);
+    }
+  }
+  function render(T, spin, ma) {
+    D.fill(0);
+    const sea = .47 * sstep(.2, .7, T), gT = sstep(.42, .95, T), cA = .24 * sstep(.6, .95, T), atm = .55 + .45 * T, atmC = mix(ATM0, ATM1, T);
+    orbit(false);
+    for (let py = 0; py < PH; py++) for (let px = 0; px < PW; px++) {
+      const dx = (px + .5 - CX) / R, dy = (CY - (py + .5)) / R, d2 = dx * dx + dy * dy, o = (py * PW + px) * 4, b = BAYER[(py & 3) * 4 + (px & 3)] / 16;
+      if (d2 > 1) {
+        const d = Math.sqrt(d2), w = (d - 1) * R;
+        if (w < 1.8) { const lit = Math.max(0, (dx * L[0] + dy * L[1]) / d); if (w < .9 ? lit > .05 || b < .5 * atm : (1 - w / 1.8) * lit * atm * 1.6 > b) put(o, atmC); }
+        continue;
+      }
+      const nz = Math.sqrt(1 - d2), tx = dx * ct - dy * st, ty = dx * st + dy * ct;
+      const lat = Math.asin(ty), lon = Math.atan2(tx, nz) + spin;
+      let i = Math.floor(lon / TAU * MW) % MW; if (i < 0) i += MW;
+      const j = Math.min(MH - 1, Math.floor((lat + Math.PI / 2) / Math.PI * MH)), k = j * MW + i, h = HM[k], v = VM[k];
+      const lam = dx * L[0] + dy * L[1] + nz * L[2];
+      const lev = lam <= 0 ? 0 : Math.min(3, Math.floor(lam * 3.2 + b * .9));
+      let c, water = false, green = false;
+      if (h < sea) { water = true; c = h > sea - .035 ? COAST : (h < sea - .16 ? DEEP : SHAL); }
+      else if (v < gT * 1.2 - .12) {
+        green = true; const a = (h - sea) / (1 - sea + 1e-6);
+        c = a < .05 ? SAND : a < .38 ? GRASS : a < .62 ? (v < .42 ? FOREST : GRASS) : a < .84 ? ROCK : SNOW;
+      } else { const t = Math.min(.999, h) * 4, q = Math.floor(t); c = mix(MARS[q], MARS[q + 1], t - q > .5 ? 1 : 0); }
+      if (Math.abs(lat) > 1.36 - .06 * T + (h - .5) * .1) c = ICE;
+      if (cA > 0) { let ic = Math.floor((lon + spin * .35) / TAU * MW) % MW; if (ic < 0) ic += MW; if (CM[j * MW + ic] > 1 - cA) c = CLOUDC; }
+      const F = SHADE[lev];
+      let r = c[0] * F, g = c[1] * F, bl = c[2] * F;
+      if (lev === 0) { r += 4; g += 9; bl += 20; }
+      if (lev === 0 && green && T > .88 && v > .76 && hash(i, j, 7) > .55) { r = CITY[0]; g = CITY[1]; bl = CITY[2]; }
+      if (water && lev === 3 && lam > .95) { r = g = bl = 236; }
+      D[o] = r; D[o + 1] = g; D[o + 2] = bl; D[o + 3] = 255;
+    }
+    orbit(true);
+    // la luna: delante o detrás del planeta según la órbita
+    const mx = CX + Math.cos(ma) * 44, my = CY + Math.sin(ma) * 9 - 3, front = Math.sin(ma) > 0, mr = 3.6;
+    for (let py = Math.floor(my - 5); py <= my + 5; py++) for (let px = Math.floor(mx - 5); px <= mx + 5; px++) {
+      if (px < 0 || py < 0 || px >= PW || py >= PH) continue;
+      const dx = (px + .5 - mx) / mr, dy = (my - (py + .5)) / mr, d2 = dx * dx + dy * dy; if (d2 > 1) continue;
+      const o = (py * PW + px) * 4; if (!front && D[o + 3] && !(D[o] === ORB_B[0] && D[o + 1] === ORB_B[1])) continue;
+      const lam = dx * L[0] + dy * L[1] + Math.sqrt(1 - d2) * L[2], b = BAYER[(py & 3) * 4 + (px & 3)] / 16;
+      const lev = lam <= 0 ? 0 : Math.min(3, Math.floor(lam * 3.2 + b * .9));
+      put(o, MOON.map(x => x * SHADE[lev] + (lev ? 0 : 12)));
+    }
+    ctx.putImageData(img, 0, 0);
+    return atmC;
+  }
+  const CYC = 26000, tf = document.getElementById('tf'), bar = document.getElementById('tfbar'), glow = document.getElementById('glow');
+  function phase(u) {
+    u %= CYC;
+    if (u < 3000) return [0, 'MARTE · 0%'];
+    if (u < 17000) { const p = (u - 3000) / 14000, T = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; return [T, 'TERRAFORMANDO ' + Math.round(T * 100) + '%']; }
+    if (u < 23000) return [1, 'HABITABLE · 100%'];
+    return [1 - (u - 23000) / 3000, 'REINICIANDO…'];
+  }
+  let lastLabel = '';
+  function drawPlanet(t) {
+    const [T, lab] = phase(t), c = render(T, t * .00016, t * .0006);
+    if (lab !== lastLabel) { tf.textContent = lab; lastLabel = lab; }
+    bar.style.width = (T * 100).toFixed(1) + '%';
+    glow.style.setProperty('--atmo', `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},.34)`);
+  }
+
+  // ---------- El cielo: estrellas en pixel que titilan y, a veces, una fugaz ----------
+  const sky = document.getElementById('sky'), sx = sky.getContext('2d');
+  const STAR = ['#ffffff', '#ccf2f5', '#6fe2eb'];
+  let SW = 0, SH = 0, stars = [], shoot = null, nextShoot = 4000;
+  function sizeSky() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    SW = innerWidth; SH = innerHeight; sky.width = SW * dpr; sky.height = SH * dpr; sx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.min(240, Math.round(SW * SH / 5000));
+    stars = Array.from({ length: n }, () => ({ x: Math.random() * SW | 0, y: Math.random() * SH | 0, big: Math.random() < .1,
+      c: STAR[Math.random() * STAR.length | 0], p: Math.random() * TAU, v: .5 + Math.random() * 1.6, b: .35 + Math.random() * .45 }));
+  }
+  function drawSky(t) {
+    sx.clearRect(0, 0, SW, SH);
+    for (const s of stars) {
+      const a = still ? s.b : Math.max(.1, Math.min(1, s.b + .45 * Math.sin(t * .001 * s.v + s.p)));
+      sx.globalAlpha = Math.max(.15, Math.round(a * 3) / 3); sx.fillStyle = s.c;
+      if (s.big && a > .7) { sx.fillRect(s.x - 2, s.y, 5, 1); sx.fillRect(s.x, s.y - 2, 1, 5); } else sx.fillRect(s.x, s.y, s.big ? 2 : 1, s.big ? 2 : 1);
+    }
+    if (!still) {
+      if (!shoot && t > nextShoot) shoot = { x: Math.random() * SW * .7 + SW * .2, y: Math.random() * SH * .35, t0: t };
+      if (shoot) {
+        const k = (t - shoot.t0) / 900;
+        if (k > 1) { shoot = null; nextShoot = t + 6000 + Math.random() * 8000; }
+        else for (let q = 0; q < 10; q++) { sx.globalAlpha = (1 - q / 10) * (1 - k); sx.fillStyle = q < 2 ? '#ffffff' : '#6fe2eb'; sx.fillRect(Math.round(shoot.x - k * 160 + q * 3), Math.round(shoot.y + k * 70 - q * 1.3), 2, 2); }
+      }
+    }
+    sx.globalAlpha = 1;
+  }
+
+  // ---------- Un solo bucle, a 30 cuadros: se frena si la pestaña no se ve; el planeta, si no está en pantalla ----------
+  let running = false, last = 0, planetOn = true;
+  function loop(t) {
+    if (!running) return;
+    if (t - last >= 33) { last = t; drawSky(t); if (planetOn) drawPlanet(t); }
+    requestAnimationFrame(loop);
+  }
   const start = () => { if (still || running || document.hidden) return; running = true; requestAnimationFrame(loop); };
-  document.addEventListener('visibilitychange', start);
-  size(); still ? draw(0) : start();
-}
+  document.addEventListener('visibilitychange', () => { if (document.hidden) running = false; else start(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(e => { planetOn = e[0].isIntersecting; }).observe(cv);
+  addEventListener('resize', () => { sizeSky(); drawSky(performance.now()); });
+  sizeSky();
+  if (still) { drawSky(0); const c = render(1, .6, .8); tf.textContent = 'HABITABLE · 100%'; bar.style.width = '100%'; glow.style.setProperty('--atmo', `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},.34)`); }
+  else { drawSky(0); drawPlanet(0); start(); }
+})();
 </script>
 </body>
 </html>
