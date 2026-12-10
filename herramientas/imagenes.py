@@ -143,7 +143,7 @@ dd.rounded_rectangle([fx, 322, fx + hb[2] + 40, 322 + 62], radius=31, fill=(10, 
 dd.text((fx + 20, 330), '@kendalxr.dev', font=hf, fill=(111, 226, 235))
 dd.text((fx, 418), 'IA en AWS · XR en Meta Quest 3', font=fuente(34, 'Regular'), fill=(179, 205, 208))
 dd.text((fx, 470), 'Santa Cruz, Bolivia', font=fuente(30, 'Regular'), fill=(138, 166, 169))
-dd.text((fx, 548), 'kendal-dev.github.io', font=fuente(28, 'SemiBold'), fill=(111, 226, 235))
+dd.text((fx, 548), 'kendalxr.github.io', font=fuente(28, 'SemiBold'), fill=(111, 226, 235))
 og.convert('RGB').save(os.path.join(OUT, 'img', 'og.png'), optimize=True)
 
 # ---------- Íconos: el planeta solo, dibujado a cada tamaño (no reescalado) ----------

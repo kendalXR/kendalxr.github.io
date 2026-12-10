@@ -1,6 +1,6 @@
 # Daniel Lozano · KendalXR
 
-Mi página de links y proyectos: **https://kendal-dev.github.io**
+Mi página de links y proyectos: **https://kendalxr.github.io**
 
 Aprendiendo IA en AWS · XR en Meta Quest 3 · Santa Cruz, Bolivia.
 
