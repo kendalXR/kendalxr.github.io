@@ -25,5 +25,6 @@ HTML, CSS y JavaScript en un solo archivo (`index.html`), sin dependencias ni pa
 - **Proyectos:** el arreglo `PROJECTS` (texto en español e inglés, áreas, repo y botones extra).
 - **Áreas y sus colores:** el objeto `AREAS`.
 - **Mi foto:** guardarla como `img/avatar.jpg`. Reemplaza sola a la silueta.
+- **Imagen para compartir e íconos:** `python herramientas/imagenes.py .` (desde esta carpeta, con Pillow) regenera `img/og.png`, `favicon.ico`, `img/favicon-32.png` e `img/apple-touch-icon.png` con el mismo planeta de la página.
 
 Imágenes de los proyectos: capturas propias. Ícono de Spotify: [Simple Icons](https://simpleicons.org) (CC0).
