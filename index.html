@@ -6,7 +6,7 @@
 <title>Daniel Lozano · KendalXR</title>
 <meta name="description" content="Daniel Lozano (KendalXR): aprendiendo IA en AWS y construyendo XR para Meta Quest 3. Proyectos con demo y código.">
 <meta name="author" content="Daniel Lozano">
-<meta name="theme-color" content="#05090b">
+<meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://kendalxr.github.io/">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
@@ -24,7 +24,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Daniel Lozano","alternateName":"KendalXR","url":"https://kendalxr.github.io/","image":"https://kendalxr.github.io/img/og.png","jobTitle":"XR developer","address":{"@type":"PostalAddress","addressLocality":"Santa Cruz de la Sierra","addressCountry":"BO"},"sameAs":["https://www.linkedin.com/in/danielvr-dev","https://github.com/kendalxr","https://www.instagram.com/kendalxr.dev","https://www.tiktok.com/@kendalxr.dev"],"knowsAbout":["Realidad mixta","Meta Quest 3","Unity","Amazon Web Services","Inteligencia artificial","Python"]}</script>
-<script>if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]quieto/.test(location.search)) document.documentElement.className = 'anim';</script>
+<script>document.documentElement.className = window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]quieto/.test(location.search) ? 'anim' : 'quieto';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Space+Grotesk:wght@500;600;700&display=swap">
@@ -32,13 +32,13 @@
 /* VOICE: un dev joven, directo; dónde encontrarlo y qué construyó. Sin logros.
    IDEA: un cielo de estrellas en pixel art y un planeta que se terraforma solo (Marte → habitable):
    su sueño, el juego de terraformar planetas con datos de la NASA.
-   COLOUR: el lienzo y los cian del HUD de su tablero KENDAL OS (#060b0c, #33ccd7, #6fe2eb, petróleo #096167).
-     Un solo acento: el cian. El color fuerte lo pone el planeta. (Daniel, 09/12: «muy colorido».)
+   COLOUR: negro absoluto, texto blanco y los cian del HUD de su tablero KENDAL OS (#33ccd7, #6fe2eb, petróleo #096167).
+     Un solo acento: el cian. El color fuerte lo ponen el planeta y las portadas. (Daniel, 09/12: «muy colorido».)
    TYPE: Space Grotesk para títulos, Silkscreen (pixel) para rótulos, la del sistema para leer.
    COMPAT: sin color-mix, sin :has, sin nesting: el navegador de Instagram tiene que verla igual. */
 :root{
-  --bg:#05090b;--card:#0c1a1d;--line:rgba(111,226,235,.14);--line2:rgba(51,204,215,.22);
-  --ink:#e6f6f7;--soft:#b3cdd0;--dim:#8aa6a9;
+  --bg:#000;--card:#060c0e;--line:rgba(111,226,235,.14);--line2:rgba(51,204,215,.22);
+  --ink:#fff;--soft:#b3cdd0;--dim:#8aa6a9;
   --cyan:#33ccd7;--aqua:#6fe2eb;--petrol:#096167;
   --btn:linear-gradient(135deg,#6fe2eb,#1ebac4);
   --display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
@@ -53,10 +53,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* el cielo */
 #sky{position:fixed;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .nebula{position:fixed;left:-10%;top:-10%;width:120%;height:120%;z-index:0;pointer-events:none;
-  background:radial-gradient(42% 30% at 12% 8%,rgba(9,97,103,.42),transparent 70%),
-    radial-gradient(42% 32% at 92% 24%,rgba(51,204,215,.18),transparent 70%),
-    radial-gradient(50% 38% at 70% 88%,rgba(9,97,103,.36),transparent 70%),
-    radial-gradient(34% 26% at 20% 62%,rgba(111,226,235,.07),transparent 70%);
+  background:radial-gradient(42% 30% at 12% 8%,rgba(9,97,103,.3),transparent 70%),
+    radial-gradient(42% 32% at 92% 24%,rgba(51,204,215,.11),transparent 70%),
+    radial-gradient(50% 38% at 70% 88%,rgba(9,97,103,.26),transparent 70%),
+    radial-gradient(34% 26% at 20% 62%,rgba(111,226,235,.05),transparent 70%);
   animation:drift 40s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate3d(2%,-3%,0) scale(1.06)}}
 .wrap{position:relative;z-index:1;max-width:600px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) calc(36px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-right))}
@@ -67,9 +67,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .dot{display:inline-block;width:8px;height:8px;background:var(--aqua);box-shadow:0 0 10px var(--cyan);animation:blink 1.6s steps(2) infinite}
 .hero{text-align:center}
 .stage{position:relative;width:300px;height:240px;margin:6px auto 0}
+.flota{transform:translate3d(var(--px,0),var(--py,0),0);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .glow{position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-118px 0 0 -115px;border-radius:50%;
   background:radial-gradient(closest-side,var(--atmo,rgba(232,131,74,.4)),transparent);opacity:.9}
-#planet{position:relative;display:block;width:300px;height:240px;image-rendering:crisp-edges;image-rendering:pixelated}
+#planet{position:relative;display:block;width:300px;height:240px;cursor:grab;touch-action:pan-y;image-rendering:crisp-edges;image-rendering:pixelated}
+#planet.tira{cursor:grabbing}
 .tf{display:inline-flex;align-items:center;gap:10px;margin-top:2px;font:12px/1 var(--pixel);letter-spacing:.05em;color:var(--soft)}
 .bar{position:relative;display:inline-block;width:96px;height:8px;background:rgba(111,226,235,.12)}
 .pp{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;color:var(--aqua);background:rgba(255,255,255,.04);border:1px solid var(--line2);transition:background .2s,border-color .2s}
@@ -96,25 +98,37 @@ h1{font:700 42px/1.05 var(--display);letter-spacing:-.03em;color:#fff}
 .nos{margin-top:24px;text-align:center;color:var(--soft)}.nos a{color:var(--aqua);text-decoration:underline}
 .handle{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:999px;font:600 14px/1.4 var(--display);color:var(--aqua);background:rgba(51,204,215,.1);border:1px solid rgba(51,204,215,.32)}
 
+/* la línea que se escribe sola (las frases del README del perfil) */
+.tipo{display:flex;align-items:center;justify-content:center;height:20px;margin-top:14px;font:13px/1 var(--pixel);letter-spacing:.02em;color:var(--aqua);white-space:nowrap}
+.tipo::before{content:">";margin-right:8px;color:var(--cyan);opacity:.6}
+.tipo i{width:8px;height:14px;margin-left:4px;background:var(--aqua);animation:blink 1s steps(2) infinite}
+
 /* links */
-.links{display:grid;gap:10px;margin-top:28px}
-.lk{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 16px 10px 10px;border-radius:18px;
-  background:linear-gradient(180deg,rgba(16,34,38,.86),rgba(9,20,22,.86));border:1px solid var(--line);transition:transform .15s,border-color .2s,box-shadow .2s}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+.lk{position:relative;overflow:hidden;grid-column:span 2;display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 16px 10px 10px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(12,24,27,.88),rgba(5,11,12,.88));border:1px solid var(--line);transition:transform .15s,border-color .2s,box-shadow .2s}
 .lk:hover{border-color:var(--aqua);box-shadow:0 12px 30px -16px var(--cyan);transform:translateY(-2px)}
 .lk:focus-visible,.act:focus-visible,.area:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+  /* el barrido de luz, del mismo lado que la flecha */
+.lk::after{content:"";position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;background:linear-gradient(100deg,rgba(111,226,235,0) 30%,rgba(111,226,235,.16) 50%,rgba(111,226,235,0) 70%);transform:translateX(-100%)}
+.lk:hover::after,.lk:focus-visible::after{transform:translateX(100%);transition:transform .7s ease}
 .lk:active{transform:scale(.98)}
-.lk .ic{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:13px;background:var(--btn);color:#061012}
+.lk.mini{grid-column:auto}
+.lk .ic{flex:none;transition:transform .35s cubic-bezier(.3,1.6,.5,1);display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:13px;background:var(--btn);color:#061012}
 .lk .ic svg{display:block;width:22px;height:22px;fill:currentColor}
 .lk div{flex:1}
 .lk b{display:block;font:600 16px/1.25 var(--display)}
 .lk div span{display:block;color:var(--dim);font-size:13px;overflow-wrap:anywhere}
-.lk i{font-style:normal;font-weight:700;color:var(--aqua)}
+.lk i{font-style:normal;font-weight:700;color:var(--aqua);transition:transform .25s ease}
+.lk:hover .ic{transform:rotate(-6deg) scale(1.08)}.lk:hover i{transform:translate(3px,-3px)}
 .lk.off{opacity:.55;pointer-events:none}
 .lk.off .ic{background:#1a2a2d;color:var(--dim)}
 
 /* proyectos */
 h2{display:flex;align-items:baseline;gap:12px;margin:44px 2px 12px;font:700 25px/1.2 var(--display);letter-spacing:-.02em}
 h2 .px{font:12px/1 var(--pixel);letter-spacing:.06em;color:var(--aqua)}
+h2::after{content:"";flex:1;height:2px;align-self:center;background:repeating-linear-gradient(90deg,var(--line2) 0 6px,transparent 6px 12px);transform-origin:left}
+.anim h2.rv::after{transform:scaleX(0)}.anim h2.rv.in::after{transform:none;transition:transform 1s .25s cubic-bezier(.2,.7,.2,1)}
 .areas{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .area{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:6px 11px;border-radius:9px;font-size:13px;font-weight:600;color:var(--soft);background:rgba(255,255,255,.04);border:1px solid var(--line);transition:background .2s,border-color .2s,color .2s}
 .area::before{content:"";width:6px;height:6px;background:var(--c,var(--aqua))}
@@ -127,11 +141,18 @@ h2 .px{font:12px/1 var(--pixel);letter-spacing:.06em;color:var(--aqua)}
 .pj.tilt::before{opacity:1}
 .pj:hover{transform:translateY(-2px);border-color:rgba(111,226,235,.6);box-shadow:0 18px 40px -24px var(--cyan)}
 .pj.dim{opacity:.28;transform:scale(.98)}
-.pj .im{position:relative;display:block}
-.pj img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#0e1d20}
-.pj .im::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(rgba(12,26,29,0),var(--card))}
-.pj .n{position:absolute;left:10px;top:10px;z-index:1;padding:5px 7px;border-radius:7px;font:12px/1 var(--pixel);letter-spacing:.05em;color:#fff;background:rgba(5,9,11,.72);border:1px solid var(--line2)}
-.pj .bd{position:relative;display:flex;flex-direction:column;flex:1;margin-top:-10px;padding:0 12px 12px}
+.pj .im{position:relative;display:block;overflow:hidden;background:#05090b;border-bottom:1px solid var(--line2);cursor:zoom-in}
+.pj .im:focus-visible{outline:2px solid var(--aqua);outline-offset:-3px;border-radius:18px 18px 0 0}
+.pj .lz{position:relative;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.pj:hover .lz{transform:scale(1.06)}
+.pj img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.pj .fx,.pj .velo{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.pj .velo{z-index:1;image-rendering:crisp-edges;image-rendering:pixelated}
+.pj .mas{position:absolute;right:10px;top:10px;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:5px 7px;border-radius:7px;font:12px/1 var(--pixel);color:var(--aqua);background:rgba(0,0,0,.72);border:1px solid var(--line2);transition:background .2s,color .2s}
+.pj .mas svg{display:block;width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2}
+.pj .im:hover .mas,.pj .im:focus-visible .mas{color:#061012;background:var(--aqua)}
+.pj .n{position:absolute;left:10px;top:10px;z-index:1;padding:5px 7px;border-radius:7px;font:12px/1 var(--pixel);letter-spacing:.05em;color:#fff;background:rgba(0,0,0,.72);border:1px solid var(--line2)}
+.pj .bd{position:relative;display:flex;flex-direction:column;flex:1;padding:8px 12px 12px}
 .pj h3{font:700 18px/1.2 var(--display);letter-spacing:-.01em}
 .pj p{margin-top:5px;font-size:13px;line-height:1.45;color:var(--soft)}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
@@ -155,18 +176,115 @@ h2 .px{font:12px/1 var(--pixel);letter-spacing:.06em;color:var(--aqua)}
 @keyframes rvSeguro{to{opacity:1;transform:none}}
 @keyframes shimmer{to{background-position:100% 0}}
 
-footer{margin-top:44px;text-align:center}
+/* lo que se mueve encima de cada portada. En coordenadas del recorte (704×528, herramientas/portadas.py).
+   Sin animación no se ve nada: la portada queda como en el README. Solo corre en la tarjeta que está en pantalla (.vivo). */
+.fx *{opacity:0}
+.pj:not(.vivo) .fx *{animation-play-state:paused!important}
+.fx .on{opacity:1}
+/* Walkback: el astronauta va hasta la parada y vuelve al hábitat; el veredicto late cuando llega */
+.fx .cam{fill:#fff;animation:camina 9s steps(5) infinite}
+@keyframes camina{0%{opacity:1;transform:translate(266px,208px)}10%{transform:translate(294px,239px)}20%{transform:translate(329px,259px)}32%{transform:translate(372px,296px)}42%{transform:translate(414px,312px)}50%,56%{transform:translate(454px,345px)}64%{transform:translate(414px,312px)}74%{transform:translate(372px,296px)}84%{transform:translate(329px,259px)}92%{transform:translate(294px,239px)}98%,100%{opacity:1;transform:translate(266px,208px)}}
+.fx .casa{fill:none;stroke:#5ce078;stroke-width:4;transform-origin:266px 208px;animation:onda 3s steps(8) infinite}
+@keyframes onda{0%{opacity:.9;transform:scale(1)}80%,100%{opacity:0;transform:scale(3.4)}}
+.fx .viable{fill:none;stroke:#5ce078;stroke-width:4;animation:viable 9s ease-in-out infinite}
+@keyframes viable{0%,8%{opacity:.9}20%,88%{opacity:0}98%,100%{opacity:.9}}
+/* LOTO: con energía la luz roja parpadea; los cuatro pasos se prenden en orden y el último, en verde */
+.fx .roja{fill:#ff3b30;animation:roja 8s steps(1) infinite}
+@keyframes roja{0%,8%,16%{opacity:.95}4%,12%,20%,100%{opacity:0}}
+.fx .marco{animation:marco 8s steps(1) infinite;fill:none;stroke:rgba(255,211,107,.5);stroke-width:2}
+@keyframes marco{0%,100%{opacity:1}}
+.fx .p1,.fx .p2,.fx .p3{fill:#ffd36b}.fx .p4{fill:#5ce078}
+.fx .p1{animation:p1 8s steps(1) infinite}.fx .p2{animation:p2 8s steps(1) infinite}.fx .p3{animation:p3 8s steps(1) infinite}.fx .p4{animation:p4 8s steps(1) infinite}
+@keyframes p1{0%{opacity:0}20%,96%{opacity:1}97%{opacity:0}}
+@keyframes p2{0%{opacity:0}38%,96%{opacity:1}97%{opacity:0}}
+@keyframes p3{0%{opacity:0}56%,96%{opacity:1}97%{opacity:0}}
+@keyframes p4{0%{opacity:0}74%,96%{opacity:1}97%{opacity:0}}
+.fx .llave{fill:none;stroke:#ffd36b;stroke-width:4;transform-origin:580px 345px;animation:llave 8s ease-out infinite}
+@keyframes llave{0%,37%{opacity:0;transform:scale(1.7)}42%{opacity:1;transform:scale(1)}60%,100%{opacity:0;transform:scale(1.12)}}
+/* Silo: el visor barre el grano con su haz */
+.fx .haz{fill:#6fe2eb;animation:haz 4s ease-in-out infinite}
+@keyframes haz{0%,100%{opacity:.04}50%{opacity:.26}}
+.fx .barre{fill:#6fe2eb;animation:barre 4s ease-in-out infinite}
+@keyframes barre{0%,100%{opacity:.75;transform:translateY(0)}50%{opacity:.75;transform:translateY(128px)}}
+.fx .visto{fill:none;stroke:#6fe2eb;stroke-width:3;stroke-dasharray:10 8;animation:visto 4s linear infinite}
+@keyframes visto{0%{opacity:.85;stroke-dashoffset:0}100%{opacity:.85;stroke-dashoffset:-72}}
+/* Ventana: la estación mide y el día avanza hora por hora hasta las tres aptas */
+.fx .ping{fill:none;stroke:#b8e05a;stroke-width:4;transform-origin:364px 383px;animation:onda 3.2s ease-out infinite}
+.fx .ping2{animation-delay:1.6s}
+.fx .hora{fill:none;stroke:#fff;stroke-width:3;animation:hora 9.1s steps(1) infinite}
+@keyframes hora{0%{opacity:1;transform:translateX(0)}7%{transform:translateX(22px)}14%{transform:translateX(44px)}21%{transform:translateX(66px)}28%{transform:translateX(88px)}35%{transform:translateX(110px)}42%{transform:translateX(132px)}49%{transform:translateX(154px)}56%{transform:translateX(176px)}63%{transform:translateX(198px)}70%{transform:translateX(220px)}78%{transform:translateX(242px)}86%,100%{opacity:1;transform:translateX(264px)}}
+.fx .viento{stroke:#e6f6f7;stroke-width:3;stroke-linecap:square;animation:viento 5s linear infinite}
+.fx .v2{animation-delay:1.7s}.fx .v3{animation-delay:3.1s}
+@keyframes viento{0%{opacity:0;transform:translateX(-80px)}25%{opacity:.5}70%{opacity:.35}100%{opacity:0;transform:translateX(420px)}}
+
+/* stack: el mismo del README del perfil, con el pulso que recorre las áreas */
+.stack{--n:5;position:relative;display:grid;gap:16px;list-style:none;margin-top:18px}
+.stack li{position:relative;padding-left:58px;min-height:44px}
+.stack .nd{position:absolute;left:0;top:0;z-index:1;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:var(--ink);background:#04191b;border:2px solid var(--cyan);animation:nodo 6s linear infinite;animation-delay:calc(var(--k)*1.2s)}
+@keyframes nodo{0%,22%,100%{background:#04191b;box-shadow:0 0 0 0 rgba(51,204,215,0)}5%{background:#12777f;box-shadow:0 0 22px 2px rgba(51,204,215,.55)}}
+.stack .nd svg{display:block;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stack h3{font:12px/1 var(--pixel);letter-spacing:.1em;color:var(--aqua)}
+.stack p{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.stack p span{padding:4px 10px;border-radius:999px;font-size:13px;color:var(--soft);background:rgba(51,204,215,.06);border:1px solid var(--line2)}
+.stack::before{content:"";position:absolute;left:21px;top:22px;bottom:22px;width:2px;background:repeating-linear-gradient(180deg,rgba(51,204,215,.55) 0 4px,transparent 4px 12px)}
+
+.stack:not(.vivo) .nd,.stack:not(.vivo)::after{animation-play-state:paused!important}
+
+/* visor de portadas */
+.visor{width:min(1080px,calc(100vw - 24px));max-width:none;max-height:none;margin:auto;padding:0;color:var(--ink);background:#000;border:1px solid var(--line2);border-radius:18px;overflow:hidden}
+.visor[open]{animation:abre .32s cubic-bezier(.2,.7,.2,1)}
+.visor::backdrop{background:rgba(0,0,0,.86);animation:fondo .32s ease}
+@keyframes abre{from{opacity:0;transform:translateY(14px) scale(.96)}}
+@keyframes fondo{from{opacity:0}}
+.vh,.vf{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px}
+.vh b{flex:1;font:700 18px/1.2 var(--display)}
+.vh span{font:12px/1 var(--pixel);color:var(--aqua)}
+.visor button{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;color:var(--aqua);background:rgba(255,255,255,.04);border:1px solid var(--line2);transition:background .2s,border-color .2s}
+.visor button:hover{border-color:var(--aqua);background:rgba(51,204,215,.12)}
+.visor button:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
+.visor button svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.visor img{display:block;width:100%;height:auto;max-height:calc(100vh - 190px);object-fit:contain;background:#05090b;touch-action:pan-y pinch-zoom}
+.visor img.pasa{animation:pasa .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes pasa{from{opacity:0;transform:translateX(var(--de,24px))}}
+.vf p{flex:1;font-size:14px;line-height:1.45;color:var(--soft)}
+.visor.una .vf button,.visor.una .vh span{display:none}
+
+footer{margin-top:52px;text-align:center}
+#ruta{display:block;margin:0 auto 14px;image-rendering:crisp-edges;image-rendering:pixelated}
+.lema{margin-bottom:8px;font:700 20px/1.3 var(--display);letter-spacing:-.01em}
 .motto{font:italic 15px/1.5 Georgia,"Times New Roman",serif;color:var(--soft)}
 .sig{margin-top:8px;font:12px/1.4 var(--pixel);letter-spacing:.08em;color:var(--dim)}
 
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes blink{50%{opacity:0}}
-@media(max-width:349px){.projects{grid-template-columns:1fr}}
+@media(max-width:349px){.projects{grid-template-columns:1fr}.stage,#planet{width:250px;height:200px}.tipo{font-size:11px}}
+@media(max-width:519px){.lk.mini{gap:11px}.lk.mini div span,.lk.mini i{display:none}.chip{gap:4px;padding:2px 6px;font-size:11.5px}}
 @media(min-width:720px){
   .wrap{max-width:680px}h1{font-size:52px}
   .stage,#planet{width:400px;height:320px}
   .glow{width:300px;height:300px;margin:-156px 0 0 -150px}
-  .projects{gap:14px}.pj .bd{padding:0 16px 16px}.pj h3{font-size:21px}.pj p{font-size:14px}.act{font-size:13px}}
+  .projects{gap:14px}.pj .bd{padding:10px 16px 16px}.pj h3{font-size:21px}.pj p{font-size:14px}.act{font-size:13px}
+  .links .lk{grid-column:auto}}
+@media(min-width:960px){
+  .wrap{max-width:1112px;padding-left:32px;padding-right:32px}
+  .hero{display:grid;grid-template-columns:1fr 500px;align-items:center;gap:24px;padding:10px 0 6px;text-align:left}
+  .escena{order:2;text-align:center}
+  .stage,#planet{width:500px;height:400px}
+  .glow{width:370px;height:370px;margin:-190px 0 0 -185px}
+  .ava{width:132px;height:132px;margin:0 0 20px}
+  h1{font-size:76px}.role{font-size:18px}.tipo{justify-content:flex-start;font-size:15px}
+  .links{grid-template-columns:1fr 1fr 1fr 1.4fr;margin-top:36px}
+  h2{margin-top:72px;font-size:32px}
+  .projects{gap:20px}.pj .bd{padding:14px 22px 22px}.pj h3{font-size:26px}.pj p{font-size:15px}
+  .stack{grid-template-columns:repeat(5,1fr);gap:12px;margin-top:26px;text-align:center}
+  .stack li{padding:58px 0 0}.stack .nd{left:50%;margin-left:-22px}.stack p{justify-content:center}
+  .stack::before{left:10%;right:10%;top:21px;bottom:auto;width:auto;height:2px;background:repeating-linear-gradient(90deg,rgba(51,204,215,.55) 0 4px,transparent 4px 12px)}
+  .stack::after{content:"";position:absolute;left:10%;top:18px;width:80%;height:8px;background:linear-gradient(#fff,#fff) 0 0/8px 8px no-repeat;opacity:0;animation:pulso 6s linear infinite}
+  .lema{font-size:26px}}
+@keyframes pulso{0%{opacity:1;background-position:0 0}80%{opacity:1;background-position:100% 0}81%,100%{opacity:0;background-position:100% 0}}
+/* ⏸ para todo, no solo el planeta; con «reducir movimiento» (o ?quieto) no arranca nada */
+.pausa *,.pausa *::before,.pausa *::after{animation-play-state:paused!important}
+.quieto *,.quieto *::before,.quieto *::after{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -176,29 +294,45 @@ footer{margin-top:44px;text-align:center}
 <main class="wrap">
   <div class="hud"><span id="hudname" aria-hidden="true">KENDALXR</span><div class="hud-r"><div class="lang" id="lang" role="group" aria-label="Idioma"><button type="button" data-l="es" lang="es">ES</button><button type="button" data-l="en" lang="en">EN</button></div><span class="on" aria-hidden="true"><i class="dot"></i>ONLINE</span></div></div>
   <header class="hero">
-    <div class="stage rv">
+    <div class="escena">
+    <div class="stage rv"><div class="flota" id="flota">
       <div class="glow" id="glow" aria-hidden="true"></div>
       <canvas id="planet" role="img" aria-label=""></canvas>
-    </div>
+    </div></div>
     <p class="tf rv" style="--dl:.15s"><span id="tf" aria-hidden="true">MARTE · 0%</span><span class="bar" aria-hidden="true"><i id="tfbar"></i></span><button class="pp" id="play" type="button"></button></p>
+    </div>
+    <div class="yo">
     <div class="ava rv" style="--dl:.25s"><div class="fb" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="sil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fe2eb"/><stop offset="1" stop-color="#096167"/></linearGradient></defs><circle cx="50" cy="39" r="17" fill="url(#sil)"/><path d="M13 100c2-21 17-33 37-33s35 12 37 33z" fill="url(#sil)"/></svg></div><img src="img/avatar.jpg" alt="Daniel Lozano" onerror="this.remove()"></div>
     <h1 class="rv" style="--dl:.35s">Daniel Lozano</h1>
     <p class="handle rv" style="--dl:.45s">@kendalxr.dev</p>
     <p class="role rv" id="role" style="--dl:.5s">Aprendiendo IA en AWS · XR en Meta Quest 3</p>
+    <p class="tipo rv" style="--dl:.55s" aria-hidden="true"><span id="tipo"></span><i></i></p>
+    </div>
   </header>
 
   <nav class="links" id="links" aria-label="Enlaces"></nav>
-  <noscript><p class="nos"><a href="https://www.linkedin.com/in/danielvr-dev">LinkedIn</a> · <a href="https://github.com/kendalxr">GitHub</a> · <a href="https://www.instagram.com/kendalxr.dev">Instagram</a> · <a href="https://www.tiktok.com/@kendalxr.dev">TikTok</a> · <a href="mailto:lozano.daniel.dev@gmail.com">lozano.daniel.dev@gmail.com</a></p></noscript>
+  <noscript><p class="nos"><a href="https://www.linkedin.com/in/danielvr-dev">LinkedIn</a> · <a href="https://github.com/kendalxr">GitHub</a> · <a href="https://www.instagram.com/kendalxr.dev">Instagram</a> · <a href="https://www.tiktok.com/@kendalxr.dev">TikTok</a> · <a href="https://youtu.be/HYLDNIek2nM">YouTube</a> · <a href="mailto:lozano.daniel.dev@gmail.com">lozano.daniel.dev@gmail.com</a></p></noscript>
 
-  <h2 class="rv"><span class="px">04</span><span id="hproj">Proyectos</span></h2>
+  <h2 class="rv"><span class="px" aria-hidden="true">04</span><span id="hproj">Proyectos</span></h2>
   <div class="areas rv" id="areas" role="group" aria-label="Filtrar proyectos por área"></div>
   <div class="projects" id="projects"></div>
 
+  <h2 class="rv"><span class="px" aria-hidden="true">05</span><span id="hstack">Con qué trabajo</span></h2>
+  <ul class="stack" id="stack"></ul>
+
   <footer>
+    <canvas id="ruta" aria-hidden="true"></canvas>
+    <p class="lema rv" id="lema">Construir, medir, publicar.</p>
     <p class="motto" id="motto">disciplina · enfoque · aprendizaje · libertad</p>
     <p class="sig">DANIEL LOZANO · KENDALXR</p>
   </footer>
 </main>
+
+<dialog class="visor" id="visor" aria-labelledby="vt">
+  <div class="vh"><b id="vt"></b><span id="vk"></span><button type="button" id="vx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <img id="vi" alt="">
+  <div class="vf"><p id="vp" aria-live="polite"></p><button type="button" id="va"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="vs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</dialog>
 
 <script>
 (() => {
@@ -214,6 +348,7 @@ footer{margin-top:44px;text-align:center}
     ig: '<path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/>',
     gh: '<path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/>',
     sp: '<path transform="translate(1.08 1.08) scale(.91)" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>',
+    yt: '<path fill-rule="evenodd" d="M5.5 4.5h13a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-13a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4zM10 8.6v6.8l5.8-3.4z"/>',
     mail: '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="m3.9 7.2 8.1 5.9 8.1-5.9"/></g>',
     doc: '<path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5zM7 11v2h10v-2zm0 4v2h10v-2zm0-8v2h5V7z"/>'
   };
@@ -222,11 +357,15 @@ footer{margin-top:44px;text-align:center}
   const TX = {
     es: { lang: 'Idioma', role: 'Aprendiendo IA en AWS · XR en Meta Quest 3', links: 'Enlaces', proj: 'Proyectos', filtro: 'Filtrar proyectos por área', todo: 'Todo',
       motto: 'disciplina · enfoque · aprendizaje · libertad', mars: 'MARTE · 0%', terra: 'TERRAFORMANDO', hab: 'HABITABLE · 100%', reset: 'REINICIANDO…',
-      play: 'Mover el planeta', pause: 'Pausar el planeta', de: (k, t) => `${k} de ${t}`,
+      play: 'Activar las animaciones', pause: 'Pausar las animaciones', stack: 'Con qué trabajo', lema: 'Construir, medir, publicar.',
+      ver: t => `Ver imágenes de ${t}`, cerrar: 'Cerrar', antes: 'Imagen anterior', sigue: 'Imagen siguiente',
+      frases: ['Realidad mixta para Meta Quest 3', 'IA que trabaja a tu lado', 'Aprendiendo AWS en público', 'De Bolivia a Marte'], de: (k, t) => `${k} de ${t}`,
       planet: 'Un planeta en pixel art que gira y se terraforma: empieza rojo como Marte y se llena de agua, verde y nubes' },
     en: { lang: 'Language', role: 'Learning AI on AWS · XR on Meta Quest 3', links: 'Links', proj: 'Projects', filtro: 'Filter projects by area', todo: 'All',
       motto: 'discipline · focus · learning · freedom', mars: 'MARS · 0%', terra: 'TERRAFORMING', hab: 'HABITABLE · 100%', reset: 'RESETTING…',
-      play: 'Play the planet', pause: 'Pause the planet', de: (k, t) => `${t}: ${k}`,
+      play: 'Play animations', pause: 'Pause animations', stack: 'What I work with', lema: 'Build it, measure it, publish it.',
+      ver: t => `See images of ${t}`, cerrar: 'Close', antes: 'Previous image', sigue: 'Next image',
+      frases: ['Mixed reality for Meta Quest 3', 'AI that works next to you', 'Learning AWS in public', 'From Bolivia to Mars'], de: (k, t) => `${t}: ${k}`,
       planet: 'A pixel-art planet that spins and terraforms itself: it starts red like Mars and fills with water, green and clouds' }
   };
   let lang = (() => { try { const g = localStorage.getItem('kxr-lang'); if (g === 'es' || g === 'en') return g; } catch (e) {} return /^es/i.test(navigator.language || 'es') ? 'es' : 'en'; })();
@@ -238,20 +377,23 @@ footer{margin-top:44px;text-align:center}
     { i: 'gh', t: 'GitHub', s: 'kendalxr', u: 'https://github.com/kendalxr' },
     { i: 'doc', t: { es: 'Artículos', en: 'Articles' }, s: { es: 'Pronto, en AWS Builder Center', en: 'Soon, on AWS Builder Center' }, u: '', off: true },
     { i: 'mail', t: { es: 'Correo', en: 'Email' }, s: 'lozano.daniel.dev@gmail.com', u: 'mailto:lozano.daniel.dev@gmail.com', self: true },
-    { i: 'ig', t: 'Instagram', s: '@kendalxr.dev', u: 'https://www.instagram.com/kendalxr.dev' },
-    { i: 'tt', t: 'TikTok', s: '@kendalxr.dev', u: 'https://www.tiktok.com/@kendalxr.dev' },
-    { i: 'sp', t: 'Spotify', s: { es: 'Lo que suena mientras programo', en: 'What I listen to while coding' }, u: 'https://open.spotify.com/user/7tph2l8zxdoco48wsdlcl3l7j' }
+    { i: 'ig', mini: 1, t: 'Instagram', s: '@kendalxr.dev', u: 'https://www.instagram.com/kendalxr.dev' },
+    { i: 'tt', mini: 1, t: 'TikTok', s: '@kendalxr.dev', u: 'https://www.tiktok.com/@kendalxr.dev' },
+    { i: 'yt', mini: 1, t: 'YouTube', s: 'Demo reel', u: 'https://youtu.be/HYLDNIek2nM' },
+    { i: 'sp', mini: 1, t: 'Spotify', s: { es: 'Lo que suena mientras programo', en: 'What I listen to while coding' }, u: 'https://open.spotify.com/user/7tph2l8zxdoco48wsdlcl3l7j' }
   ];
   const linksEl = document.getElementById('links');
   const renderLinks = first => {
     linksEl.innerHTML = LINKS.map((l, n) => {
       const href = l.u ? `href="${esc(l.u)}"${l.self ? '' : ' target="_blank" rel="noopener"'}` : 'aria-disabled="true"';
-      return `<a class="lk${first ? ' rv' : ''}${l.off ? ' off' : ''}" style="--dl:${(.5 + n * .07).toFixed(2)}s" ${href}><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[l.i]}</svg></span>
+      return `<a class="lk${l.mini ? ' mini' : ''}${first ? ' rv' : ''}${l.off ? ' off' : ''}" style="--dl:${(.5 + n * .07).toFixed(2)}s" ${href}><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[l.i]}</svg></span>
         <div><b>${esc(tx(l.t))}</b><span>${esc(tx(l.s))}</span></div><i aria-hidden="true">${l.off ? '' : '↗'}</i></a>`;
     }).join('');
   };
 
-  // ---------- Proyectos: 2×2. Repo en todos, a lo ancho; Walkback suma Demo y Web arriba ----------
+  // ---------- Proyectos: 2×2, con el arte de la portada del README de cada repo y algo que se mueve encima ----------
+  // ver: las imágenes que se abren al tocar la tarjeta: [archivo, ancho, alto, pie]. La primera es siempre la portada.
+  // fx: lo que se anima, en coordenadas del recorte (los movimientos están en el CSS, por clase).
   // Un color por área: los tonos de los pilares y gráficos del tablero, aclarados para el fondo oscuro.
   const AREAS = { quest: ['Meta Quest 3', 'Meta Quest 3', '#33ccd7'], mr: ['MR', 'MR', '#b49bff'],
     model: ['Modelado 3D', '3D modeling', '#b8e05a'], web: ['Web', 'Web', '#6cb6ff'], nasa: ['Datos de la NASA', 'NASA data', '#f0a24a'],
@@ -264,46 +406,90 @@ footer{margin-top:44px;text-align:center}
     Repo: '<path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5"/>'
   };
   const PROJECTS = [
-    { img: 'img/loto.jpg', t: 'LOTO XR',
+    { id: 'loto', t: 'LOTO XR',
+      ver: [['img/portadas/loto.webp', 1280, 640, { es: 'La máquina aparece en el taller real y se practica el bloqueo en cuatro pasos, siempre en el mismo orden.', en: 'The machine shows up in the real workshop, and the lockout is practiced in four steps, always in the same order.' }],
+        ['img/loto.jpg', 800, 450, { es: 'El panel del simulador con la secuencia completa.', en: 'The simulator panel with the full sequence done.' }]],
+      fx: '<rect class="roja" x="429" y="426" width="16" height="16"/><rect class="llave" x="532" y="288" width="96" height="114"/>' + [0, 1, 2, 3].map(n => `<rect class="marco" x="${536 + n * 24}" y="424" width="16" height="16"/><rect class="p${n + 1}" x="${536 + n * 24}" y="424" width="16" height="16"/>`).join(''),
       p: { es: 'Bloqueo y etiquetado de máquinas en realidad mixta: el docente ve cada intento.', en: 'Lockout/tagout practice for machines in mixed reality: the teacher sees every attempt.' },
       areas: ['quest', 'mr', 'model', 'web'], repo: 'https://github.com/kendalxr/LOTO' },
-    { img: 'img/walkback.jpg', t: 'Walkback',
+    { id: 'walkback', t: 'Walkback',
+      ver: [['img/portadas/walkback.webp', 1280, 640, { es: 'Un kilómetro cuadrado real del cráter Gale sobre la mesa: la ruta de ida y vuelta, y el veredicto.', en: 'One real square kilometre of Gale Crater on the table: the route out and back, and the verdict.' }],
+        ['img/galeria/walkback-hero.webp', 1280, 730, { es: 'La página web del proyecto.', en: 'The project web page.' }],
+        ['img/galeria/walkback-live-map.webp', 1280, 693, { es: 'El mapa en vivo: el terreno en 3D y la ruta por cuatro sitios que perforó Curiosity.', en: 'The live map: the terrain in 3D and the route through four Curiosity drill sites.' }],
+        ['img/galeria/walkback-zoom-to-gale.webp', 1280, 730, { es: 'El acercamiento al cráter Gale, la casa de Curiosity.', en: 'Zooming in on Gale Crater, Curiosity’s home.' }]],
+      fx: '<rect class="casa" x="256" y="198" width="20" height="20"/><rect class="cam" x="-8" y="-8" width="16" height="16"/><rect class="viable" x="351" y="407" width="302" height="112" rx="16"/>',
       p: { es: 'Caminatas en Marte: a cada paso dice si el astronauta todavía puede volver al hábitat.', en: 'Walks on Mars: at every step it tells whether the astronaut can still make it back to the habitat.' },
       areas: ['quest', 'mr', 'nasa'], repo: 'https://github.com/kendalxr/Walkback',
       extra: [['Demo', 'https://youtu.be/3ttjGnluXzw'], ['Web', 'https://kendalxr.github.io/Walkback/']] },
-    { img: 'img/desecacion.jpg', t: { es: 'Ventana de desecación', en: 'Desiccation Window' },
+    { id: 'ventana', ver: [['img/portadas/ventana.webp', 1280, 640, { es: 'El relieve real del Norte Integrado y las 13 horas de un día medido en Viru Viru: solo tres fueron aptas. Mapa © OpenStreetMap.', en: 'The real terrain north of Santa Cruz and the 13 working hours of one day measured at Viru Viru: only three were suitable. Map © OpenStreetMap.' }],
+        ['img/desecacion.jpg', 800, 450, { es: 'La portada del pitch. Mapa © OpenStreetMap.', en: 'The pitch cover. Map © OpenStreetMap.' }]],
+      fx: '<path class="viento" d="M150 190h70"/><path class="viento v2" d="M60 262h54"/><path class="viento v3" d="M190 330h62"/><circle class="ping" cx="364" cy="383" r="16"/><circle class="ping ping2" cx="364" cy="383" r="16"/><rect class="hora" x="343" y="445" width="22" height="22"/>',
+      t: { es: 'Ventana de desecación', en: 'Desiccation Window' },
       p: { es: 'La hora justa para aplicar el desecante de presiembra, con datos reales de Viru Viru.', en: 'The right hour to apply pre-planting desiccant, using real data from the Viru Viru station.' },
       areas: ['py', 'meteo', 'nasa', 'local', 'web'], repo: 'https://github.com/kendalxr/ventana-desecacion' },
-    { img: 'img/silo.jpg', t: { es: 'Silo inteligente', en: 'Smart Silo' },
+    { id: 'silo', ver: [['img/portadas/silo.webp', 1280, 640, { es: 'La maqueta con sus sensores y el Meta Quest 3 que mira adentro del silo.', en: 'The scale model with its sensors, and the Meta Quest 3 looking inside the silo.' }],
+        ['img/silo.jpg', 800, 450, { es: 'El modelo digital de la maqueta.', en: 'The digital model of the scale model.' }]],
+      fx: '<path class="haz" d="M521 160 256 192 248 322z"/><path class="visto" d="M521 160 256 192M521 160 248 322"/><rect class="barre" x="82" y="232" width="164" height="5"/>',
+      t: { es: 'Silo inteligente', en: 'Smart Silo' },
       p: { es: 'Decide cuándo ventilar, deja ver adentro sin entrar y frena si hay peligro.', en: 'Decides when to ventilate, lets you see inside without going in, and stops if there is danger.' },
-      areas: ['elec', 'quest', 'mr', 'local', 'web'], repo: 'https://github.com/kendalxr/silo-seguro-ieee-upb' }
+      areas: ['elec', 'quest', 'mr', 'local', 'web'], repo: 'https://github.com/kendalxr/silo-seguro-ieee-upb',
+      extra: [['Web', 'https://kendalxr.github.io/silo-seguro-ieee-upb/']] }
   ];
   const boton = (k, u, cls, t) => `<a class="act ${cls}" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(TX[lang].de(k, t))}"><svg viewBox="0 0 24 24" aria-hidden="true">${ACT[k]}</svg>${esc(k)}</a>`;
   const pj = document.getElementById('projects');
   const renderProjects = first => {
     pj.innerHTML = PROJECTS.map((p, n) => {
-      const t = tx(p.t);
-      return `<article class="pj${first ? ' rv' : ''}" style="--dl:${(n % 2 * .1).toFixed(2)}s" data-areas="${p.areas.join(' ')}">
-      <a class="im" href="${esc((p.extra || [[0, p.repo]])[0][1])}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="n">0${n + 1}</span><img src="${esc(p.img)}" alt="" loading="lazy" decoding="async" width="800" height="600"></a>
+      const t = tx(p.t), ex = p.extra || [];
+      return `<article class="pj${first ? ' rv' : ''}" style="--dl:${(n % 2 * .1).toFixed(2)}s" data-n="${n}" data-areas="${p.areas.join(' ')}">
+      <a class="im" href="${esc(p.ver[0][0])}" aria-label="${esc(TX[lang].ver(t))}"><span class="lz"><img src="img/arte/${p.id}.webp" alt="" loading="lazy" decoding="async" width="704" height="528"><svg class="fx" viewBox="0 0 704 528" aria-hidden="true">${p.fx}</svg></span>
+        <span class="n">0${n + 1}</span><span class="mas"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 1H11v3.5M4.5 11H1V7.5M11 1 7 5M1 11l4-4"/></svg>${p.ver.length}</span></a>
       <div class="bd"><h3>${esc(t)}</h3><p>${esc(tx(p.p))}</p>
         <div class="chips">${p.areas.map(a => { const c = AREAS[a][2]; return `<span class="chip" style="--c:${c};--cb:${rgba(c, .1)};--cl:${rgba(c, .32)}">${esc(area(a))}</span>`; }).join('')}</div>
-        <div class="acts">${(p.extra || []).map(([k, u]) => boton(k, u, 'half', t)).join('')}${boton('Repo', p.repo, 'main', t)}</div>
+        <div class="acts">${ex.map(([k, u]) => boton(k, u, 'half', t)).join('')}${boton('Repo', p.repo, ex.length % 2 ? 'main half' : 'main', t)}</div>
       </div></article>`;
     }).join('');
+    filtrar(false); mirar();
   };
+  // Las animaciones de una portada (y las del stack) corren solo mientras están en pantalla.
+  const ojo = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('vivo', e.isIntersecting)), { threshold: .25 }) : null;
+  const mirar = () => { if (ojo) ojo.disconnect(); [...pj.children, stackEl].forEach(c => ojo ? ojo.observe(c) : c.classList.add('vivo')); };
 
   // Filtro por área: solo las que usa algún proyecto, en el orden de AREAS. Tocar otra vez la misma la apaga.
+  // Los que coinciden pasan adelante y viajan hasta su lugar nuevo; el resto queda atrás, apagado.
+  let sel = 'all';
+  function filtrar(mover) {
+    const cs = [...pj.children].sort((a, b) => a.dataset.n - b.dataset.n), va = c => sel === 'all' || c.dataset.areas.split(' ').includes(sel);
+    const antes = mover ? cs.map(c => c.getBoundingClientRect()) : [];
+    [...cs.filter(va), ...cs.filter(c => !va(c))].forEach(c => { pj.appendChild(c); c.classList.toggle('dim', !va(c)); });
+    if (mover) cs.forEach((c, n) => {
+      const d = c.getBoundingClientRect(), x = antes[n].left - d.left, y = antes[n].top - d.top;
+      if ((x || y) && c.animate) c.animate([{ transform: `translate(${x}px,${y}px)` }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    });
+  }
   const usadas = Object.keys(AREAS).filter(a => PROJECTS.some(p => p.areas.includes(a)));
   const areasEl = document.getElementById('areas');
   const renderAreas = () => {
-    areasEl.innerHTML = ['all', ...usadas].map(a => `<button class="area" type="button" data-a="${a}" aria-pressed="${a === 'all'}"${a === 'all' ? '' : ` style="--c:${AREAS[a][2]}"`}>${a === 'all' ? esc(TX[lang].todo) : esc(area(a))}</button>`).join('');
+    areasEl.innerHTML = ['all', ...usadas].map(a => `<button class="area" type="button" data-a="${a}" aria-pressed="${a === sel}"${a === 'all' ? '' : ` style="--c:${AREAS[a][2]}"`}>${a === 'all' ? esc(TX[lang].todo) : esc(area(a))}</button>`).join('');
   };
   areasEl.addEventListener('click', e => {
     const b = e.target.closest('.area'); if (!b) return;
-    const sel = b.dataset.a === 'all' || b.getAttribute('aria-pressed') === 'true' ? 'all' : b.dataset.a;
+    sel = b.dataset.a === sel ? 'all' : b.dataset.a;
     areasEl.querySelectorAll('.area').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.a === sel)));
-    pj.querySelectorAll('.pj').forEach(c => c.classList.toggle('dim', sel !== 'all' && !c.dataset.areas.split(' ').includes(sel)));
+    filtrar(!still && !paused);
   });
+
+  // ---------- Stack: las áreas y herramientas del README del perfil ----------
+  const STACK = [
+    ['XR', '<path d="M4 8.5h16a2.5 2.5 0 0 1 2.5 2.5v3a2.5 2.5 0 0 1-2.5 2.5h-4L14 14h-4l-2 2.5H4A2.5 2.5 0 0 1 1.5 14v-3A2.5 2.5 0 0 1 4 8.5z"/>', ['Unity 6', 'Meta XR SDK', 'Meta Quest 3', 'Blender']],
+    [{ es: 'IA', en: 'AI' }, '<path d="M12 3l2.7 6.3L21 12l-6.3 2.7L12 21l-2.7-6.3L3 12l6.3-2.7z"/>', ['Claude Code', 'Kiro', 'OpenCV', 'llama.cpp']],
+    [{ es: 'NUBE', en: 'CLOUD' }, '<path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.7 4.450 4.450 0 0 0 7 18.5z"/>', ['AWS', 'Docker', 'GitHub Actions', 'GitHub Pages']],
+    ['HARDWARE', '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 6V3M14.5 6V3M9.5 21v-3M14.5 21v-3M6 9.5H3M6 14.5H3M21 9.5h-3M21 14.5h-3"/>', ['ESP32', 'Arduino', { es: 'Sensores', en: 'Sensors' }, { es: 'Prototipado', en: 'Prototyping' }]],
+    [{ es: 'CÓDIGO', en: 'CODE' }, '<path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5"/>', ['C#', 'Python', 'TypeScript']]
+  ];
+  const stackEl = document.getElementById('stack');
+  const renderStack = first => {
+    stackEl.innerHTML = STACK.map(([k, i, v], n) => `<li class="${first ? 'rv' : ''}" style="--k:${n};--dl:${(n * .09).toFixed(2)}s"><span class="nd"><svg viewBox="0 0 24 24" aria-hidden="true">${i}</svg></span><h3>${esc(tx(k))}</h3><p>${v.map(x => `<span>${esc(tx(x))}</span>`).join('')}</p></li>`).join('');
+  };
 
   // Cambiar de idioma reescribe los textos sin recargar; el planeta y el botón se avisan por onLang.
   let onLang = () => {};
@@ -313,20 +499,53 @@ footer{margin-top:44px;text-align:center}
     const t = TX[l];
     document.getElementById('role').textContent = t.role;
     document.getElementById('hproj').textContent = t.proj;
+    document.getElementById('hstack').textContent = t.stack;
+    document.getElementById('lema').textContent = t.lema;
     document.getElementById('motto').textContent = t.motto;
+    [['vx', t.cerrar], ['va', t.antes], ['vs', t.sigue]].forEach(([i, v]) => document.getElementById(i).setAttribute('aria-label', v));
     linksEl.setAttribute('aria-label', t.links);
     areasEl.setAttribute('aria-label', t.filtro);
     langEl.setAttribute('aria-label', t.lang);
     document.getElementById('planet').setAttribute('aria-label', t.planet);
     langEl.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
-    renderLinks(first); renderProjects(first); renderAreas(); onLang();
+    renderLinks(first); renderAreas(); renderProjects(first); renderStack(first); onLang();
   }
   langEl.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || b.dataset.l === lang) return;
     try { localStorage.setItem('kxr-lang', b.dataset.l); } catch (err) {}
     setLang(b.dataset.l, false);
   });
+  // Van antes del primer dibujo: filtrar() y el bucle de animación los comparten.
+  let paused = still;
   setLang(lang, true);
+
+  // ---------- Visor: tocar una portada la abre completa, con las otras imágenes del proyecto ----------
+  // Flechas del teclado, deslizar con el dedo o los botones. Sin <dialog> (navegador viejo) el enlace abre la imagen y listo.
+  const visor = document.getElementById('visor'), vi = document.getElementById('vi');
+  let cual = 0, foto = 0;
+  function mostrarImagen(de) {
+    const p = PROJECTS[cual], [src, w, h, pie] = p.ver[foto];
+    vi.classList.remove('pasa'); vi.style.setProperty('--de', de + 'px'); void vi.offsetWidth; if (de) vi.classList.add('pasa');
+    vi.width = w; vi.height = h; vi.src = src; vi.alt = tx(pie);
+    document.getElementById('vt').textContent = tx(p.t);
+    document.getElementById('vk').textContent = (foto + 1) + '/' + p.ver.length;
+    document.getElementById('vp').textContent = tx(pie);
+    visor.classList.toggle('una', p.ver.length < 2);
+  }
+  const pasar = d => { const t = PROJECTS[cual].ver.length; if (t < 2) return; foto = (foto + d + t) % t; mostrarImagen(d * 28); };
+  pj.addEventListener('click', e => {
+    const a = e.target.closest('.im'); if (!a || !visor.showModal || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); cual = +a.closest('.pj').dataset.n; foto = 0; mostrarImagen(0); visor.showModal(); document.documentElement.style.overflow = 'hidden';
+  });
+  visor.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+  visor.addEventListener('click', e => { if (e.target === visor) visor.close(); });
+  visor.addEventListener('keydown', e => { if (e.key === 'ArrowRight') pasar(1); if (e.key === 'ArrowLeft') pasar(-1); });
+  document.getElementById('vx').addEventListener('click', () => visor.close());
+  document.getElementById('va').addEventListener('click', () => pasar(-1));
+  document.getElementById('vs').addEventListener('click', () => pasar(1));
+  let tx0 = null, ty0 = 0;
+  vi.addEventListener('touchstart', e => { tx0 = e.touches.length === 1 ? e.touches[0].clientX : null; ty0 = e.touches[0].clientY; }, { passive: true });
+  vi.addEventListener('touchend', e => { if (tx0 === null) return; const x = e.changedTouches[0].clientX - tx0, y = e.changedTouches[0].clientY - ty0; if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y) * 1.5) pasar(x < 0 ? 1 : -1); tx0 = null; });
 
   // ---------- Animaciones: aparecer al verse, títulos que se decodifican y tarjetas que se inclinan con el mouse ----------
   const anim = document.documentElement.classList.contains('anim');
@@ -339,12 +558,25 @@ footer{margin-top:44px;text-align:center}
       if (k < 1) requestAnimationFrame(paso); else { el.textContent = fin; el.removeAttribute('aria-label'); }
     })(t0);
   }
+  // La portada aparece deshaciéndose de un velo de píxeles, en orden al azar.
+  function develar(im) {
+    const W = 24, H = 18, v = document.createElement('canvas'), g = v.getContext('2d'), n = W * H;
+    v.width = W; v.height = H; v.className = 'velo'; g.fillStyle = '#060c0e'; g.fillRect(0, 0, W, H); im.appendChild(v);
+    const o = Array.from({ length: n }, (_, i) => i); for (let i = n - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [o[i], o[j]] = [o[j], o[i]]; }
+    const foto = im.querySelector('img'), tope = performance.now() + 1500; let k = 0, t0 = 0;
+    (function paso(t) {
+      if (!t0) { if (foto.complete || t > tope) t0 = t; else { requestAnimationFrame(paso); return; } }
+      const hasta = Math.min(n, (t - t0) / 900 * n | 0);
+      for (; k < hasta; k++) g.clearRect(o[k] % W, o[k] / W | 0, 1, 1);
+      if (k < n) requestAnimationFrame(paso); else v.remove();
+    })(performance.now());
+  }
   if (anim) {
     document.documentElement.classList.add('js-ok');
     decode(document.getElementById('hudname'), 900);
     const rvs = [...document.querySelectorAll('.rv')];
     const listo = el => setTimeout(() => el.classList.remove('rv', 'in'), 1200 + (parseFloat(el.style.getPropertyValue('--dl')) || 0) * 1000);
-    const mostrar = el => { el.classList.add('in'); listo(el); const h = el.querySelector && el.querySelector('h3'); if (h) setTimeout(() => decode(h, 650), 150); };
+    const mostrar = el => { el.classList.add('in'); listo(el); const h = el.querySelector('h3'), im = el.querySelector('.im'); if (h) setTimeout(() => decode(h, 650), 150); if (im) develar(im); };
     // Aparece todo lo que ya entró en pantalla o quedó arriba: así un salto o un deslizamiento rápido no deja nada escondido.
     let pend = rvs.slice(), cola = false;
     const revisar = () => { cola = false; const lim = innerHeight * .94; pend = pend.filter(el => { if (el.getBoundingClientRect().top < lim) { mostrar(el); return false; } return true; }); };
@@ -358,6 +590,9 @@ footer{margin-top:44px;text-align:center}
         c.style.transform = `perspective(900px) rotateX(${((.5 - y) * 7).toFixed(2)}deg) rotateY(${((x - .5) * 9).toFixed(2)}deg) translateY(-3px)`;
         c.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--my', (y * 100).toFixed(1) + '%');
       });
+      // El planeta se corre un poco según dónde está el mouse, como si estuviera más lejos que el texto.
+      const flota = document.getElementById('flota');
+      addEventListener('pointermove', e => { if (paused || scrollY > innerHeight) return; flota.style.setProperty('--px', ((.5 - e.clientX / innerWidth) * 22).toFixed(1) + 'px'); flota.style.setProperty('--py', ((.5 - e.clientY / innerHeight) * 16).toFixed(1) + 'px'); }, { passive: true });
       pj.addEventListener('pointerout', e => { const c = e.target.closest('.pj'); if (c && !c.contains(e.relatedTarget)) { c.classList.remove('tilt'); c.style.transform = ''; } });
     }
   }
@@ -384,7 +619,7 @@ footer{margin-top:44px;text-align:center}
         A[j * MW + i] = v; if (v < lo) lo = v; if (v > hi) hi = v;
       }
     }
-    for (let k = 0; k < A.length; k++) A[k] = (A[k] - lo) / (hi - lo);
+    for (let k = 0; k < A.length; k++) A[k] = Math.max(0, (A[k] - lo) / (hi - lo));  // el mínimo, redondeado a Float32, daba negativo: un píxel de agua en Marte
     return A;
   }
   const HM = mapa(1.9, 11.3, 5), VM = mapa(3.4, 37.1, 3), CM = mapa(2.4, 73.9, 4);
@@ -398,7 +633,7 @@ footer{margin-top:44px;text-align:center}
   const sstep = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
   const SHADE = [.17, .44, .72, 1];
-  const put = (o, c) => { D[o] = c[0]; D[o + 1] = c[1]; D[o + 2] = c[2]; D[o + 3] = 255; };
+  const put = (o, c, D_ = D) => { D_[o] = c[0]; D_[o + 1] = c[1]; D_[o + 2] = c[2]; D_[o + 3] = 255; };
   const ct = Math.cos(.38), st = Math.sin(.38), TAU = Math.PI * 2;
 
   function orbit(front) {
@@ -410,15 +645,15 @@ footer{margin-top:44px;text-align:center}
       put(o, front ? ORB_F : ORB_B);
     }
   }
-  function render(T, spin, ma) {
-    D.fill(0);
+  // Una esfera en D (de PW de ancho), con centro en CX, CY y radio R. T: 0 Marte, 1 habitable. Devuelve el color de la atmósfera.
+  function esfera(D, PW, PH, CX, CY, R, T, spin) {
     const sea = .47 * sstep(.2, .7, T), gT = sstep(.42, .95, T), cA = .24 * sstep(.6, .95, T), atm = .55 + .45 * T, atmC = mix(ATM0, ATM1, T);
-    orbit(false);
-    for (let py = 0; py < PH; py++) for (let px = 0; px < PW; px++) {
+    const y1 = Math.min(PH, CY + R + 3), x1 = Math.min(PW, CX + R + 3);
+    for (let py = Math.max(0, CY - R - 2); py < y1; py++) for (let px = Math.max(0, CX - R - 2); px < x1; px++) {
       const dx = (px + .5 - CX) / R, dy = (CY - (py + .5)) / R, d2 = dx * dx + dy * dy, o = (py * PW + px) * 4, b = BAYER[(py & 3) * 4 + (px & 3)] / 16;
       if (d2 > 1) {
         const d = Math.sqrt(d2), w = (d - 1) * R;
-        if (w < 1.8) { const lit = Math.max(0, (dx * L[0] + dy * L[1]) / d); if (w < .9 ? lit > .05 || b < .5 * atm : (1 - w / 1.8) * lit * atm * 1.6 > b) put(o, atmC); }
+        if (w < 1.8) { const lit = Math.max(0, (dx * L[0] + dy * L[1]) / d); if (w < .9 ? lit > .05 || b < .5 * atm : (1 - w / 1.8) * lit * atm * 1.6 > b) put(o, atmC, D); }
         continue;
       }
       const nz = Math.sqrt(1 - d2), tx = dx * ct - dy * st, ty = dx * st + dy * ct;
@@ -442,6 +677,11 @@ footer{margin-top:44px;text-align:center}
       if (water && lev === 3 && lam > .95) { r = g = bl = 236; }
       D[o] = r; D[o + 1] = g; D[o + 2] = bl; D[o + 3] = 255;
     }
+    return atmC;
+  }
+  function render(T, spin, ma) {
+    D.fill(0); orbit(false);
+    const atmC = esfera(D, PW, PH, CX, CY, R, T, spin);
     orbit(true);
     // la luna: delante o detrás del planeta según la órbita
     const mx = CX + Math.cos(ma) * 44, my = CY + Math.sin(ma) * 9 - 3, front = Math.sin(ma) > 0, mr = 3.6;
@@ -464,12 +704,47 @@ footer{margin-top:44px;text-align:center}
     if (u < 23000) return [1, TX[lang].hab];
     return [1 - (u - 23000) / 3000, TX[lang].reset];
   }
-  let lastLabel = '';
+  let lastLabel = '', giro = 0, vel = 0;
   function drawPlanet(t) {
-    const [T, lab] = phase(t), c = render(T, t * .00016, t * .0006);
+    const [T, lab] = phase(t), c = render(T, t * .00016 + giro, t * .0006);
     if (lab !== lastLabel) { tf.textContent = lab; lastLabel = lab; }
     bar.style.width = (T * 100).toFixed(1) + '%';
     glow.style.setProperty('--atmo', `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},.34)`);
+  }
+
+  // Se puede agarrar y hacer girar, con el mouse o el dedo; al soltarlo sigue un poco por inercia.
+  let agarre = null;
+  cv.addEventListener('pointerdown', e => { agarre = e.clientX; vel = 0; cv.classList.add('tira'); try { cv.setPointerCapture(e.pointerId); } catch (err) {} });
+  cv.addEventListener('pointermove', e => { if (agarre === null) return; vel = (agarre - e.clientX) * .009; agarre = e.clientX; giro += vel; if (paused) drawPlanet(clock); });
+  ['pointerup', 'pointercancel'].forEach(k => cv.addEventListener(k, () => { agarre = null; cv.classList.remove('tira'); if (paused) vel = 0; }));
+
+  // ---------- La frase que se escribe sola: sale del reloj, así que ⏸ la frena también ----------
+  const tipo = document.getElementById('tipo');
+  function drawTipo(t) {
+    const fs = TX[lang].frases; if (still && !t) { tipo.textContent = fs[0]; return; }
+    const dura = f => f.length * 70 + 2600; let u = t % fs.reduce((a, f) => a + dura(f), 0), i = 0;
+    while (u > dura(fs[i])) u -= dura(fs[i++]);
+    const f = fs[i], fin = f.length * 48 + 2300, n = u < fin ? Math.min(f.length, u / 48 | 0) : Math.max(0, f.length - ((u - fin) / 20 | 0)), v = f.slice(0, n);
+    if (tipo.textContent !== v) tipo.textContent = v;
+  }
+
+  // ---------- El pie: de la Tierra a Marte, el del README del perfil, con la nave en camino ----------
+  const ruta = document.getElementById('ruta'), rx = ruta.getContext('2d'), RH = 40, RR = 14, AMBAR = [255, 211, 107];
+  let RW = 0, rimg = null, rutaOn = false;
+  function sizeRuta() {
+    const w = Math.max(200, ruta.parentNode.clientWidth), e = w < 600 ? 2 : 3;
+    RW = Math.floor(w / e); ruta.width = RW; ruta.height = RH; ruta.style.width = RW * e + 'px'; ruta.style.height = RH * e + 'px'; rimg = rx.createImageData(RW, RH);
+  }
+  function drawRuta(t) {
+    const B = rimg.data, x0 = 18 + RR + 8, x1 = RW - x0, alto = x => Math.round(24 - 10 * Math.sin((x - x0) / (x1 - x0) * Math.PI)); B.fill(0);
+    esfera(B, RW, RH, 18, 20, RR, 1, t * .0003); esfera(B, RW, RH, RW - 18, 20, RR, 0, t * .0003);
+    const pix = (x, y, c) => { if (x >= 0 && y >= 0 && x < RW && y < RH) put((y * RW + x) * 4, c, B); };
+    const k = still && !t ? .5 : (t % 9000) / 9000, nx = Math.round(x0 + (x1 - x0) * k);
+    for (let x = x0, n = 0; x <= x1; x += 7, n++) { const c = (n % 2 ? ATM1 : AMBAR).map(v => x < nx ? v : v * .32); for (let q = 0; q < 4; q++) pix(x + (q & 1), alto(x) + (q >> 1), c); }
+    // la nave: 7×5 px con la llama que titila
+    const ny = alto(nx); [[-3, -2], [-3, 2], [-2, -1], [-2, 0], [-2, 1], [-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 0], [0, 1], [1, 0], [2, 0], [-3, -1], [-3, 1]].forEach(([a, b]) => pix(nx + a, ny + b, [255, 255, 255])); pix(nx, ny, COAST);
+    if ((t / 90 | 0) % 2) { pix(nx - 4, ny, AMBAR); pix(nx - 5, ny, ATM0); } else pix(nx - 4, ny, ATM0);
+    rx.putImageData(rimg, 0, 0);
   }
 
   // ---------- El cielo: estrellas en pixel que titilan y, a veces, una fugaz ----------
@@ -480,15 +755,17 @@ footer{margin-top:44px;text-align:center}
     const dpr = Math.min(devicePixelRatio || 1, 2);
     SW = innerWidth; SH = innerHeight; sky.width = SW * dpr; sky.height = SH * dpr; sx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const n = Math.min(240, Math.round(SW * SH / 5000));
-    stars = Array.from({ length: n }, () => ({ x: Math.random() * SW | 0, y: Math.random() * SH | 0, big: Math.random() < .1,
+    stars = Array.from({ length: n }, () => ({ x: Math.random() * SW | 0, y: Math.random() * SH | 0, big: Math.random() < .1, z: .04 + Math.pow(Math.random(), 3) * .3,
       c: STAR[Math.random() * STAR.length | 0], p: Math.random() * TAU, v: .5 + Math.random() * 1.6, b: .35 + Math.random() * .45 }));
   }
   function drawSky(t) {
     sx.clearRect(0, 0, SW, SH);
+    // Al deslizar, las cercanas se mueven más que las lejanas.
     for (const s of stars) {
+      const y = still ? s.y : (((s.y - scrollY * s.z) % SH + SH) % SH) | 0;
       const a = paused ? s.b : Math.max(.1, Math.min(1, s.b + .45 * Math.sin(t * .001 * s.v + s.p)));
       sx.globalAlpha = Math.max(.15, Math.round(a * 3) / 3); sx.fillStyle = s.c;
-      if (s.big && a > .7) { sx.fillRect(s.x - 2, s.y, 5, 1); sx.fillRect(s.x, s.y - 2, 1, 5); } else sx.fillRect(s.x, s.y, s.big ? 2 : 1, s.big ? 2 : 1);
+      if (s.big && a > .7) { sx.fillRect(s.x - 2, y, 5, 1); sx.fillRect(s.x, y - 2, 1, 5); } else sx.fillRect(s.x, y, s.big ? 2 : 1, s.big ? 2 : 1);
     }
     if (!paused) {
       if (!shoot && t > nextShoot) shoot = { x: Math.random() * SW * .7 + SW * .2, y: Math.random() * SH * .35, t0: t };
@@ -504,27 +781,33 @@ footer{margin-top:44px;text-align:center}
   // ---------- Un solo bucle, a 30 cuadros, con reloj propio: pausar y seguir no salta de fase ----------
   // Con «reducir movimiento» en el sistema arranca quieto (WCAG), y el botón deja moverlo igual: lo elige quien mira.
   // Sin esa preferencia arranca en marcha, y el botón lo pausa (WCAG 2.2.2: lo que se mueve solo se tiene que poder parar).
-  let paused = still, running = false, last = 0, prev = 0, clock = 0, planetOn = true;
+  let running = false, last = 0, prev = 0, clock = 0, planetOn = true;
   const play = document.getElementById('play');
   const PLAY = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg>', PAUSE = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5h2.6v9H2.5zM6.9 1.5h2.6v9H6.9z"/></svg>';
-  const pintarBoton = () => { play.innerHTML = paused ? PLAY : PAUSE; play.setAttribute('aria-label', paused ? TX[lang].play : TX[lang].pause); play.setAttribute('aria-pressed', String(!paused)); };
+  const pintarBoton = () => { play.innerHTML = paused ? PLAY : PAUSE; play.setAttribute('aria-label', paused ? TX[lang].play : TX[lang].pause); document.documentElement.classList.toggle('pausa', paused && !still); };
   function loop(t) {
     if (!running) return;
     if (!prev) prev = t;
     clock += Math.min(100, t - prev); prev = t;
-    if (t - last >= 33) { last = t; drawSky(clock); if (planetOn) drawPlanet(clock); }
+    if (t - last >= 33) {
+      last = t; drawSky(clock); drawTipo(clock); if (rutaOn) drawRuta(clock);
+      if (agarre === null && vel) { giro += vel; vel *= .94; if (Math.abs(vel) < .0005) vel = 0; }
+      if (planetOn) drawPlanet(clock);
+    }
     requestAnimationFrame(loop);
   }
   const start = () => { if (paused || running || document.hidden) return; running = true; prev = 0; requestAnimationFrame(loop); };
   const stop = () => { running = false; };
   play.addEventListener('click', () => { paused = !paused; pintarBoton(); if (paused) { stop(); shoot = null; drawSky(clock); } else start(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else start(); });
-  if ('IntersectionObserver' in window) new IntersectionObserver(e => { planetOn = e[0].isIntersecting; }).observe(cv);
-  addEventListener('resize', () => { sizeSky(); drawSky(clock); });
-  onLang = () => { pintarBoton(); lastLabel = ''; drawPlanet(clock); };
-  sizeSky(); pintarBoton();
-  if (still) { clock = 17000; drawSky(0); drawPlanet(clock); }
-  else { drawSky(0); drawPlanet(0); start(); }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(e => { planetOn = e[0].isIntersecting; }).observe(cv);
+    new IntersectionObserver(e => { rutaOn = e[0].isIntersecting; }).observe(ruta);
+  } else rutaOn = true;
+  addEventListener('resize', () => { sizeSky(); drawSky(clock); sizeRuta(); drawRuta(clock); });
+  onLang = () => { pintarBoton(); lastLabel = ''; drawPlanet(clock); drawTipo(clock); };
+  sizeSky(); sizeRuta(); pintarBoton(); drawSky(0); drawTipo(0); drawRuta(0);
+  if (still) { clock = 17000; drawPlanet(clock); } else { drawPlanet(0); start(); }
 })();
 </script>
 </body>
