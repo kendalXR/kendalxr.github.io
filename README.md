@@ -31,6 +31,7 @@
 - **Las tarjetas** aparecen deshaciéndose de un velo de píxeles y, al filtrar por área, viajan a su lugar nuevo. Al tocar una se abre la portada completa con las otras imágenes del proyecto (flechas, dedo o teclado).
 - **La frase** debajo del nombre se escribe sola, un pulso recorre el stack y en el pie una nave viaja de la Tierra a Marte.
 - **El cielo** titila y tiene profundidad: al deslizar, las estrellas cercanas se mueven más.
+- **La luz** sale de las imágenes: el planeta ilumina la portada (naranja en Marte, celeste cuando es habitable) y cada tarjeta toma el color de su portada.
 
 <br clear="right">
 
@@ -51,7 +52,8 @@ HTML, CSS y JavaScript en un solo archivo (`index.html`), sin dependencias ni pa
 | Qué | Dónde |
 |---|---|
 | Links | el arreglo `LINKS` en `index.html` |
-| Proyectos | el arreglo `PROJECTS`: texto en español e inglés, áreas, repo, botones extra, imágenes del visor (`ver`) y lo que se anima (`fx`) |
+| Proyectos | el arreglo `PROJECTS`: texto en español e inglés, áreas, repo, botones extra, color de la portada (`c`), imágenes del visor (`ver`) y lo que se anima (`fx`) |
+| Colores de la página | las variables de `:root`: negro, blanco y un solo acento (`--aqua`) |
 | Áreas y sus colores | el objeto `AREAS` |
 | Stack | el arreglo `STACK` |
 | Frases que se escriben solas | `frases`, dentro de `TX` |
