@@ -2,7 +2,7 @@
 #   img/portadas/*.webp  la portada completa (1280x640), la que se abre al tocar una tarjeta
 #   img/arte/*.webp      solo el dibujo (704x528, sin el texto de la izquierda), el que se ve en la tarjeta
 #   img/galeria/*.webp   las otras imágenes del README de Walkback
-# La portada de Ventana de desecación se dibuja acá, con los datos reales de su pitch.
+# La de Ventana de desecación se arma acá con el render de ventana3d.py; su mapa de relieve va a la galería.
 #
 # Uso, desde la carpeta del repo y con Pillow:  python herramientas/portadas.py .
 # Las fuentes son las de Windows (Bahnschrift). En otro sistema: FUENTES=carpeta con barlow-latin-{500,600,700}-normal.woff
@@ -10,6 +10,7 @@ import io, json, math, os, random, sys, urllib.request
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else '.'
+AQUI = os.path.dirname(os.path.abspath(__file__))
 RAW = 'https://raw.githubusercontent.com/kendalXR/'
 W, H = 1280, 640
 # El recorte de la tarjeta (4:3). Es el mismo para todas: las animaciones de index.html usan estas coordenadas (ART).
@@ -55,8 +56,9 @@ def datos(nombre):
     s = bajar(f'ventana-desecacion-pitch/main/pitch/data/{nombre}.js').decode('utf-8')
     return json.loads(s[s.index('{'):s.rindex('}') + 1])
 
-def ventana():
-    R, O, dia = datos('relieve'), datos('osm'), datos('demo')['dias']['demo']
+def relieve():
+    """El relieve real del Norte Integrado, con el río Piraí, la ruta F4 y la estación."""
+    R, O = datos('relieve'), datos('osm')
     S = 2                                                    # se dibuja al doble y se achica: líneas suaves
     base = Image.new('RGB', (W, H), (5, 9, 11)); d = ImageDraw.Draw(base)
     for cx, cy, rx, ry, col in [(60, 40, 460, 320, (9, 78, 84)), (980, 330, 420, 330, (22, 88, 44)), (300, 640, 460, 220, (8, 50, 56))]:
@@ -102,21 +104,37 @@ def ventana():
     e = R['estacion']; ex, ey = punto(e['lat'], e['lon'], e['elev'])
     for r, col in [(30, (74, 120, 44)), (18, (122, 190, 60))]: d.ellipse([ex - r * S, ey - r * .62 * S, ex + r * S, ey + r * .62 * S], outline=col, width=2 * S)
     d.rectangle([ex - 5 * S, ey - 5 * S, ex + 5 * S, ey + 5 * S], fill=(184, 224, 90))
-    im = im.resize((W, H), Image.LANCZOS); d = ImageDraw.Draw(im)
-    print(f'estación Viru Viru en ({ex / S:.0f}, {ey / S:.0f})')
+    return im.resize((W, H), Image.LANCZOS)
 
-    # Las 13 horas de trabajo de un día real: en verde, las que la estación midió como aptas.
-    cian, blanco, suave = (111, 226, 235), (255, 255, 255), (179, 205, 208)
-    horas = dia['horas']; ok = [h['real'] for h in horas]
-    d.rounded_rectangle([904, 470, 1226, 576], radius=14, fill=(5, 12, 11), outline=(74, 160, 84), width=2)
-    a, m, dd = dia['fecha'].split('-')
-    d.text((922, 492), f'VIRU VIRU · {dd}/{m}/{a}', font=fuente(17, 'SemiBold'), fill=(143, 185, 188), anchor='lm')
-    for n, v in enumerate(ok): d.rectangle([922 + n * 22, 508, 922 + n * 22 + 16, 524], fill=(92, 224, 120) if v else (34, 58, 54))
-    d.text((922, 550), f'{sum(ok)} de {len(ok)} horas aptas', font=fuente(21, 'SemiBold'), fill=blanco, anchor='lm')
+def fondo(luces, tam=(W, H), semilla=11, estrellas=120):
+    base = Image.new('RGB', tam, (5, 9, 11)); d = ImageDraw.Draw(base)
+    for cx, cy, rx, ry, col in luces: d.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], fill=col)
+    base = Image.blend(Image.new('RGB', tam, (5, 9, 11)), base.filter(ImageFilter.GaussianBlur(130)), .8)
+    random.seed(semilla); d = ImageDraw.Draw(base)
+    for _ in range(estrellas):
+        x, y = random.randrange(tam[0]), random.randrange(tam[1]); a = random.uniform(.25, .9); s = 1 if random.random() < .8 else 2
+        d.rectangle([x, y, x + s - 1, y + s - 1], fill=tuple(int(c * a) for c in random.choice([(255, 255, 255), (111, 226, 235)])))
+    return base
+
+def panel_horas(im, x, y):
+    """Las 13 horas de trabajo de un día real: en verde, las que la estación midió como aptas."""
+    dia = datos('demo')['dias']['demo']; horas = dia['horas']; ok = [h['real'] for h in horas]; a, m, dd = dia['fecha'].split('-'); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([x, y, x + 322, y + 106], radius=14, fill=(5, 12, 11), outline=(74, 160, 84), width=2)
+    d.text((x + 18, y + 22), f'VIRU VIRU · {dd}/{m}/{a}', font=fuente(17, 'SemiBold'), fill=(143, 185, 188), anchor='lm')
+    for n, v in enumerate(ok): d.rectangle([x + 18 + n * 22, y + 38, x + 34 + n * 22, y + 54], fill=(92, 224, 120) if v else (34, 58, 54))
+    d.text((x + 18, y + 80), f'{sum(ok)} de {len(ok)} horas aptas', font=fuente(21, 'SemiBold'), fill=(255, 255, 255), anchor='lm')
     print('horas aptas:', [h['h'] for h in horas if h['real']])
 
-    # Texto, con la misma grilla que las otras portadas.
-    arte = im.copy(); x = 72
+def render(nombre, tam): return Image.open(os.path.join(AQUI, 'render', nombre + '.webp')).convert('RGBA').resize(tam, Image.LANCZOS)
+
+def ventana():
+    """La parcela en 3D. Los renders salen de herramientas/ventana3d.py (Blender) y están en herramientas/render/."""
+    cian, blanco, suave = (111, 226, 235), (255, 255, 255), (179, 205, 208)
+    im = fondo([(60, 40, 460, 320, (9, 78, 84)), (900, 250, 460, 300, (22, 88, 44)), (300, 640, 460, 220, (8, 50, 56))])
+    r = render('ventana-portada', (W, H)); im.paste(r, (34, 0), r.split()[3])                        # corrida, para que la manga no quede cortada en el borde
+    velo = Image.linear_gradient('L').rotate(-90).resize((440, H)); capa = Image.new('L', (W, H), 0); capa.paste(248, (0, 0, 220, H)); capa.paste(velo.point(lambda v: v * 248 // 255), (220, 0))
+    im.paste(Image.new('RGB', (W, H), (4, 16, 14)), mask=capa); panel_horas(im, 932, 510); d = ImageDraw.Draw(im)
+    x = 72
     for c in 'NATIONAL TECH HACKATHON 2026': d.text((x, 98), c, font=fuente(26, 'SemiBold'), fill=cian); x += fuente(26, 'SemiBold').getlength(c) + 5
     d.text((72, 128), 'Ventana de', font=fuente(84, 'Bold'), fill=blanco); d.text((72, 208), 'desecación', font=fuente(84, 'Bold'), fill=blanco)
     d.text((72, 316), 'La hora justa para aplicar,', font=fuente(33, 'Regular'), fill=suave); d.text((72, 360), 'con datos reales de Viru Viru.', font=fuente(33, 'Regular'), fill=suave)
@@ -126,7 +144,9 @@ def ventana():
         d.rounded_rectangle([x, 430, x + an, 474], radius=22, fill=tuple(int(5 + c * .14) for c in col), outline=tuple(int(c * .62) for c in col), width=2)
         d.text((x + 16, 452), t, font=f, fill=col, anchor='lm'); x += an + 10
     d.text((72, 562), 'github.com/kendalxr/ventana-desecacion', font=fuente(26, 'SemiBold'), fill=cian)
-    d.text((72, 604), 'Relieve: Terrarium / SRTM, x25 · Mapa © OpenStreetMap · Estación METAR SLVR (IEM)', font=fuente(15, 'Regular'), fill=(120, 146, 149))
+    d.text((72, 604), 'Modelos en Blender · Clima: estación SLVR (IEM)', font=fuente(15, 'Regular'), fill=(130, 156, 159))
+    AW, AH = ARTE[2] - ARTE[0], ARTE[3] - ARTE[1]; arte = fondo([(560, 150, 420, 300, (20, 80, 42)), (60, 60, 300, 260, (8, 56, 62))], (AW, AH), 5, 60)
+    r = render('ventana-tarjeta', (AW, AH)); arte.paste(r, mask=r.split()[3]); panel_horas(arte, 328, 410)
     return im, arte
 
 PORTADAS = {   # portada y zonas con texto que quedan adentro del recorte (izq, arriba, der, abajo)
@@ -138,7 +158,8 @@ PORTADAS = {   # portada y zonas con texto que quedan adentro del recorte (izq, 
 for nombre, (hacer, zonas) in PORTADAS.items():
     im = hacer(); im, arte = im if isinstance(im, tuple) else (im, sin_texto(im, zonas)); assert im.size == (W, H), f'{nombre}: se esperaba {W}x{H} y es {im.size}'
     guardar(im, 'portadas', nombre + '.webp')
-    guardar(arte.crop(ARTE), 'arte', nombre + '.webp')
+    guardar(arte if arte.size != (W, H) else arte.crop(ARTE), 'arte', nombre + '.webp')
 for nombre in ['landing-hero', 'landing-live-map', 'landing-zoom-to-gale']:
     im = imagen(f'Walkback/main/walkback-web/readme/{nombre}.jpg')
     guardar(im.resize((1280, round(im.height * 1280 / im.width)), Image.LANCZOS), 'galeria', nombre.replace('landing', 'walkback') + '.webp', q=80)
+guardar(relieve(), 'galeria', 'ventana-relieve.webp', q=84)

@@ -170,6 +170,8 @@ h2::after{content:"";order:2;flex:1;height:1px;align-self:center;background:line
 .act svg{flex:none;display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
 .act:hover{color:#000;background:#fff}
 .act:active{transform:scale(.96)}
+.act.tres{color:var(--p);background:var(--pg)}
+.act.tres:hover{color:#000;background:var(--p)}
 .act.main{color:var(--aqua);background:rgba(155,231,239,.13)}
 .act.main:hover{color:#000;background:var(--aqua)}
 
@@ -213,13 +215,13 @@ h2::after{content:"";order:2;flex:1;height:1px;align-self:center;background:line
 .fx .visto{fill:none;stroke:#6fe2eb;stroke-width:3;stroke-dasharray:10 8;animation:visto 4s linear infinite}
 @keyframes visto{0%{opacity:.85;stroke-dashoffset:0}100%{opacity:.85;stroke-dashoffset:-72}}
 /* Ventana: la estación mide y el día avanza hora por hora hasta las tres aptas */
-.fx .ping{fill:none;stroke:#b8e05a;stroke-width:4;transform-origin:364px 383px;animation:onda 3.2s ease-out infinite}
+.fx .ping{fill:none;stroke:#b8e05a;stroke-width:4;transform-origin:528px 50px;animation:onda 3.2s ease-out infinite}
 .fx .ping2{animation-delay:1.6s}
 .fx .hora{fill:none;stroke:#fff;stroke-width:3;animation:hora 9.1s steps(1) infinite}
 @keyframes hora{0%{opacity:1;transform:translateX(0)}7%{transform:translateX(22px)}14%{transform:translateX(44px)}21%{transform:translateX(66px)}28%{transform:translateX(88px)}35%{transform:translateX(110px)}42%{transform:translateX(132px)}49%{transform:translateX(154px)}56%{transform:translateX(176px)}63%{transform:translateX(198px)}70%{transform:translateX(220px)}78%{transform:translateX(242px)}86%,100%{opacity:1;transform:translateX(264px)}}
 .fx .viento{stroke:#e6f6f7;stroke-width:3;stroke-linecap:square;animation:viento 5s linear infinite}
 .fx .v2{animation-delay:1.7s}.fx .v3{animation-delay:3.1s}
-@keyframes viento{0%{opacity:0;transform:translateX(-80px)}25%{opacity:.5}70%{opacity:.35}100%{opacity:0;transform:translateX(420px)}}
+@keyframes viento{0%{opacity:0;transform:translateX(380px)}25%{opacity:.5}70%{opacity:.35}100%{opacity:0;transform:translateX(-180px)}}
 
 /* stack: el mismo del README del perfil, con el pulso que recorre las áreas */
 .stack{--n:5;position:relative;display:grid;gap:16px;list-style:none;margin-top:18px}
@@ -247,6 +249,7 @@ h2::after{content:"";order:2;flex:1;height:1px;align-self:center;background:line
 .visor button:hover{color:#000;background:#fff}
 .visor button:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
 .visor button svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.visor [hidden]{display:none!important}
 .visor img{display:block;width:100%;height:auto;max-height:calc(100vh - 190px);object-fit:contain;background:#05090b;touch-action:pan-y pinch-zoom}
 .visor img.pasa{animation:pasa .35s cubic-bezier(.2,.7,.2,1)}
 @keyframes pasa{from{opacity:0;transform:translateX(var(--de,24px))}}
@@ -263,7 +266,7 @@ footer{margin-top:52px;text-align:center}
 @keyframes blink{50%{opacity:0}}
 @media(max-width:349px){.projects{grid-template-columns:1fr}.stage,#planet{width:250px;height:200px}.tipo{font-size:11px}}
 @media(max-width:519px){.lk.mini div span,.lk.mini i{display:none}
-  .acts{gap:5px}.act{padding:6px 4px}.act:not(.main){flex:0 0 38px;padding:0}.act:not(.main) span,.act:not(.main)+.act:not(.main)~.main svg{display:none}}
+  .acts{gap:5px}.act{padding:6px 4px}.act:not(.main):not(.tres){flex:0 0 38px;padding:0}.act:not(.main):not(.tres) span,.act:not(.main)+.act:not(.main)~.main svg{display:none}}
 @media(min-width:720px){
   .wrap{max-width:720px}h1{font-size:56px}
   .stage,#planet{width:400px;height:320px}
@@ -343,7 +346,7 @@ footer{margin-top:52px;text-align:center}
 
 <dialog class="visor" id="visor" aria-labelledby="vt">
   <div class="vh"><b id="vt"></b><span id="vk"></span><button type="button" id="vx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
-  <img id="vi" alt="">
+  <img id="vi" alt=""><div id="v3" hidden></div>
   <div class="vf"><p id="vp" aria-live="polite"></p><button type="button" id="va"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="vs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </dialog>
 
@@ -416,6 +419,7 @@ footer{margin-top:52px;text-align:center}
   const ACT = {
     Demo: '<circle cx="12" cy="12" r="9"/><path d="M10 8.6l5.2 3.4-5.2 3.4z"/>',
     Web: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.7 5.6 3.7 9s-1.3 6.4-3.7 9c-2.4-2.6-3.7-5.6-3.7-9S9.6 5.6 12 3z"/>',
+    '3D': '<path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z"/><path d="M4 7.4l8 4.6 8-4.6M12 12v9.2"/>',
     Repo: '<path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5"/>'
   };
   const PROJECTS = [
@@ -434,12 +438,15 @@ footer{margin-top:52px;text-align:center}
       p: { es: 'Caminatas en Marte: a cada paso dice si el astronauta todavía puede volver al hábitat.', en: 'Walks on Mars: at every step it tells whether the astronaut can still make it back to the habitat.' },
       areas: ['quest', 'mr', 'nasa'], repo: 'https://github.com/kendalxr/Walkback',
       extra: [['Demo', 'https://youtu.be/3ttjGnluXzw'], ['Web', 'https://kendalxr.github.io/Walkback/']] },
-    { id: 'ventana', c: '#7fd45c', ver: [['img/portadas/ventana.webp', 1280, 640, { es: 'El relieve real del Norte Integrado y las 13 horas de un día medido en Viru Viru: solo tres fueron aptas. Mapa © OpenStreetMap.', en: 'The real terrain north of Santa Cruz and the 13 working hours of one day measured at Viru Viru: only three were suitable. Map © OpenStreetMap.' }],
+    { id: 'ventana', c: '#7fd45c', ver: [['img/portadas/ventana.webp', 1280, 640, { es: 'El 15/06/2026, hora por hora: viento y lluvia medidos en Viru Viru, y la luz según la posición del sol. La máquina solo aplica si la hora es apta. El lote es ilustrativo.', en: '15 June 2026, hour by hour: wind and rain measured at Viru Viru, and light from the position of the sun. The sprayer only works if the hour is suitable. The field is illustrative.' }, './3d/ventana.js'],
+        ['img/portadas/ventana.webp', 1280, 640, { es: 'La parcela modelada en Blender, a las 16: la primera hora apta de ese día.', en: 'The field, modelled in Blender, at 4 pm: the first suitable hour of that day.' }],
+        ['img/galeria/ventana-relieve.webp', 1280, 640, { es: 'El relieve real del Norte Integrado, con la estación de Viru Viru. Mapa © OpenStreetMap.', en: 'The real terrain north of Santa Cruz, with the Viru Viru station. Map © OpenStreetMap.' }],
         ['img/desecacion.jpg', 800, 450, { es: 'La portada del pitch. Mapa © OpenStreetMap.', en: 'The pitch cover. Map © OpenStreetMap.' }]],
-      fx: '<path class="viento" d="M150 190h70"/><path class="viento v2" d="M60 262h54"/><path class="viento v3" d="M190 330h62"/><circle class="ping" cx="364" cy="383" r="16"/><circle class="ping ping2" cx="364" cy="383" r="16"/><rect class="hora" x="343" y="445" width="22" height="22"/>',
+      fx: '<path class="viento" d="M250 96h70"/><path class="viento v2" d="M190 150h54"/><path class="viento v3" d="M300 214h62"/><circle class="ping" cx="528" cy="50" r="16"/><circle class="ping ping2" cx="528" cy="50" r="16"/><rect class="hora" x="343" y="445" width="22" height="22"/>',
       t: { es: 'Ventana de desecación', en: 'Desiccation Window' },
       p: { es: 'La hora justa para aplicar el desecante de presiembra, con datos reales de Viru Viru.', en: 'The right hour to apply pre-planting desiccant, using real data from the Viru Viru station.' },
-      areas: ['py', 'meteo', 'nasa', 'local', 'web'], repo: 'https://github.com/kendalxr/ventana-desecacion' },
+      areas: ['py', 'meteo', 'nasa', 'model', 'local', 'web'], repo: 'https://github.com/kendalxr/ventana-desecacion',
+      extra: [['3D', '#ventana-3d']] },
     { id: 'silo', c: '#5fcbd6', ver: [['img/portadas/silo.webp', 1280, 640, { es: 'La maqueta con sus sensores y el Meta Quest 3 que mira adentro del silo.', en: 'The scale model with its sensors, and the Meta Quest 3 looking inside the silo.' }],
         ['img/silo.jpg', 800, 450, { es: 'El modelo digital de la maqueta.', en: 'The digital model of the scale model.' }]],
       fx: '<path class="haz" d="M521 160 256 192 248 322z"/><path class="visto" d="M521 160 256 192M521 160 248 322"/><rect class="barre" x="82" y="232" width="164" height="5"/>',
@@ -448,14 +455,14 @@ footer{margin-top:52px;text-align:center}
       areas: ['elec', 'quest', 'mr', 'local', 'web'], repo: 'https://github.com/kendalxr/silo-seguro-ieee-upb',
       extra: [['Web', 'https://kendalxr.github.io/silo-seguro-ieee-upb/']] }
   ];
-  const boton = (k, u, cls, t) => `<a class="act ${cls}" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(TX[lang].de(k, t))}"><svg viewBox="0 0 24 24" aria-hidden="true">${ACT[k]}</svg><span>${esc(k)}</span></a>`;
+  const boton = (k, u, cls, t) => k === '3D' ? `<a class="act tres" href="${esc(u)}" aria-label="${esc(TX[lang].de(k, t))}"><svg viewBox="0 0 24 24" aria-hidden="true">${ACT[k]}</svg><span>${esc(k)}</span></a>` : `<a class="act ${cls}" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(TX[lang].de(k, t))}"><svg viewBox="0 0 24 24" aria-hidden="true">${ACT[k]}</svg><span>${esc(k)}</span></a>`;
   const pj = document.getElementById('projects');
   const renderProjects = first => {
     pj.innerHTML = PROJECTS.map((p, n) => {
       const t = tx(p.t), ex = p.extra || [];
       return `<article class="pj${first ? ' rv' : ''}" style="--dl:${(n % 2 * .1).toFixed(2)}s;--p:${p.c};--pg:${rgba(p.c, .15)};--pf:${rgba(p.c, .55)}" data-n="${n}" data-areas="${p.areas.join(' ')}">
       <a class="im" href="${esc(p.ver[0][0])}" aria-label="${esc(TX[lang].ver(t))}"><span class="lz"><img src="img/arte/${p.id}.webp" alt="" loading="lazy" decoding="async" width="704" height="528"><svg class="fx" viewBox="0 0 704 528" aria-hidden="true">${p.fx}</svg></span>
-        <span class="mas"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 1H11v3.5M4.5 11H1V7.5M11 1 7 5M1 11l4-4"/></svg>${p.ver.length}</span></a>
+        <span class="mas"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 1H11v3.5M4.5 11H1V7.5M11 1 7 5M1 11l4-4"/></svg>${p.ver[0][4] ? '3D' : p.ver.length}</span></a>
       <div class="bd"><h3>${esc(t)}</h3><p>${esc(tx(p.p))}</p>
         <div class="chips">${p.areas.map(a => { const c = AREAS[a][2]; return `<span class="chip" style="--c:${c}">${esc(area(a))}</span>`; }).join('')}</div>
         <div class="acts">${ex.map(([k, u]) => boton(k, u, '', t)).join('')}${boton('Repo', p.repo, 'main', t)}</div>
@@ -535,9 +542,20 @@ footer{margin-top:52px;text-align:center}
   // ---------- Visor: tocar una portada la abre completa, con las otras imágenes del proyecto ----------
   // Flechas del teclado, deslizar con el dedo o los botones. Sin <dialog> (navegador viejo) el enlace abre la imagen y listo.
   const visor = document.getElementById('visor'), vi = document.getElementById('vi');
+  // Una vista con quinto campo es una escena 3D: ese módulo se descarga recién al abrirla y queda guardado.
+  const v3 = document.getElementById('v3'), escenas = {};
+  const escena = async (p, src, mod) => {
+    for (const k in escenas) escenas[k].then(e => e && k !== mod && e.mostrar(false));
+    vi.hidden = true; v3.hidden = false;
+    if (!escenas[mod]) { const caja = document.createElement('div'); v3.append(caja); caja.dataset.m = mod; escenas[mod] = import(mod).then(m => m.abrir(caja, { lang, quieto: still, poster: src })).catch(() => { delete escenas[mod]; caja.remove(); if (!v3.hidden) { v3.hidden = true; vi.hidden = false; } }); }
+    [...v3.children].forEach(c => { c.hidden = c.dataset.m !== mod; });
+    const e = await escenas[mod]; if (e) { e.idioma(lang); e.mostrar(visor.open && !v3.hidden); }
+  };
+  const callar = () => { v3.hidden = true; vi.hidden = false; for (const k in escenas) escenas[k].then(e => e && (v3.hidden || !visor.open) && e.mostrar(false)); };
   let cual = 0, foto = 0;
   function mostrarImagen(de) {
-    const p = PROJECTS[cual], [src, w, h, pie] = p.ver[foto];
+    const p = PROJECTS[cual], [src, w, h, pie, mod] = p.ver[foto];
+    if (mod) escena(p, src, mod); else callar();
     vi.classList.remove('pasa'); vi.style.setProperty('--de', de + 'px'); void vi.offsetWidth; if (de) vi.classList.add('pasa');
     vi.width = w; vi.height = h; vi.src = src; vi.alt = tx(pie);
     document.getElementById('vt').textContent = tx(p.t);
@@ -546,11 +564,15 @@ footer{margin-top:52px;text-align:center}
     visor.classList.toggle('una', p.ver.length < 2);
   }
   const pasar = d => { const t = PROJECTS[cual].ver.length; if (t < 2) return; foto = (foto + d + t) % t; mostrarImagen(d * 28); };
+  const abrirVisor = n => { cual = n; foto = 0; visor.showModal(); mostrarImagen(0); document.documentElement.style.overflow = 'hidden'; };
   pj.addEventListener('click', e => {
-    const a = e.target.closest('.im'); if (!a || !visor.showModal || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    e.preventDefault(); cual = +a.closest('.pj').dataset.n; foto = 0; mostrarImagen(0); visor.showModal(); document.documentElement.style.overflow = 'hidden';
+    const a = e.target.closest('.im,.act.tres'); if (!a || !visor.showModal || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); abrirVisor(+a.closest('.pj').dataset.n);
   });
-  visor.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+  // un enlace directo a una escena: kendalxr.github.io/#ventana-3d
+  const directo = () => { const n = PROJECTS.findIndex(p => '#' + p.id + '-3d' === location.hash && p.ver[0][4]); if (n >= 0 && visor.showModal && !visor.open) abrirVisor(n); };
+  addEventListener('hashchange', directo); directo();
+  visor.addEventListener('close', () => { document.documentElement.style.overflow = ''; callar(); });
   visor.addEventListener('click', e => { if (e.target === visor) visor.close(); });
   visor.addEventListener('keydown', e => { if (e.key === 'ArrowRight') pasar(1); if (e.key === 'ArrowLeft') pasar(-1); });
   document.getElementById('vx').addEventListener('click', () => visor.close());
