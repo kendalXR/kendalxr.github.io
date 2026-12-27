@@ -138,9 +138,9 @@ def fuente(px_, peso):
 fx = 80
 dd.text((fx, 150), 'K E N D A L X R', font=fuente(26, 'SemiBold'), fill=(111, 226, 235))
 dd.text((fx, 196), 'Daniel Lozano', font=fuente(92, 'Bold'), fill=(255, 255, 255))
-hf = fuente(38, 'SemiBold'); hb = dd.textbbox((0, 0), '@kendalxr.dev', font=hf)
+hf = fuente(38, 'SemiBold'); hb = dd.textbbox((0, 0), '@kendal.xr', font=hf)
 dd.rounded_rectangle([fx, 322, fx + hb[2] + 40, 322 + 62], radius=31, fill=(10, 34, 38), outline=(31, 120, 128), width=2)
-dd.text((fx + 20, 330), '@kendalxr.dev', font=hf, fill=(111, 226, 235))
+dd.text((fx + 20, 330), '@kendal.xr', font=hf, fill=(111, 226, 235))
 dd.text((fx, 418), 'IA en AWS · XR en Meta Quest 3', font=fuente(34, 'Regular'), fill=(179, 205, 208))
 dd.text((fx, 470), 'Santa Cruz, Bolivia', font=fuente(30, 'Regular'), fill=(138, 166, 169))
 dd.text((fx, 548), 'kendalxr.github.io', font=fuente(28, 'SemiBold'), fill=(111, 226, 235))
